@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>植物基因组学文献简报 · 2026年第48周</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#292d28;--forest:#173e2d;--green:#375f42;--sage:#e9eddc;--line:#d8ddcf;--muted:#757b72}
+*{box-sizing:border-box}
+html{background:#e8e6df;color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;-webkit-font-smoothing:antialiased}
+body{margin:0}
+a{color:inherit}
+.print-toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #d7d9cf;background:rgba(251,250,245,.94);backdrop-filter:blur(8px);font:13px/1.4 "Microsoft YaHei",sans-serif}
+.print-toolbar .toolbar-title{margin-right:auto;color:var(--forest);font-weight:700}
+.print-toolbar button,.print-toolbar a{padding:7px 13px;border:1px solid #d3dacb;border-radius:999px;background:#fffef9;color:var(--forest);text-decoration:none;cursor:pointer}
+.print-toolbar button.primary{border-color:var(--forest);background:var(--forest);color:white}
+.print-stack{width:min(100%,1000px);margin:24px auto 70px}
+.print-page{position:relative;width:210mm;min-height:297mm;margin:0 auto 22px;padding:15mm;background:var(--paper);box-shadow:0 8px 28px rgba(30,42,32,.13)}
+.print-cover{display:flex;flex-direction:column;justify-content:space-between;border:1px solid #e0e1d6}
+.brandline{display:flex;align-items:center;gap:12px;padding-bottom:8mm;border-bottom:1px solid #bfc8b7;color:var(--forest)}
+.brand-mark{width:13mm;height:13mm;flex:none;color:#315e3c}
+.brand-name{font-size:15pt;font-weight:700;letter-spacing:.09em}
+.brand-en{margin-left:2px;color:#66735d;font:9pt Georgia,serif;letter-spacing:.22em}
+.cover-top{position:relative;z-index:1}
+.cover-kicker{margin:17mm 0 4mm;color:#79856f;font:600 9pt Georgia,serif;letter-spacing:.23em}
+.cover-title{max-width:145mm;margin:0;color:var(--forest);font-size:37pt;line-height:1.28;letter-spacing:.07em}
+.cover-title span{display:block}
+.cover-subtitle{margin:5mm 0 0;color:#687260;font:11pt Georgia,serif;letter-spacing:.19em}
+.cover-rule{width:18mm;height:1.3mm;margin:8mm 0;background:#28543a}
+.cover-issue{margin:0;color:var(--forest);font-size:20pt;font-weight:700}
+.cover-window{margin:2mm 0 0;color:#626d60;font-size:10pt;letter-spacing:.04em}
+.cover-summary{display:flex;margin-top:8mm;padding:5mm 0;border-top:1px solid #d8ddcf;border-bottom:1px solid #d8ddcf}
+.cover-stat{flex:1;text-align:center}
+.cover-stat+.cover-stat{border-left:1px solid #d3d9ca}
+.cover-stat strong{display:block;color:var(--forest);font-size:21pt;line-height:1.2}
+.cover-stat span{display:block;margin-top:1.5mm;color:#66715e;font-size:9pt}
+.cover-art-wrap{position:relative;min-height:82mm;margin:4mm -3mm 0;overflow:hidden;border-radius:3mm}
+.cover-field{display:block;width:100%;height:84mm;object-fit:cover;object-position:center 55%;opacity:.96}
+.cover-dna{position:absolute;top:-5mm;right:-5mm;width:55mm;height:95mm;object-fit:cover;object-position:right center;opacity:.24;mix-blend-mode:multiply}
+.cover-caption{position:absolute;left:5mm;bottom:4mm;padding:2.4mm 4mm;border:1px solid rgba(203,211,190,.72);border-radius:2mm;background:rgba(251,250,245,.84);color:#496346;font-size:8pt;letter-spacing:.07em}
+.cover-bottom{display:flex;justify-content:space-between;align-items:end;gap:6mm;margin-top:3mm;color:#77806e;font-size:8pt;letter-spacing:.1em}
+.cover-bottom{font-size:7.4pt;letter-spacing:.06em}.cover-bottom span:first-child{min-width:48mm;white-space:nowrap}.cover-bottom span:last-child{text-align:right}
+.print-toc{padding-top:13mm}
+.section-kicker{margin:0 0 2mm;color:#78856f;font:600 8pt Georgia,serif;letter-spacing:.22em}
+.page-heading{display:flex;align-items:end;justify-content:space-between;gap:12mm;margin-bottom:7mm;padding-bottom:4mm;border-bottom:1px solid #abb8a6}
+.page-heading h1{margin:0;color:var(--forest);font-size:25pt;line-height:1.25}
+.page-heading .toc-total{color:#586653;font-size:10pt;white-space:nowrap}
+.toc-groups{display:grid;gap:7mm}
+.toc-group-title{display:flex;align-items:baseline;gap:3mm;margin:0 0 2mm;padding-bottom:2mm;border-bottom:1px solid #d5ddcf;color:var(--forest);font-size:14pt}
+.toc-group-title small{color:#768071;font:600 7pt Georgia,serif;letter-spacing:.16em}
+.toc-group-title em{margin-left:auto;color:#6b7565;font-size:8pt;font-style:normal}
+.toc-row{display:grid;grid-template-columns:10mm minmax(0,1fr) 29mm 10mm;align-items:baseline;gap:2mm;min-height:7.4mm;padding:1.25mm 0;border-bottom:1px solid #e3e4db;text-decoration:none}
+.toc-row:hover{background:#f1f2e8}
+.toc-num{color:#74805f;font:600 9pt Georgia,serif}
+.toc-title{overflow-wrap:anywhere;color:#2f342f;font-size:8.2pt;line-height:1.45}
+.toc-journal{overflow:hidden;color:#687365;font-size:7pt;text-align:right;text-overflow:ellipsis;white-space:nowrap}
+.toc-page{color:var(--forest);font:8pt Georgia,serif;text-align:right}
+.toc-page::before{content:"· "}
+.print-article{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:267mm;padding:0 1mm;break-before:page;page-break-before:always;break-inside:auto}
+.article-inner{position:relative;z-index:1;display:flex;flex:1;flex-direction:column;min-height:267mm}
+.article-ornament{position:absolute;z-index:0;top:16mm;right:-5mm;width:45mm;height:128mm;object-fit:cover;object-position:right center;opacity:.14;pointer-events:none}
+.article-brandbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 3mm;border-bottom:1px solid #c8d1c1;color:var(--forest);font-size:8pt}
+.article-brandbar .brand-left{font-weight:700;letter-spacing:.08em}
+.article-brandbar .brand-left small{margin-left:2mm;color:#75816c;font:6.5pt Georgia,serif;letter-spacing:.18em}
+.article-brandbar .brand-right{color:#63705e;font-size:7.2pt}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:2.5mm;margin:6mm 0 4mm;color:#586151;font-size:8pt}
+.meta-journal{color:var(--forest);font-size:12pt;font-weight:700;font-style:italic}
+.meta-pill{padding:.8mm 2.2mm;border-radius:2mm;background:#edf0e5;color:#355840;font-size:7.5pt}
+.meta-sep{color:#adb6a8}
+.meta-tags{margin-left:1mm;color:#6f786a}
+.meta-date{margin-left:auto;color:#6a7267}
+.article-title-zh{margin:0;color:var(--forest);font-size:24pt;line-height:1.36;letter-spacing:.015em;overflow-wrap:anywhere}
+.article-title-en{margin:2.5mm 0 0;color:#6c756d;font:9pt/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.article-rule{width:16mm;height:1mm;margin:4mm 0 5mm;background:#315f40}
+.finding-bar{display:grid;grid-template-columns:25mm minmax(0,1fr);gap:4mm;align-items:start;margin:0;padding:3mm 4mm;border-left:1.1mm solid #315e3c;border-radius:1mm;background:#f0f1e6}
+.finding-label{padding-right:3mm;border-right:1px solid #c6cfbd;color:var(--forest);font-size:10pt;font-weight:700}
+.finding-text{color:#30352f;font-size:9pt;line-height:1.6}
+.article-grid{display:grid;flex:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"what finding" "why next";align-content:start;gap:7mm 11mm;margin:8mm 1mm 6mm}
+.module{min-width:0;break-inside:avoid;page-break-inside:avoid}
+.module h2{margin:0 0 2.4mm;padding-bottom:2mm;border-bottom:1px solid #abb9a6;color:var(--forest);font-size:13pt;line-height:1.35}
+.module p{margin:0;color:#303530;font-size:9pt;line-height:1.74;overflow-wrap:anywhere}
+.module-what{grid-area:what}.module-finding{grid-area:finding}.module-why{grid-area:why}.module-next{grid-area:next}
+.article-stage{margin:5mm 1mm 4mm;padding-top:3mm;border-top:1px solid #e0e3d9;color:#66715f;font-size:7.5pt;line-height:1.5}
+.article-stage b{margin-right:2mm;color:#44553f}
+.article-foot{display:flex;align-items:center;flex-wrap:wrap;gap:2mm;padding-top:3mm;border-top:1px solid #bfc9b9;color:#606a5f;font-size:7.2pt}
+.article-foot .affil{flex:1;min-width:34mm;text-align:center}
+.article-foot a{color:var(--forest);text-decoration-color:#9ba995;text-underline-offset:2px}
+.article-foot .doi,.article-foot .pmid{white-space:nowrap}
+.article-foot .source-link{margin-left:auto;font-weight:700;white-space:nowrap}
+.article-foot>*+*{padding-left:3mm;border-left:1px solid #c8d1c1}
+.print-article .module,.print-article .article-foot{break-inside:avoid;page-break-inside:avoid}
+[data-mode="article"] .print-cover,[data-mode="article"] .print-toc{display:none}
+[data-mode="article"] .print-article:not(.selected-article){display:none}
+@media(max-width:800px){
+  .print-toolbar{justify-content:flex-start;overflow:auto}
+  .print-toolbar .toolbar-title{min-width:max-content}
+  .print-stack{width:100%;margin:12px auto 40px;overflow:auto}
+  .print-page{margin:0 10px 15px;transform-origin:top left}
+}
+@media print{
+  @page{size:A4 portrait;margin:15mm;
+    @top-left{content:"";font-family:"Noto Serif SC","Songti SC",serif;font-size:7pt;color:#466047}
+    @top-right{content:"";font-family:"Noto Serif SC","Songti SC",serif;font-size:7pt;color:#6e786b}
+    @bottom-left{content:"PLANT GENOMICS WEEKLY DIGEST";font-family:Georgia,serif;font-size:6.5pt;letter-spacing:1pt;color:#899181}
+    @bottom-right{content:"2026年第48周 · " counter(page) " / " counter(pages);font-family:Georgia,"Songti SC",serif;font-size:7pt;color:#53624f}
+  }
+  @page:first{@top-left{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-right{content:""}}
+  html,body{width:auto;height:auto;background:white}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-toolbar{display:none!important}
+  .print-stack{display:block;width:auto;margin:0;overflow:visible}
+  .print-page{width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;overflow:visible;box-shadow:none}
+  .print-cover{min-height:267mm;padding:8mm 7mm 4mm;break-after:page;page-break-after:always}
+  .print-cover .brandline{padding-bottom:5mm}
+  .cover-kicker{margin-top:13mm}
+  .cover-title{font-size:34pt}
+  .cover-art-wrap{min-height:71mm}
+  .cover-field{height:73mm}
+  .print-toc{padding-top:1mm}
+  .page-heading{margin-bottom:6mm}
+  .print-article{min-height:267mm}
+  .article-inner{min-height:267mm}
+  [data-mode="article"] .print-article{break-before:auto;page-break-before:auto}
+  .print-article:first-of-type{break-before:page;page-break-before:always}
+  [data-mode="article"] .print-article:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head>
+<body data-mode="issue">
+<div class="print-toolbar">
+  <strong class="toolbar-title">基因组雷达　·　2026年第48周</strong>
+  <span class="toolbar-mode" id="toolbarMode">整期 PDF 预览</span>
+  <button type="button" onclick="window.print()" class="primary">打印 / 保存 PDF</button>
+  <a href="index.html">返回本期网页</a>
+</div>
+<main class="print-stack">
+
+<section class="print-page print-cover" aria-label="简报封面">
+  <div class="cover-top">
+    <div class="brandline">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 43V10" stroke="currentColor" stroke-width="2"/><path d="M23 27C12 26 7 19 7 9c10 1 16 7 16 18Z" fill="#e9eddc" stroke="currentColor" stroke-width="1.7"/><path d="M25 31c1-11 7-17 17-18-1 10-7 16-17 18Z" fill="#e9eddc" stroke="currentColor" stroke-width="1.7"/><path d="m11 12 12 13m15-8L26 29M16 43h17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="brand-name">基因组雷达</span><span class="brand-en">GENOME RADAR</span>
+    </div>
+    <p class="cover-kicker">PLANT GENOMICS · WEEKLY READING</p>
+    <h1 class="cover-title"><span>植物基因组学</span><span>文献简报</span></h1>
+    <p class="cover-subtitle">PLANT GENOMICS WEEKLY DIGEST</p>
+    <div class="cover-rule"></div>
+    <p class="cover-issue">2026年第48周</p>
+    <p class="cover-window">检索窗口　2026-11-19 ~ 2026-11-29</p>
+    <div class="cover-summary"><div class="cover-stat"><strong>20</strong><span>篇精选文献</span></div><div class="cover-stat"><strong>16</strong><span>研究文章</span></div><div class="cover-stat"><strong>4</strong><span>方法工具</span></div></div>
+  </div>
+  <div class="cover-art-wrap">
+    <img class="cover-field" src="../assets/search-maize-banner.png" alt="玉米田与植株学术插画">
+    <img class="cover-dna" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+    <span class="cover-caption">PLANT GENOMICS · WEEKLY ARCHIVE</span>
+  </div>
+  <div class="cover-bottom"><span>基因组雷达　·　GENOME RADAR</span><span>Plant Physiol 7　·　Plant J 5　·　New Phytol 2　·　Plant Cell Environ 2　·　Mol Plant 1</span></div>
+</section>
+
+<section class="print-page print-toc" aria-label="本期目录">
+  <p class="section-kicker">CONTENTS OF THIS ISSUE</p>
+  <div class="page-heading"><h1>本期目录</h1><span class="toc-total">20 篇　·　2026年第48周</span></div>
+  <div class="toc-groups"><section class="toc-group"><h2 class="toc-group-title">研究文章<small>RESEARCH ARTICLES</small><em>共 16 篇</em></h2><a class="toc-row" href="#article-02" data-toc-number="2"><span class="toc-num">02</span><span class="toc-title">整合单核转录组与QTL定位解析甘蔗糖积累的细胞类型特异调控</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="2">4</span></a><a class="toc-row" href="#article-04" data-toc-number="4"><span class="toc-num">04</span><span class="toc-title">把有害突变纳入预测框架以解释适应性演化</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="4">6</span></a><a class="toc-row" href="#article-06" data-toc-number="6"><span class="toc-num">06</span><span class="toc-title">独脚金内酯经 PtoERF5 调控杨树次生木质部发育</span><span class="toc-journal">New Phytol</span><span class="toc-page" data-for="6">8</span></a><a class="toc-row" href="#article-07" data-toc-number="7"><span class="toc-num">07</span><span class="toc-title">低温抑制m6A去甲基化酶PpALKBH9稳定PpFUL4转录本延缓桃成熟</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="7">9</span></a><a class="toc-row" href="#article-08" data-toc-number="8"><span class="toc-num">08</span><span class="toc-title">SRPKIIs 磷酸化 SR45 调控 HAB1 可变剪接以拮抗 ABA</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="8">10</span></a><a class="toc-row" href="#article-09" data-toc-number="9"><span class="toc-num">09</span><span class="toc-title">定位小麦条锈菌 AvrYr7 杂合位点并解析等位基因表达差异</span><span class="toc-journal">Nat Plants</span><span class="toc-page" data-for="9">11</span></a><a class="toc-row" href="#article-10" data-toc-number="10"><span class="toc-num">10</span><span class="toc-title">鉴定梨CC-NB-LRR蛋白PbCNL1及其对细菌与真菌病害的抗性</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="10">12</span></a><a class="toc-row" href="#article-11" data-toc-number="11"><span class="toc-num">11</span><span class="toc-title">敲除 lncWOX5 加速杨树不定根形成</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="11">13</span></a><a class="toc-row" href="#article-13" data-toc-number="13"><span class="toc-num">13</span><span class="toc-title">解析 Ryd4Hb 渗入大麦对蚜虫与 BYDV 的多重抗性</span><span class="toc-journal">New Phytol</span><span class="toc-page" data-for="13">15</span></a><a class="toc-row" href="#article-14" data-toc-number="14"><span class="toc-num">14</span><span class="toc-title">病原诱导角质层蜡质积累介导玉米抗弯孢叶斑病</span><span class="toc-journal">Plant Cell Environ</span><span class="toc-page" data-for="14">16</span></a><a class="toc-row" href="#article-15" data-toc-number="15"><span class="toc-num">15</span><span class="toc-title">鉴定大豆 GmHAL3a/b 互作模块经辅酶 A 合成增强耐盐性</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="15">17</span></a><a class="toc-row" href="#article-16" data-toc-number="16"><span class="toc-num">16</span><span class="toc-title">鉴定 CgADC 连接 S-RNase 与花粉管活性氧响应</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="16">18</span></a><a class="toc-row" href="#article-17" data-toc-number="17"><span class="toc-num">17</span><span class="toc-title">过表达 miR164 提升匍匐翦股颖抗旱性并降低结构刚性</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="17">19</span></a><a class="toc-row" href="#article-18" data-toc-number="18"><span class="toc-num">18</span><span class="toc-title">揭示赤霉素经 miR396-GRF-GIF 正反馈环调控梨果个</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="18">20</span></a><a class="toc-row" href="#article-19" data-toc-number="19"><span class="toc-num">19</span><span class="toc-title">大豆苷靶向COP1抑制拟南芥根伸长</span><span class="toc-journal">J Integr Plant Biol</span><span class="toc-page" data-for="19">21</span></a><a class="toc-row" href="#article-20" data-toc-number="20"><span class="toc-num">20</span><span class="toc-title">吲哚在茶园田间同时抑制害虫并重塑品质代谢</span><span class="toc-journal">Plant Cell Environ</span><span class="toc-page" data-for="20">22</span></a></section><section class="toc-group"><h2 class="toc-group-title">方法工具<small>METHODS & TOOLS</small><em>共 4 篇</em></h2><a class="toc-row" href="#article-01" data-toc-number="1"><span class="toc-num">01</span><span class="toc-title">建立悬钩子属木本植物模式系统</span><span class="toc-journal">Mol Plant</span><span class="toc-page" data-for="1">3</span></a><a class="toc-row" href="#article-03" data-toc-number="3"><span class="toc-num">03</span><span class="toc-title">用长读长测序补全野生稻转录组与注释</span><span class="toc-journal">Genome Biol</span><span class="toc-page" data-for="3">5</span></a><a class="toc-row" href="#article-05" data-toc-number="5"><span class="toc-num">05</span><span class="toc-title">鉴定 OsCAX4 并解析其盐胁迫下离子稳态调控</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="5">7</span></a><a class="toc-row" href="#article-12" data-toc-number="12"><span class="toc-num">12</span><span class="toc-title">以小立碗藓作植物合成生物学底盘</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="12">14</span></a></section></div>
+</section>
+
+<article class="print-article" id="article-01" data-article-number="1" aria-label="文章 01">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 01</span></div>
+    <div class="article-meta"><span class="meta-journal">Mol Plant</span><span class="meta-pill">1区 Top</span><span class="meta-pill">IF 17.1</span><span class="meta-sep">│</span><span class="meta-tags">组装与注释 / 方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date">2026-11-26</span></div>
+    <h1 class="article-title-zh">建立悬钩子属木本植物模式系统</h1>
+    <p class="article-title-en">Development of Rubus hirsutus as a woody-plant model system.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">两个端粒到端粒基因组加无组织培养转化，使约500个基因在木本灌木中快速稳定转化。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以木本灌木 Rubus hirsutus 为对象，从头组装两个端粒到端粒的蔷薇亚科基因组，结合转录组与泛基因组分析；并开发基于叶片、免组织培养、免抗生素的转化方法，以及发根农杆菌介导的基因编辑途径。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>两个端粒到端粒基因组显示蔷薇亚科在基因与基因组层面广泛分化，对应数百个野生种与数千个栽培品种的表型变异；序贯转化策略实现多基因聚合，并获早花转基因株系，约500个基因被快速稳定转化，若干基因与调控网络完成功能鉴定。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>木本植物长期缺少可操作模式系统，此项工作把基因组注释、转化与多基因聚合放在同一物种内，使做蔷薇科比较基因组与木本功能验证的团队可直接迁移这套转化与编辑流程。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>约500个基因的转化与早花株系尚需在更多蔷薇亚科物种中检验可迁移性，且免组织培养转化在非叶片组织与稳定遗传中的效率仍待独立重复验证。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>模式系统构建 + 两个端粒到端粒基因组</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1016/j.molp.2026.11.011">DOI 10.1016/j.molp.2026.11.011</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43099931/">PMID 43099931</a> <span class="affil">华中农业大学园艺林学学院</span> <a class="source-link" href="https://doi.org/10.1016/j.molp.2026.11.011">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-02" data-article-number="2" aria-label="文章 02">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 02</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">单细胞与空间 / 变异与关联</span><span class="meta-pill">原创研究</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">整合单核转录组与QTL定位解析甘蔗糖积累的细胞类型特异调控</h1>
+    <p class="article-title-en">Integrating snRNA-seq, QTL mapping, and eQTL analyses identifies cell-type-specific transcriptional regulators of sugar accumulation in sugarcane.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">甘蔗高糖茎秆的薄壁细胞在转录层面提前关闭糖酵解与磷酸戊糖途径，指向蔗糖滞留。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以甘蔗茎秆为材料，构建首个单核转录组图谱，划分七类主要细胞及其转录程序；比较高糖与低糖茎秆薄壁细胞的转录状态，并用拟时序分析比较不同基因型的转录时序；再将单核RNA测序与数量性状位点（QTL）、表达数量性状位点（eQTL）定位整合，把糖相关位点对应到细胞类型特异的表达模块。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>高糖样本中糖酵解与磷酸戊糖途径基因早期受抑制，碳分解减弱、转向蔗糖滞留；低糖基因型分解与运输通路激活延长，高糖基因型蔗糖相关程序提前稳定。整合分析得到205个候选基因，GCS1、KING1、CCA1与6号染色体多个同源QTL关联，RT-qPCR证实三者在高糖薄壁细胞中表达升高，与单核测序一致。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把糖含量QTL从染色体区段落到具体细胞类型的表达模块，提示甘蔗高糖性状的差异更多体现在薄壁细胞的转录时序而非单一基因；做甘蔗遗传定位与代谢调控的课题组可据此重排候选基因优先级。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>205个候选基因中哪些真正改变蔗糖积累，还缺在薄壁细胞中逐个敲低或过表达的验证；单核图谱目前只覆盖茎秆，其他组织的细胞类型是否共享同一调控模块尚未检验。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>单核图谱 + QTL/eQTL整合 + 205个候选基因</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71265">DOI 10.1111/tpj.71265</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43107656/">PMID 43107656</a> <span class="affil">广西大学甘蔗生物育种实验室</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71265">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-03" data-article-number="3" aria-label="文章 03">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 03</span></div>
+    <div class="article-meta"><span class="meta-journal">Genome Biol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 10.1</span><span class="meta-sep">│</span><span class="meta-tags">组装与注释 / 方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date">2026-08-29</span></div>
+    <h1 class="article-title-zh">用长读长测序补全野生稻转录组与注释</h1>
+    <p class="article-title-en">Single-molecule long-read sequencing reveals transcriptome complexity and enhances annotation in wild rice.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">Iso-Seq 在两种野生稻中检出 48,876 与 69,180 个转录本异构体，逾 40% 基因存在可变剪接。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以澳洲类野生稻 O. rufipogon Aus 与 O. meridionalis 为材料，将单分子长读长测序（Iso-Seq）与短读长 RNA-seq 联合，比对现有参考注释，重建转录组并修正基因模型。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>Iso-Seq 捕获逾 60% 注释基因，其中逾 40% 具可变异构体，现有注释仅约 10%；补回非翻译区、提升 BUSCO 完整性，新识别 2,021 与 2,645 个新基因，纠正数百个错误融合基因，并发现数千个未注释异构体，含物种特异编码转录本与长非编码 RNA。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>栽培稻中已鉴定的 OsMADS1、GS1 功能异构体同样存在于野生种，说明多个功能转录变体在驯化前已出现；做基因家族与驯化转录本比较的研究者需按异构体而非单基因模型重新核对结论。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场把 Iso-Seq 异构体与野生稻群体转录本结构变异、田间性状关联起来的验证，以判断哪些异构体真正参与表型分化。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>长读长测序 + 两个 AA 基因组野生稻转录组</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1186/s13059-026-04259-9">DOI 10.1186/s13059-026-04259-9</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43073672/">PMID 43073672</a> <span class="affil">昆士兰大学农业与食品创新联盟</span> <a class="source-link" href="https://doi.org/10.1186/s13059-026-04259-9">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-04" data-article-number="4" aria-label="文章 04">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 04</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">进化与比较 / 变异与关联</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-24</span></div>
+    <h1 class="article-title-zh">把有害突变纳入预测框架以解释适应性演化</h1>
+    <p class="article-title-en">Deleterious mutations: from fundamental evolutionary insights to crop improvement and conservation.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">综述梳理有害突变的识别策略与跨物种、跨种群变异，并给出番茄靶向修饰案例。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以有害突变这一基因组内部阻碍适应的因素为对象，综述现有识别策略，汇总其跨物种与种群的变异，讨论影响其在自然种群中存留的演化因素，并考察将有害突变纳入预测框架后对种群存续与适应潜力的解释力。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>有害突变在基因组内持续产生，是阻碍适应的决定因素之一；识别策略已形成体系，其变异在物种与种群间可被汇总比较；纳入预测框架后，对种群存续与适应潜力的理解得到改善，并关联作物育种与生物多样性保护；番茄案例显示靶向遗传修饰可缓解单个有害突变的影响。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把有害突变从注释清单里的附带项提升为预测种群存续与适应潜力的显式变量，改变了仅凭外部环境解释适应的判断；做作物育种与保护遗传学的读者可直接借用其识别与汇总思路重排候选位点。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场跨物种的验证：将有害突变负荷纳入预测框架后，能否在独立种群中复现其对存续与适应潜力的解释力，而非停留在综述汇总与单基因案例。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>综述 + 番茄靶向修饰案例</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag874">DOI 10.1093/plphys/kiag874</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43075805/">PMID 43075805</a> <span class="affil">中国科学院植物研究所</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag874">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-05" data-article-number="5" aria-label="文章 05">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 05</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联 / 方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">鉴定 OsCAX4 并解析其盐胁迫下离子稳态调控</h1>
+    <p class="article-title-en">The cation/H+ exchanger OsCAX4 enhances salt tolerance and grain yield via OsSOS2-dependent regulation in rice.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">全基因组关联分析锁定 OsCAX4，其 Hap_2 单倍型赋予水稻最强耐盐表型。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以盐胁迫下根与地上部干重为性状，对水稻自然群体做全基因组关联分析，定位到编码阳离子/H+ 交换器的 OsCAX4；结合遗传与生理分析，检测 Na+、K+ 分布与活性氧生成，并比较不同种质编码区自然变异。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>OsCAX4 通过木质部装载协同减少 Na+ 积累、促进 K+ 保留，维持地上部低 Na+/K+ 比；编码区自然变异显著影响耐盐性，Hap_2 多见于粳稻且耐盐最强；过表达在正常与盐胁迫下均提高每穗粒数、千粒重与产量；OsSOS2 磷酸化 OsCAX4，过表达 OsSOS2 增强耐盐，其敲除加剧敏感，而 OsCAX4 过表达可挽救 ossos2 突变体盐敏感表型。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>耐盐育种长期缺少可解释自然变异的位点，OsCAX4 的 Hap_2 把种质差异与离子稳态直接连起来；做单倍型筛选与标记辅助选择的水稻育种者，可据此重排亲本组合，而非只依赖表型筛选。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺在盐渍田多环境、多背景下的产量验证，以及 Hap_2 导入主栽品种后 Na+/K+ 比与产量能否同步兑现。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>关联定位 + 遗传验证 + 田间产量评价</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71251">DOI 10.1111/tpj.71251</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43104269/">PMID 43104269</a> <span class="affil">江西科技师范大学生命科学学院</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71251">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-06" data-article-number="6" aria-label="文章 06">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 06</span></div>
+    <div class="article-meta"><span class="meta-journal">New Phytol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 8.3</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控 / 进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-25</span></div>
+    <h1 class="article-title-zh">独脚金内酯经 PtoERF5 调控杨树次生木质部发育</h1>
+    <p class="article-title-en">Strigolactone signaling shapes secondary xylem development through a PtoERF5-mediated allelic regulatory module in Populus.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">独脚金内酯信号经 PtoERF5 调控杨树次生木质部发育，其转录激活域的自然等位变异改变下游输出。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以毛白杨为材料，外施合成独脚金内酯类似物 rac-GR24 并过表达或敲低 PtoMAX1a，结合转录组谱与候选基因关联分析，锁定 AP2/ERF 转录因子 PtoERF5，并在 ptoerf5-KD 植株中检验其对 rac-GR24 响应的依赖性。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>rac-GR24 与 PtoMAX1a 过表达促进次生木质部分化、次生细胞壁增厚与木质素积累，敲低则表型相反；ptoerf5-KD 中 rac-GR24 诱导的分化与壁增厚明显减弱。PtoERF5 直接激活 PtoVND6-C2 与 PtoXCP1，rac-GR24 以 PtoERF5 依赖方式增强该激活；PtoERF5 转录激活域的自然等位变异改变其激活能力，造成下游转录输出差异；PtoVND6-C2 进一步激活 PtoMYB20。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把独脚金内酯从地上部分枝调控扩展到木材形成，并给出 PtoERF5 等位变异影响下游转录输出的证据；做杨树群体关联与木材性状育种的人，可把 PtoERF5 激活域变异作为候选位点重新检验。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺在自然群体中检验 PtoERF5 激活域等位变异与木材性状的关联，以及田间验证该模块对木质素含量的实际效应。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>基因调控验证 + 毛白杨遗传材料</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/nph.71773">DOI 10.1111/nph.71773</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43094052/">PMID 43094052</a> <span class="affil">北京林业大学生物科学与技术学院</span> <a class="source-link" href="https://doi.org/10.1111/nph.71773">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-07" data-article-number="7" aria-label="文章 07">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 07</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-26</span></div>
+    <h1 class="article-title-zh">低温抑制m6A去甲基化酶PpALKBH9稳定PpFUL4转录本延缓桃成熟</h1>
+    <p class="article-title-en">A cold-repressed m6A demethylase PpALKBH9 modulates PpFUL4 transcript stability and ethylene-associated ripening in peach.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">低温储存通过抑制PpALKBH9表达，维持PpFUL4 3&#x27;UTR的m6A修饰并降低其转录本丰度，从而延缓桃果实乙烯生成与软化。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以桃果实为材料，结合生理指标测定、RNA测序、m6A测序及桃组织与异源系统中的功能验证，解析低温延迟成熟中的表观转录组调控。低温储存延缓乙烯生成与果实软化，并抑制常温成熟中整体m6A丰度的生理性下降；转录组与表观转录组联合分析显示储存期间m6A重塑与转录本丰度变化广泛偶联。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>PpALKBH9在体外和体内均具m6A去甲基化酶活性，且受低温抑制。过表达PpALKBH9提高桃乙烯生成，沉默则降低乙烯生成；过表达还加速转基因番茄果实成熟。PpALKBH9降低PpFUL4 3&#x27;非翻译区m6A富集并延长其mRNA半衰期；低温储存则增加该位点m6A富集、降低PpFUL4转录本丰度。过表达PpFUL4促进桃果实乙烯生成并提高成熟相关基因表达。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>将采后成熟的调控节点从激素与转录层面前移到m6A修饰层：低温并非被动减缓代谢，而是通过压制PpALKBH9维持PpFUL4转录本的m6A高修饰状态，从而限制其稳定性。采后生理与果实品质调控领域可直接检验这一去甲基化酶—靶转录本轴在其它跃变型果实中的保守性。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺在桃遗传背景中稳定敲除或敲低PpALKBH9的采后表型验证，以排除瞬时过表达与异源番茄系统的背景干扰；PpFUL4 3&#x27;UTR的m6A位点是否由特定阅读蛋白识别并决定降解速率，尚需直接的位点突变与结合实验确认。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>生理测定+多组学+桃与番茄功能验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag884">DOI 10.1093/plphys/kiag884</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43097466/">PMID 43097466</a> <span class="affil">浙江大学农业与生物技术学院园艺系</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag884">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-08" data-article-number="8" aria-label="文章 08">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 08</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-20</span></div>
+    <h1 class="article-title-zh">SRPKIIs 磷酸化 SR45 调控 HAB1 可变剪接以拮抗 ABA</h1>
+    <p class="article-title-en">SRPKIIs modulate HAB1 alternative splicing to counteract ABA-induced suppression of seedling establishment in Arabidopsis.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">srpkii 三突变体在早期发育中对 ABA 超敏，SRPKIIs 经 SR45 磷酸化提升 HAB1.1 异构体产量。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以拟南芥 srpkii 三突变体为材料，结合遗传与分子分析及全基因组剪接分析，检测 SRPKIIs 对 ABA 核心信号组分可变剪接模式的调控，并用遗传互补与上位性分析定位 ABI4 与 SRPKIIs 的上下游关系。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>srpkii 三突变体早期发育对 ABA 超敏；SRPKIIs 增强 HAB1.1 并抑制 HAB1.2 异构体产生，HAB1.1 过表达可恢复突变体 ABA 敏感性；ABA 经 ABI4 直接转录抑制 SRPKIIs，srpkii 部分挽救 abi4 的 ABA 不敏感；SRPKIIs 磷酸化 SR45 调控 HAB1 剪接。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把 ABA 诱导的可变剪接从现象推进到可分解的转录—磷酸化回路：ABI4 抑制 SRPKIIs、SRPKIIs 经 SR45 定夺 HAB1 异构体比例。研究 ABA 信号与剪接调控的人可据此重排反馈环路的因果次序。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>SR45 磷酸化位点与 HAB1 剪接之间的定量关系尚缺体外重构验证；ABI4–SRPKIIs–HAB1 回路在胁迫条件下的动态也需时间分辨数据检验。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>遗传上位性 + 全基因组剪接分析</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag860">DOI 10.1093/plphys/kiag860</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43063012/">PMID 43063012</a> <span class="affil">山东师范大学生命科学学院</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag860">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-09" data-article-number="9" aria-label="文章 09">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 09</span></div>
+    <div class="article-meta"><span class="meta-journal">Nat Plants</span><span class="meta-pill">1区 Top</span><span class="meta-pill">IF 15.8</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联 / 进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-27</span></div>
+    <h1 class="article-title-zh">定位小麦条锈菌 AvrYr7 杂合位点并解析等位基因表达差异</h1>
+    <p class="article-title-en">Map-based cloning and functional characterization of AvrYr7 from Puccinia striiformis f. sp. tritici.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">小麦条锈菌 AvrYr7 为杂合位点，一个等位基因在侵染期优势表达并触发 Yr7 依赖性细胞死亡。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以小麦条锈菌（Puccinia striiformis f. sp. tritici）为对象，结合双亲作图与全基因组关联分析，在基因组中定位 AvrYr7 为杂合位点；两个等位基因中一个在侵染期优势表达，编码分泌型、定位于细胞核的效应蛋白。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>优势表达等位基因编码的效应蛋白触发 Yr7 依赖性细胞死亡；弱表达等位基因在异源表达时仍保留 Yr7 依赖性活性，表明等位基因特异性表达参与毒性变异。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把 AvrYr7 的毒性差异归因于等位基因表达剂量而非编码序列功能丧失，提示效应基因杂合与表达调控是抗性品种失效的潜在变量；小麦抗病育种与锈菌群体基因组学可据此调整毒性监测的判读。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还需在更多条锈菌群体中验证 AvrYr7 等位基因表达差异与田间毒性表型的对应关系，并确认杂合位点在无性繁殖下的稳定性。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>双亲作图 + 全基因组关联分析定位</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1038/s41477-026-02487-2">DOI 10.1038/s41477-026-02487-2</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43104064/">PMID 43104064</a> <span class="affil">西北农林科技大学植物保护学院</span> <a class="source-link" href="https://doi.org/10.1038/s41477-026-02487-2">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-10" data-article-number="10" aria-label="文章 10">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 10</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-25</span></div>
+    <h1 class="article-title-zh">鉴定梨CC-NB-LRR蛋白PbCNL1及其对细菌与真菌病害的抗性</h1>
+    <p class="article-title-en">PbCNL1, a CC-NB-LRR R protein from &#x27;duli&#x27; pear (Pyrus betulifolia Bunge), mediates resistance to bacterial and fungal pathogens.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">野生杜梨PbCNL1由2838 bp基因编码，过表达后同时增强对链格孢和Pst DC3000的抗性。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以拟南芥AtRPM1氨基酸序列检索野生杜梨基因组，获得同源CC-NB-LRR蛋白PbCNL1，与AtRPM1一致性29.4%且保留保守结构域。在梨愈伤组织、果实、叶片及稳定转基因拟南芥中过表达PbCNL1，并接种链格孢与Pst DC3000；同时鉴定三个PbRIN4同源蛋白并检测互作。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>过表达PbCNL1在梨愈伤、果实、叶片及转基因拟南芥中增强对链格孢的抗性，在梨果实、烟草叶片及转基因拟南芥中增强对Pst DC3000的抗性，并降低对flg22的敏感性；PR1、PR5、NPR1及水杨酸相关基因持续上调。PbCNL1以质膜依赖方式与PbRIN4-1/2/3互作，PbRIN4-2进一步增强对两种病原的抗性，且不依赖其S-酰化与磷酸化状态。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>RIN4在拟南芥中被视为AtRPM1的guardee，而PbRIN4-2对PbCNL1介导的抗性起正向增强作用，提示梨中RIN4的功能关系不能照搬拟南芥模型；做梨砧木抗病改良或NB-LRR信号研究的人可据此重新评估RIN4的角色。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺PbCNL1与PbRIN4-2在梨稳定转基因材料中的抗病验证，以及田间接种条件下该模块是否维持对两种病原的正向调控。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>异源表达与瞬时/稳定转化验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag883">DOI 10.1093/plphys/kiag883</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43084605/">PMID 43084605</a> <span class="affil">河北农业大学园艺学院</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag883">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-11" data-article-number="11" aria-label="文章 11">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 11</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">敲除 lncWOX5 加速杨树不定根形成</h1>
+    <p class="article-title-en">The long non-coding RNA lncWOX5 modulates auxin-responsive adventitious root formation in poplar.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">lncWOX5 敲除后杨树不定根发生加快、数量增加，伴随 PeWOX5a 表达上升。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以杨树（Populus deltoides × P. euramericana，无性系‘Nanlin 895’）为材料，用 CRISPR/Cas9 构建独立 lncWOX5 敲除系，结合已报道的过表达证据，并借助放线菌素 D 处理与转录组分析，追踪敲除根中生长素相关转录变化及生长素处理后的时序表达。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>独立敲除系不定根出现加快、形成量增加，生长素响应表型改变，邻近 WOX 基因 PeWOX5a 表达升高；放线菌素 D 处理显示编辑系中 lncWOX5 转录本稳定性下降，过表达与敲除背景下 PeWOX5a 的相反响应支持二者表达呈反向关联；敲除根转录组显示生长素相关转录的广泛变化。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把不定根形成的调控从信号有无推进到响应幅度的定量层面，做木本植物再生与生长素通路的研究者可据此把 lncRNA 作为调节节点纳入表型解释，而非只关注蛋白编码基因。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺 lncWOX5 与 PeWOX5a 之间直接调控关系的分子验证，以及该模块在其他杨树无性系和田间生根条件下的表现是否一致。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>CRISPR 敲除 + 转录组与稳定性实验</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71204">DOI 10.1111/tpj.71204</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43070208/">PMID 43070208</a> <span class="affil">南京林业大学</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71204">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-12" data-article-number="12" aria-label="文章 12">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 12</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">方法与工具 / 进化与比较</span><span class="meta-pill">方法工具</span><span class="meta-date">2026-11-20</span></div>
+    <h1 class="article-title-zh">以小立碗藓作植物合成生物学底盘</h1>
+    <p class="article-title-en">Moss is more: The moss Physcomitrium patens as an ideal chassis for plant synthetic biology.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">小立碗藓凭单倍体、高同源重组效率与附加体维持能力，成为植物合成生物学底盘候选。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以小立碗藓（Physcomitrium patens）为对象，对照拟南芥与玉米等传统生物技术材料，梳理其生活周期短、实验操作简便、单倍体、同源重组整合转基因效率更高及可维持附加体等特性，并汇总转化盒构建、DNA 与 RNA 编辑、显微成像与表达定量报告系统等工具包。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>上述特性已支撑小立碗藓用于合成基因组、重组蛋白生产、代谢工程与人工细胞器工程；其局限在于重复基因数量多，涉及对原生基因进行微调时会造成麻烦，但摘要判断这不阻碍其成为地球与未来太空探索中的合成生物学模型。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>对做植物底盘选型的人，这份梳理把判断从「开花植物默认」移向苔藓：单倍体与高同源重组效率直接改变基因编辑与合成基因组的设计前提，附加体维持则多出一条转基因表达与操作的路径。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场在重复基因背景下对原生基因微调的实际验证，以确认多拷贝问题在代谢工程与人工细胞器改造中的可控程度。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>综述 + 小立碗藓应用与工具包梳理</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag876">DOI 10.1093/plphys/kiag876</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43063008/">PMID 43063008</a> <span class="affil">西澳大学分子科学学院</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag876">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-13" data-article-number="13" aria-label="文章 13">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 13</span></div>
+    <div class="article-meta"><span class="meta-journal">New Phytol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 8.3</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联 / 进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-20</span></div>
+    <h1 class="article-title-zh">解析 Ryd4Hb 渗入大麦对蚜虫与 BYDV 的多重抗性</h1>
+    <p class="article-title-en">Coordinated immune, chloroplast and chemical defences underpin BYDV and aphid resistance in barley carrying a Ryd4Hb introgression.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">携带 Ryd4Hb 渗入的 SY Kestrel 以挥发物拒蚜、阻碍韧皮部取食并抑制 BYDV 建立。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以携带 H. bulbosum 来源 Ryd4Hb 渗入的大麦杂交种 SY Kestrel 为材料，整合蚜虫行为与电生理测定、病毒定量、叶绿素荧光、转录组、代谢组及小 RNA 谱分析，并用功能测定检验候选防御代谢物对蚜虫存活的影响。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>SY Kestrel 组成型挥发物介导拒避，取食后抗性表现为韧皮部取食受损、蚜虫适合度下降与 BYDV 建立受抑；带毒蚜虫胁迫下光系统 II 功能维持，α-亚麻酸衍生 oxylipin 代谢重编程，苯丙烷与氨基酸代谢相关代谢物降低蚜虫存活。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>抗性并非单一基因效应：Ryd4Hb 核心抗性与更大渗入背景带来的附加防御表型可区分，这改变了对该位点育种价值的判断；研究蚜传病毒抗性的人可据此把挥发物拒避与取食后抗性分开评估。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场验证：将 Ryd4Hb 核心抗性与背景来源的附加防御表型在分离群体中拆开，确认各自对 BYDV 传播的独立贡献。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>多组学联用 + 行为与功能测定</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/nph.71725">DOI 10.1111/nph.71725</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43059351/">PMID 43059351</a> <span class="affil">诺丁汉大学生物科学学院植物与作物科学部</span> <a class="source-link" href="https://doi.org/10.1111/nph.71725">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-14" data-article-number="14" aria-label="文章 14">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 14</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Cell Environ</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.0</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-27</span></div>
+    <h1 class="article-title-zh">病原诱导角质层蜡质积累介导玉米抗弯孢叶斑病</h1>
+    <p class="article-title-en">Pathogen‑Induced Accumulation of Cuticular Wax Mediates Resistance Against Curvularia Leaf Spot in Maize.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">334份玉米自交系中CIMBL77抗、B73感，接种后CIMBL77叶面蜡质颗粒更多更大，去蜡即抗性下降。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>对334份玉米自交系做弯孢叶斑病抗性评价，筛出高抗CIMBL77与高感B73；细胞学与转录组比较二者接种后早期响应，扫描电镜观察叶表皮蜡质颗粒，人工去蜡验证蜡质与抗性的关系，并对早期响应基因ZmWAX2做功能鉴定。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>CIMBL77中弯孢菌菌丝被限制在表皮细胞层，免疫响应启动早于B73；角质、软木脂与蜡质合成通路仅在CIMBL77早期侵染时显著富集。接种后CIMBL77叶面蜡质颗粒数量更多、体积更大，人工去蜡显著降低抗性；Zmwax2功能缺失突变体抗性减弱。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把角质层蜡质从静态物理屏障改写为可诱导的防御组分，抗性判断不再只看蜡质本底厚度，而要看接种后能否增量沉积；做玉米抗病遗传改良与抗性评价的人可据此把诱导型蜡质基因纳入筛选。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺在多个遗传背景中验证ZmWAX2等诱导型蜡质基因的剂量效应，以及田间自然侵染条件下蜡质增量与抗性的定量关系。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>基因功能鉴定 + 334份自交系抗性评价</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/pce.71095">DOI 10.1111/pce.71095</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43102497/">PMID 43102497</a> <span class="affil">河南农业大学农学院</span> <a class="source-link" href="https://doi.org/10.1111/pce.71095">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-15" data-article-number="15" aria-label="文章 15">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 15</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-25</span></div>
+    <h1 class="article-title-zh">鉴定大豆 GmHAL3a/b 互作模块经辅酶 A 合成增强耐盐性</h1>
+    <p class="article-title-en">Two GmHAL3 members interact to enhance salt tolerance in soybean by modulating coenzyme A biosynthesis.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">GmHAL3a 与 GmHAL3b 需同时存在方能耐盐，过表达 GmHAL3b 维持盐胁迫下 Na+/K+ 比与叶绿素。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以大豆为材料，过表达 GmHAL3b 并构建 CRISPR-Cas9 突变体，鉴定 GmMYB68 为 GmHAL3b 的直接转录激活因子；GmHAL3b 与同源蛋白 GmHAL3a 发生物理互作，借助转基因毛根在野生型与 GmHAL3a 敲除背景中比较过表达效应，并结合转录组分析盐响应基因表达。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>过表达 GmHAL3b 维持盐胁迫下 Na+/K+ 比、叶绿素与地上部生物量，其突变体盐敏感；GmHAL3a 过表达同样提升耐盐性，单突变与双突变均盐敏感。毛根中 GmHAL3b 过表达仅在野生型背景起效，GmHAL3a 敲除背景无效。过表达系乙酰辅酶 A 高于野生型，双突变体更低；外施泛酸使突变体生长、叶绿素与地上部生物量大幅恢复，幅度大于野生型。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>耐盐不能按单基因冗余理解：两个同源基因缺一即失效，这改变了大豆耐盐位点筛选与单基因过表达的策略判断；做盐胁迫表型与辅酶 A 代谢的课题组可直接借用该双突变体与毛根互补体系。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺田间盐碱条件下的全生育期验证，以及外施泛酸在非转基因栽培大豆中能否复现突变体上的恢复幅度。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>转基因过表达 + CRISPR 突变体 + 毛根验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag869">DOI 10.1093/plphys/kiag869</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43084621/">PMID 43084621</a> <span class="affil">中山生物育种实验室</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag869">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-16" data-article-number="16" aria-label="文章 16">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 16</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">鉴定 CgADC 连接 S-RNase 与花粉管活性氧响应</h1>
+    <p class="article-title-en">S-RNase activates arginine decarboxylase to modulate redox responses during self-incompatibility in pummelo.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">花粉表达的 CgADC 与多个 S 单倍型 S-RNase 结合，在亲和性不匹配条件下转录显著升高。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以柚（Citrus grandis）自交不亲和花粉管为对象，系统发育与结构分析将 CgADC 归入保守的精氨酸脱羧酶家族，分子对接预测其与 S-RNase 存在疏水互作界面；酵母双杂交、分裂荧光素酶互补、pull-down 与亚细胞定位验证 CgADC 与多个 S 单倍型 S-RNase 结合。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>CgADC 转录本在非亲和条件下显著升高，重组 CgADC 经 S-RNase 体外处理后酶活增强；反义寡核苷酸抑制 CgADC 显著缩短花粉管；外源重组 CgADC 部分缓解花粉管生长抑制，并伴随活性氧相关荧光格局改变，但其进入花粉管细胞质未被直接证明。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把自交不亲和的花粉管排斥从 S 位点单基因解释，扩展到非 S 位点 ADC 与活性氧的偶联，提示柑橘自交不亲和表型筛选需纳入修饰位点；做花粉管胁迫与活性氧成像的团队可直接借用这套互作与酶活验证组合。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺 CgADC 蛋白进入花粉管细胞质的直接证据，以及 ADC 催化产物与活性氧清除之间的因果链条验证。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>蛋白互作验证 + 花粉管功能实验</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71201">DOI 10.1111/tpj.71201</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43081705/">PMID 43081705</a> <span class="affil">华中农业大学园艺林学学院</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71201">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-17" data-article-number="17" aria-label="文章 17">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 17</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-19</span></div>
+    <h1 class="article-title-zh">过表达 miR164 提升匍匐翦股颖抗旱性并降低结构刚性</h1>
+    <p class="article-title-en">The miR164-NAC module differentially regulates drought and salt tolerance in creeping bentgrass.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">miR164 过表达降低匍匐翦股颖结构刚性却增强抗旱性，敲低则提高生物量并增强耐盐性。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以 C3 冷季型多年生草坪草匍匐翦股颖（Agrostis stolonifera L.）为材料，构建 miR164 过表达与靶标模拟敲低转基因株系，测定生理、解剖、激素组成与转录组，并直接操纵 miR164 靶标 AsNAC2。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>miR164 过表达降低结构刚性、增强抗旱性；敲低提高生物量与结构刚性、增强耐盐性但加剧干旱敏感。AsNAC2 过表达与敲低均严重矮化，敲低致发育完全停滞；过表达株系矮化伴随低耗水，干旱下表现更优。敲低与 NAC 过表达株系耐盐性一致提升，源于 NAC 依赖的胁迫调控结合基序上调 Na⁺/H⁺ 反向转运体 AsNHX1。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>多年生草中 miR164 的功能此前缺乏实验证据；此处过表达与敲低对抗旱、耐盐的方向相反，说明不能把 miR164 当作单向抗逆开关，做草类抗逆改良时须先确定调控方向与剂量。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场在田间多年生草群体中的剂量梯度验证：过表达与敲低株系的抗旱、耐盐优势能否在多年生长与反复胁迫下维持，AsNAC2 的窄剂量窗口能否稳定操作。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>转基因株系 + 生理解剖与转录组</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag866">DOI 10.1093/plphys/kiag866</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43053685/">PMID 43053685</a> <span class="affil">Clemson University Departm</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag866">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-18" data-article-number="18" aria-label="文章 18">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 18</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">揭示赤霉素经 miR396-GRF-GIF 正反馈环调控梨果个</h1>
+    <p class="article-title-en">A novel positive feedback loop comprising miR396-GRF-GIF modulates pear fruit size by upregulating CYP82D1 and chitinase-like genes.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">赤霉素处理显著促进梨果实膨大，其信号经 miR396a/b-GRF4a-GIF1 正反馈环放大。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以梨果实与愈伤组织为材料，经赤霉素处理结合转录组分析，锁定三个受赤霉素上调的细胞生长相关基因 PcGIF1、PcCYP82D1、PcChi5a-L；在梨愈伤中逐一过表达与沉默验证其功能，并解析 PcGRF4a 与 PcGIF1 的转录复合体及 miR396a/b 的调控关系。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>过表达 PcGIF1、PcCYP82D1、PcChi5a-L 各自显著增大愈伤细胞并促进生长，单独沉默则抑制上述表型；PcGRF4a 直接激活三个基因，并与 PcGIF1 形成复合体增强对 PcCYP82D1 和 PcChi5a-L 的转录激活；miR396a/b 抑制 PcGRF4a，赤霉素信号又抑制 miR396a/b，构成正反馈环。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>梨等多年生木本果树的赤霉素调控果个机制此前基本空白，此环把激素信号、miRNA 与转录复合体串成一条可检验的因果链；做梨或近缘果树果个遗传解析与分子标记开发的人，可直接把 miR396a/b-GRF4a-GIF1 作为候选模块纳入自己的群体。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>该环在稳定转基因梨株系或自然群体中能否复现果个差异尚未验证；赤霉素信号抑制 miR396a/b 的具体中间组分仍缺直接证据。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>转录组 + 梨愈伤功能验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71216">DOI 10.1111/tpj.71216</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43107662/">PMID 43107662</a> <span class="affil">南京农业大学园艺学院</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71216">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-19" data-article-number="19" aria-label="文章 19">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 19</span></div>
+    <div class="article-meta"><span class="meta-journal">J Integr Plant Biol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 9.3</span><span class="meta-sep">│</span><span class="meta-tags">进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-19</span></div>
+    <h1 class="article-title-zh">大豆苷靶向COP1抑制拟南芥根伸长</h1>
+    <p class="article-title-en">Daidzin, an allelochemical from Pueraria, inhibits root growth by targeting COP1.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">大豆苷以光增强方式抑制根伸长，与COP1直接结合的解离常数为2.39 μM。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以入侵植物葛的异黄酮大豆苷为对象，在拟南芥中经化学遗传筛选锁定光信号核心调控因子COP1，结合共聚焦成像、免疫印迹、CETSA、MST、分子对接及转录组分析，追踪大豆苷的作用路径。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>COP1突变体对大豆苷抗性显著增强，过表达株系则超敏；大豆苷促进COP1核积累并提高其总蛋白量，以COP1依赖方式降低HY5丰度，与COP1直接结合（Kd=2.39 μM），主要结合WD40结构域；处理根转录组呈广泛COP1依赖重编程，自噬与氧化胁迫通路富集、根发育程序受抑，野生型根活性氧与自噬活性升高而在cop1突变体中缺失或减弱。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把入侵植物化感物质的靶点落到保守光信号调控因子上，提示化感作用需在光照条件下评估；做化感物质靶点鉴定与除草剂先导筛选的实验室，可直接借用这套化学遗传筛选加结合验证的路径。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺田间或自然群落中光照条件与大豆苷浓度组合下的竞争实验，以及COP1-WD40结合位点突变体能否在整株水平复现抗性。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>化学遗传筛选 + 靶点结合验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/jipb.70448">DOI 10.1111/jipb.70448</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43059163/">PMID 43059163</a> <span class="affil">中国中医科学院实验研究中心</span> <a class="source-link" href="https://doi.org/10.1111/jipb.70448">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-20" data-article-number="20" aria-label="文章 20">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第48周　·　文章 20</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Cell Environ</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.0</span><span class="meta-sep">│</span><span class="meta-tags">进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-11-26</span></div>
+    <h1 class="article-title-zh">吲哚在茶园田间同时抑制害虫并重塑品质代谢</h1>
+    <p class="article-title-en">Indole Coordinates Ecological Defence and Quality-Related Metabolism in Tea Plants.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">田间两年试验显示，吲哚处理压低叶蝉、粉虱等刺吸式害虫，并降低儿茶素与咖啡因、提高茶氨酸。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以茶树（Camellia sinensis）为对象，2022与2023年在茶园开展田间试验，采用缓释暴露与叶面喷施两种施药方式，调查害虫种群与天敌群落；2023年采集叶片，测定关键滋味代谢物并做转录组分析。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>吲哚持续抑制茶小绿叶蝉、粉虱与柑橘粉虱等主要刺吸式害虫，同时提高捕食性蜘蛛与寄生蜂丰度，且对不同植食类群作用具选择性；代谢上降低苦味相关的儿茶素与咖啡因，提高鲜甜相关的氨基酸尤其是茶氨酸；转录组显示苯丙烷与类黄酮代谢被重定向，抑制儿茶素合成。叶面喷施的生态、代谢与转录响应强于缓释暴露。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把挥发性信号物从「吸引天敌」的单一生态功能，扩展到同时改写品质代谢，说明田间施用一种化合物可兼顾防控与风味；做茶树次生代谢与害虫生态调控的人可据此重新评估吲哚的田间定位。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场多地点、多品种的田间验证，确认害虫抑制与儿茶素、咖啡因下降在非试验年份与不同茶园管理下是否稳定复现。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>田间试验 + 两年虫情与一年转录组</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/pce.71009">DOI 10.1111/pce.71009</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43096712/">PMID 43096712</a> <span class="affil">中国农业科学院茶叶研究所</span> <a class="source-link" href="https://doi.org/10.1111/pce.71009">原始论文 ↗</a></footer>
+  </div>
+</article>
+</main>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var mode=params.get('mode')==='article'?'article':'issue';
+  document.body.dataset.mode=mode;
+  if(mode==='article'){
+    var issueLabel=(document.querySelector('.brand-right')||{textContent:''}).textContent.split('　·　')[0].replace(/["\\]/g,'');
+    var firstPageFooter=document.createElement('style');
+    firstPageFooter.textContent='@media print{@page:first{@bottom-left{content:"PLANT GENOMICS WEEKLY DIGEST";font-family:Georgia,serif;font-size:6.5pt;letter-spacing:1pt;color:#899181}@bottom-right{content:"'+issueLabel+' · " counter(page) " / " counter(pages);font-family:Georgia,"Songti SC",serif;font-size:7pt;color:#53624f}}}';
+    document.head.appendChild(firstPageFooter);
+  }
+  var articles=[].slice.call(document.querySelectorAll('.print-article'));
+  var selected=Math.max(1,parseInt(params.get('article')||'1',10)||1);
+  articles.forEach(function(article){
+    if(Number(article.dataset.articleNumber)===selected) article.classList.add('selected-article');
+  });
+  document.getElementById('toolbarMode').textContent=mode==='article'?'单篇文章 PDF 预览':'整期 PDF 预览';
+  function updatePageNumbers(){
+    var page=3, pageBodyMm=267;
+    articles.forEach(function(article){
+      var height=article.getBoundingClientRect().height;
+      var pageCount=Math.max(1,Math.ceil((height-1)/(pageBodyMm*3.779527559)));
+      article.dataset.pageCount=String(pageCount);
+      var row=document.querySelector('.toc-page[data-for="'+article.dataset.articleNumber+'"]');
+      if(row) row.textContent=String(page);
+      page+=pageCount;
+    });
+  }
+  function refresh(){updatePageNumbers();requestAnimationFrame(updatePageNumbers)}
+  window.addEventListener('load',refresh);
+  window.addEventListener('beforeprint',refresh);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(refresh);
+  window.addEventListener('resize',refresh);
+  document.querySelectorAll('img').forEach(function(img){img.addEventListener('load',refresh,{once:true})});
+  if(params.get('autoprint')==='1'){
+    var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    ready.then(function(){setTimeout(function(){
+      Promise.all([].slice.call(document.images).map(function(img){
+        return img.complete?Promise.resolve():new Promise(function(resolve){img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})})
+      })).then(function(){refresh();setTimeout(function(){window.print()},500)})
+    },350)});
+  }
+})();
+</script>
+</body>
+</html>
