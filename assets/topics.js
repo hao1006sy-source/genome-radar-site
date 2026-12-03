@@ -775,7 +775,6 @@
     if (!els.articlesList) return;
     var starBtns = els.articlesList.querySelectorAll('.btn-star');
     starBtns.forEach(function (btn) {
-      var cmp=document.createElement('a');cmp.className='btn-action gr-compare-add';cmp.textContent='加入对比';cmp.href='compare.html?add='+encodeURIComponent(btn.getAttribute('data-article-id'));btn.after(cmp);
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();

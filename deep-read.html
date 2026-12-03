@@ -141,7 +141,6 @@ document.addEventListener('DOMContentLoaded', function() {
         renderEv();
       });
     });
-    }).join('');
     list.querySelectorAll('[data-del-ev]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         window.GenomeEvidenceStore.removeEvidence(aid, btn.getAttribute('data-del-ev'));

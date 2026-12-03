@@ -93,7 +93,7 @@
         deep.href = basePath + 'deep-read.html?article=' + encodeURIComponent(a.id);
         deep.textContent = '精读';
 
-        let cmp=document.createElement('a');cmp.className='gr-compare-add';cmp.textContent='加入对比';cmp.href=basePath+'compare.html?add='+encodeURIComponent(a.id);b.before(sel, note, deep, cmp);
+        b.before(sel, note, deep);
       });
 
       refresh();

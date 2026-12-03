@@ -70,7 +70,6 @@
             '<p class="wb-rec-reason"><strong>推荐依据：</strong>' + esc(r.reasons.join('；')) + '</p>' +
             '<div class="wb-rec-actions">' +
               '<a class="gr-btn" href="deep-read.html?article=' + encodeURIComponent(a.id || '') + '">精读</a>' +
-              '<a class="gr-btn" href="compare.html" onclick="try{if(window.GenomeCompareStore)window.GenomeCompareStore.addToQueue(' + esc(JSON.stringify({id:a.id,doi:a.doi,title_zh:a.title_zh,title_en:a.title_en,journal:a.journal,publication_date:a.publication_date,primary_species:a.primary_species})) + ')}catch(e){}">加入对比</a>' +
               (a.doi ? '<a class="gr-btn" href="https://doi.org/' + esc(a.doi) + '" target="_blank" rel="noopener noreferrer">原文 DOI</a>' : '') +
             '</div></article>';
         }).join('');

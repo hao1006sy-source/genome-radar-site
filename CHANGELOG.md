@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.1] - 2026-12-03
+
+### Removed
+- **产品精简：移除多文献对比与科研综述工作台**：删除 `compare.html` 及 `compare-*.js` / `compare.css` / `test_compare_modules.js`，清理全站导航栏「文献对比」及搜索、个人文献库、研究专题、周报与首页的「加入对比」入口。
+- **用户数据兼容**：保留用户浏览器中已有的对比项目本地数据，不清除 `localStorage`；`library.js` 导入旧版 JSON 备份时自动兼容并安全忽略 `compareProjects` 字段，确保文献、笔记与证据恢复不受影响。
+
 ## [2.1.0] - 2026-12-03
 
 ### Added
