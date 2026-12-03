@@ -1,0 +1,25 @@
+/* Genome Radar · 公共布局与响应式容器 */
+.gr-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--gr-space-md);
+}
+
+.gr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .gr-container {
+    padding-inline: var(--gr-space-sm);
+  }
+}

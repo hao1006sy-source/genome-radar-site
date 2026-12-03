@@ -220,12 +220,17 @@
     }
   }
 
+  window.GenomeRadarClearToken = function() {
+    sessionStorage.removeItem('gr_sync_github_token');
+    localStorage.removeItem('gr_sync_github_token');
+    localStorage.removeItem(TOKEN_KEY);
+  };
   function checkAndResumeActiveDiscovery() {
     var savedRun = localStorage.getItem(ACTIVE_DISCOVERY_KEY);
     if (!savedRun) return;
     try {
       var runInfo = JSON.parse(savedRun);
-      var githubToken = localStorage.getItem('gr_sync_github_token');
+      var githubToken = sessionStorage.getItem('gr_sync_github_token') || localStorage.getItem('gr_sync_github_token');
       if (runInfo.run_id && githubToken) {
         var elapsed = Date.now() - (runInfo.started_at || 0);
         if (elapsed < 30 * 60 * 1000) {
@@ -250,7 +255,7 @@
       state.taxonomy = await taxRes.json();
 
       // 2. Load profile: priority given to authenticated private production profile
-      var githubToken = localStorage.getItem('gr_sync_github_token');
+      var githubToken = sessionStorage.getItem('gr_sync_github_token') || localStorage.getItem('gr_sync_github_token');
       var localEndpoint = localStorage.getItem('gr_sync_endpoint') || 'http://127.0.0.1:8765/api/profile';
       var localDraftStr = localStorage.getItem(PROFILE_KEY);
       var localDraft = null;
@@ -1311,7 +1316,7 @@
 
       var localHash = await computeProfileSha256(state.profile);
 
-      var githubToken = localStorage.getItem('gr_sync_github_token');
+      var githubToken = sessionStorage.getItem('gr_sync_github_token') || localStorage.getItem('gr_sync_github_token');
       var localEndpoint = localStorage.getItem('gr_sync_endpoint') || 'http://127.0.0.1:8765/api/profile';
 
       var synced = false;
@@ -1584,7 +1589,7 @@
         var reqId = 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
         var triggerTimestamp = Date.now();
         var quota = parseInt($('slider-discovery-quota').value, 10) || 5;
-        var githubToken = localStorage.getItem('gr_sync_github_token');
+        var githubToken = sessionStorage.getItem('gr_sync_github_token') || localStorage.getItem('gr_sync_github_token');
         var localEndpoint = localStorage.getItem('gr_sync_endpoint') || 'http://127.0.0.1:8765/api/profile';
 
         btn.disabled = true;

@@ -1,7 +1,13 @@
 import { setupModules } from './deep-modules.js';
 import {findOA,renderOA} from './oa-finder.js';
 import { setupAI } from './deep-ai.js';
-import { Crepe } from './milkdown.bundle.js';
+let _CrepeClass = null;
+async function loadCrepe() {
+  if (_CrepeClass) return _CrepeClass;
+  const mod = await import('./milkdown.bundle.js');
+  _CrepeClass = mod.Crepe;
+  return _CrepeClass;
+}
 // 论文精读工作台。依赖已存在的 assets/library-store.js；不改变原有收藏/笔记字段。
 const Store = window.GenomeLibrary;
 const $ = id => document.getElementById(id);
@@ -155,6 +161,7 @@ async function displaySection(sectionId, initial = false) {
     $('section-title').textContent = info[1]; $('section-help').textContent = info[2];
     const aiAdvice = $('ai-advice');
     if (aiAdvice) { const value = progressRecord()?.aiInspiration || ''; aiAdvice.hidden = sectionId !== 'inspiration' || !value; aiAdvice.textContent = value; }
+    const Crepe = await loadCrepe();
     const editor = new Crepe({root: $('milkdown-editor'), defaultValue: notes[sectionId] || '', features: {[Crepe.Feature.Toolbar]: false, [Crepe.Feature.BlockEdit]: false, [Crepe.Feature.TopBar]: false, [Crepe.Feature.LinkTooltip]: false, [Crepe.Feature.Latex]: true}});
     editor.on(listener => listener.markdownUpdated((_ctx, markdown) => { if (generation !== editorGeneration || changingSection) return; notes[sectionId] = markdown; dirty(); }));
     await editor.create(); milkEditor = editor; editorBaseline = editor.getMarkdown();

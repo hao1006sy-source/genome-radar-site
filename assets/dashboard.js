@@ -1,0 +1,103 @@
+/* Genome Radar V2.0 · 首页科研工作台控制器 */
+(function() {
+  'use strict';
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function(c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function readJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  async function initDashboard() {
+    var root = document.getElementById('gr-workbench');
+    if (!root) return;
+
+    // 1. 个人本地统计
+    var lib = readJSON('gr_library_v1', { items: {} });
+    var items = lib && lib.items ? Object.values(lib.items) : [];
+    var todoCount = items.filter(function(i) { return !i.status || i.status === 'todo'; }).length;
+    var readingCount = items.filter(function(i) { return i.status === 'reading'; }).length;
+    var elTodo = document.getElementById('wb-stat-todo');
+    var elReading = document.getElementById('wb-stat-reading');
+    if (elTodo) elTodo.textContent = todoCount;
+    if (elReading) elReading.textContent = readingCount;
+
+    // 2. 加载文献索引与科研画像
+    try {
+      var [siRes, profRes] = await Promise.all([
+        fetch('assets/search-index.json'),
+        fetch('assets/data/research-profile.json').catch(function() { return null; })
+      ]);
+      var si = await siRes.json();
+      var articles = si.articles || [];
+      var latestIssue = (si.issues && si.issues[0] && si.issues[0].issue) || '';
+      var latestArticles = articles.filter(function(a) { return a.issue === latestIssue; });
+
+      var elWeekly = document.getElementById('wb-stat-weekly');
+      if (elWeekly) elWeekly.textContent = latestArticles.length || 20;
+
+      var localProf = readJSON('gr_research_profile_v1', null);
+      var remoteProf = profRes && profRes.ok ? await profRes.json() : null;
+      var profile = localProf || remoteProf || {};
+      var elTopics = document.getElementById('wb-stat-topics');
+      if (elTopics) elTopics.textContent = (profile.followed_topics || []).length;
+
+      // 3. 渲染「与你的研究相关」
+      var recBox = document.getElementById('wb-recommendations');
+      if (recBox && window.GenomeRecommendationEngine) {
+        var recs = window.GenomeRecommendationEngine.matchArticles(articles, profile, 4);
+        recBox.innerHTML = recs.map(function(r) {
+          var a = r.article;
+          return '<article class="gr-card wb-rec-card">' +
+            '<div class="wb-rec-meta"><span class="gr-badge">' + esc(a.primary_species || '植物基因组学') + '</span>' +
+            '<span>' + esc(a.journal || '') + ' · ' + esc(a.publication_date || a.issue || '') + '</span></div>' +
+            '<h3><a href="' + esc(a.article_url || ('search.html?q=' + encodeURIComponent(a.doi || a.title_en || ''))) + '">' + esc(a.title_zh || a.title_en) + '</a></h3>' +
+            '<p class="wb-rec-en">' + esc(a.title_en || '') + '</p>' +
+            '<p class="wb-rec-summary">' + esc(a.summary || '') + '</p>' +
+            '<p class="wb-rec-reason"><strong>推荐依据：</strong>' + esc(r.reasons.join('；')) + '</p>' +
+            '<div class="wb-rec-actions">' +
+              '<a class="gr-btn" href="deep-read.html?id=' + encodeURIComponent(a.id || '') + '">精读</a>' +
+              (a.doi ? '<a class="gr-btn" href="https://doi.org/' + esc(a.doi) + '" target="_blank" rel="noopener noreferrer">原文 DOI</a>' : '') +
+            '</div></article>';
+        }).join('');
+      }
+
+      // 4. 渲染「本周学术精选」预览
+      var weeklyBox = document.getElementById('wb-weekly-preview');
+      if (weeklyBox) {
+        weeklyBox.innerHTML = latestArticles.slice(0, 4).map(function(a) {
+          return '<div class="wb-weekly-item">' +
+            '<span class="gr-badge">' + esc(a.primary_topic || a.category || '前沿进展') + '</span>' +
+            '<a href="' + esc(a.article_url || '#') + '">' + esc(a.title_zh || a.title_en) + '</a>' +
+            '<p>' + esc(a.summary || '') + '</p></div>';
+        }).join('');
+      }
+    } catch (e) {
+      console.warn('Dashboard data load warning:', e);
+    }
+
+    // 5. 渲染「继续我的科研任务」
+    var taskBox = document.getElementById('wb-recent-tasks');
+    if (taskBox) {
+      if (!items.length) {
+        taskBox.innerHTML = '<p class="wb-empty">暂无本地阅读或收藏记录。您可以前往 <a href="search.html">全站文献搜索</a> 或 <a href="library.html">个人文献库</a> 开始积累。</p>';
+      } else {
+        taskBox.innerHTML = items.slice(0, 3).map(function(i) {
+          return '<div class="wb-task-item"><strong>' + esc(i.title_zh || i.title_en || i.id) + '</strong>' +
+            '<span>状态：' + esc(i.status === 'reading' ? '在读' : (i.status === 'done' ? '精读完成' : '待读')) + '</span>' +
+            '<a class="gr-btn" href="deep-read.html?id=' + encodeURIComponent(i.id || '') + '">继续精读</a></div>';
+        }).join('');
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDashboard, { once: true });
+  else initDashboard();
+})();

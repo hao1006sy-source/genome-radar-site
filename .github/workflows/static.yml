@@ -21,6 +21,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run data quality & link checks
+        run: python scripts/check_data_quality.py
+      - name: Run JavaScript syntax check
+        run: |
+          for f in assets/ai-settings.js assets/deep-ai.js assets/library-store.js assets/search.js assets/site-nav.js; do
+            node -c "$f"
+          done
+      - name: Check for accidental credential leaks
+        run: |
+          if grep -rnE "(sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|github_pat_[a-zA-Z0-9_]{20,})" assets/ docs/ *.html 2>/dev/null; then
+            echo "Potential credential leak detected!"
+            exit 1
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

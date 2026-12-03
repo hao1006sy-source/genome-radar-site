@@ -371,6 +371,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   <div class="search-status" id="search-status" aria-live="polite" hidden></div>
 </header>
 <main class="page-shell" id="main-content">
+<section id="gr-workbench" class="gr-container" aria-label="个人科研工作台" style="margin-bottom:2rem;">
+  <div class="wb-stats-bar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:1rem 0 1.5rem;">
+    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">本周精选文献</div><strong id="wb-stat-weekly" style="font-size:1.4rem;color:var(--gr-brand-primary);">20</strong></div>
+    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">全站去重文献</div><strong data-stat="deduplicated_article_count" style="font-size:1.4rem;color:var(--gr-brand-primary);">193</strong></div>
+    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">关注研究专题</div><strong id="wb-stat-topics" style="font-size:1.4rem;color:var(--gr-brand-primary);">0</strong></div>
+    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">待阅读文献</div><strong id="wb-stat-todo" style="font-size:1.4rem;color:var(--gr-brand-primary);">0</strong></div>
+    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">正在精读</div><strong id="wb-stat-reading" style="font-size:1.4rem;color:var(--gr-brand-primary);">0</strong></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
+    <section class="gr-card" aria-label="与你的研究相关">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+        <h2 style="margin:0;font-size:1.15rem;color:var(--gr-brand-primary);">与你的研究相关</h2>
+        <a href="my-radar.html" style="font-size:0.85rem;color:var(--gr-brand-accent);">配置科研画像 →</a>
+      </div>
+      <div id="wb-recommendations" style="display:grid;gap:0.85rem;">正在匹配研究文献…</div>
+    </section>
+    <div style="display:grid;gap:1.25rem;align-content:start;">
+      <section class="gr-card" aria-label="本周重要研究发现">
+        <h2 style="margin:0 0 0.8rem;font-size:1.15rem;color:var(--gr-brand-primary);">本周重要研究发现</h2>
+        <div id="wb-weekly-preview" style="display:grid;gap:0.75rem;">正在加载本周精选…</div>
+      </section>
+      <section class="gr-card" aria-label="继续我的科研任务">
+        <h2 style="margin:0 0 0.8rem;font-size:1.15rem;color:var(--gr-brand-primary);">继续我的科研任务</h2>
+        <div id="wb-recent-tasks" style="display:grid;gap:0.65rem;"></div>
+      </section>
+    </div>
+  </div>
+</section>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-intro">
       <p class="intro-kicker">Plant genomics · weekly reading</p>
@@ -396,7 +424,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
     </div>
     <div class="latest-slot">
     <a class="latest-card" href="2026-11-29/index.html" data-searchable="2026年第48周 2026-11-29 20 本周技术线集中在「把变异读全、把调控拆细」：长读长补全野生稻转录组，Iso-Seq 捕获逾 60% 注释基因、补回 2,021 与 2,645 个新基因；悬钩子属两个端粒到端粒基因组支撑约 500 个基因的快速稳定转化与多基因聚合。调控层面，甘蔗单核转录组与 QTL 整合得到 205 个候选基因，梨果个由赤霉素经 miR396-GRF-GIF 正反馈环控制，SRPKIIs 磷酸化 SR45 改变 HAB1 可变剪接以拮抗 ABA。抗性侧，AvrYr7 等位基因表达差异、Ryd4Hb 多重抗性与玉米蜡质介导的抗病共同指向「表达剂量与表皮/韧皮部界面」这两个可操作节点。" aria-label="阅读 2026年第48周，2026-11-29，20 篇精选">
-      <div class="latest-art" aria-hidden="true"><img src="assets/niwa-latest-reference.png" alt="" fetchpriority="high"></div>
+      <div class="latest-art" aria-hidden="true"><img src="assets/niwa-latest-reference.webp" alt="" fetchpriority="high"></div>
       <span class="latest-ribbon">本期最新</span>
       <div class="latest-copy">
         <p class="latest-kicker">本周观察</p>
@@ -700,5 +728,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 <script defer src="assets/radar-terms.js"></script>
 <script defer src="assets/reading-progress.js"></script>
 <script defer src="assets/site-nav.js"></script>
+<script src="assets/recommendation-engine.js"></script>
+<script src="assets/dashboard.js"></script>
 </body>
 </html>

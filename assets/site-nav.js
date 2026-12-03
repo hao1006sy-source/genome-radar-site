@@ -115,6 +115,22 @@
     if (!inner.contains(form)) inner.appendChild(form);
   }
 
+  function loadSiteStats() {
+    var base = document.querySelector('script[src*="site-nav.js"]');
+    var prefix = (base && base.getAttribute('src') || '').replace(/assets\/site-nav\.js.*$/, '');
+    fetch(prefix + 'assets/data/site-stats.json')
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(stats) {
+        if (!stats) return;
+        window.GenomeRadarStats = stats;
+        document.querySelectorAll('[data-stat]').forEach(function(el) {
+          var key = el.getAttribute('data-stat');
+          if (stats[key] !== undefined) el.textContent = stats[key];
+        });
+      })
+      .catch(function() {});
+  }
+
   function init() {
     var header = document.querySelector('header.topbar');
     if (header) initWeekly(header);
@@ -122,6 +138,7 @@
       header = document.querySelector('header.site-header, body > header');
       if (header) initPage(header);
     }
+    loadSiteStats();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();

@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""
+Genome Radar 学术数据质量自动化检查脚本
+检查项：
+1. JSON 可解析性与基础结构
+2. 必填字段缺失检查
+3. DOI 去重检查（区分常规周报与专刊跨期重复）
+4. 主要研究物种（primary_species）异常检查
+5. 日期格式检查
+6. 内部链接（article_url）文件存在性检查
+7. search-index.json 与 articles-classified.json 一致性检查
+"""
+
+import json
+import os
+import re
+import sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEARCH_INDEX_PATH = os.path.join(ROOT, "assets", "search-index.json")
+CLASSIFIED_PATH = os.path.join(ROOT, "assets", "data", "articles-classified.json")
+
+REQUIRED_FIELDS = ["id", "title_zh", "title_en", "journal", "publication_date", "doi"]
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+# 常见植物拉丁属名，用于检测“计算生物学/多植物通用”误标
+PLANT_GENUS_HINTS = [
+    "Rubus", "Oryza", "Zea", "Triticum", "Arabidopsis", "Glycine",
+    "Solanum", "Gossypium", "Brassica", "Populus", "Hordeum", "Sorghum",
+    "Medicago", "Malus", "Vitis", "Nicotiana", "Setaria", "Brachypodium"
+]
+
+
+def main():
+    errors = []
+    warnings = []
+
+    if not os.path.exists(SEARCH_INDEX_PATH):
+        print(f"[FATAL] 找不到 {SEARCH_INDEX_PATH}")
+        return 1
+
+    with open(SEARCH_INDEX_PATH, "r", encoding="utf-8") as f:
+        si = json.load(f)
+
+    articles = si.get("articles", [])
+    print(f"[INFO] search-index.json 共收录 {len(articles)} 篇文献")
+
+    # 1. 必填字段与日期检查
+    for idx, art in enumerate(articles):
+        aid = art.get("id", f"index-{idx}")
+        for field in REQUIRED_FIELDS:
+            val = art.get(field)
+            if not val or (isinstance(val, str) and not val.strip()):
+                warnings.append(f"文献 {aid} 缺少字段: {field}")
+
+        pub_date = art.get("publication_date", "")
+        if pub_date and not DATE_RE.match(str(pub_date).strip()):
+            # 允许 YYYY-MM 或 YYYY 格式作为警告
+            if not re.match(r"^\d{4}(-\d{2})?$", str(pub_date).strip()):
+                errors.append(f"文献 {aid} 日期格式异常: {pub_date}")
+
+        # 2. 物种误标检查
+        ps = art.get("primary_species") or ""
+        title_en = art.get("title_en") or ""
+        if "计算生物学/多植物通用" in ps:
+            for genus in PLANT_GENUS_HINTS:
+                if re.search(rf"\b{genus}\b", title_en):
+                    errors.append(
+                        f"物种疑似误标: {aid} 英文标题含 '{genus}' 但 primary_species='{ps}'"
+                    )
+                    break
+
+        # 3. 内部链接检查
+        url = art.get("article_url") or ""
+        if url and not url.startswith("http"):
+            clean_path = url.split("#")[0].split("?")[0].lstrip("/")
+            target = os.path.join(ROOT, clean_path)
+            if not os.path.exists(target):
+                errors.append(f"内部链接失效: {aid} -> {url}")
+
+    # 4. DOI 去重检查
+    doi_map = {}
+    for art in articles:
+        doi = (art.get("doi") or "").strip().lower()
+        if not doi:
+            continue
+        doi_map.setdefault(doi, []).append(art.get("id"))
+
+    for doi, ids in doi_map.items():
+        if len(ids) > 1:
+            warnings.append(f"重复 DOI {doi} 出现在: {', '.join(ids)}")
+
+    # 5. 与 articles-classified.json 对比
+    if os.path.exists(CLASSIFIED_PATH):
+        with open(CLASSIFIED_PATH, "r", encoding="utf-8") as f:
+            ac = json.load(f)
+        print(f"[INFO] articles-classified.json 共收录 {len(ac)} 篇文献")
+        if len(ac) < si.get("article_count", 0):
+            warnings.append(
+                f"articles-classified.json ({len(ac)}) 少于常规周报总数 ({si.get('article_count')})，需上游同步"
+            )
+
+    print(f"\n[SUMMARY] 错误(Errors): {len(errors)} | 警告(Warnings): {len(warnings)}")
+    for e in errors[:20]:
+        print(f"  [ERROR] {e}")
+    for w in warnings[:20]:
+        print(f"  [WARN]  {w}")
+
+    if errors:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

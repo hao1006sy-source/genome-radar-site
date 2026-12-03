@@ -1,0 +1,54 @@
+/* Genome Radar · 公共组件样式 */
+.gr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--gr-radius-sm);
+  border: 1px solid var(--gr-border-strong);
+  background: var(--gr-bg-card);
+  color: var(--gr-brand-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.gr-btn:hover {
+  background: var(--gr-surface-muted);
+}
+
+.gr-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--gr-focus-ring);
+}
+
+.gr-btn--primary {
+  background: var(--gr-brand-primary);
+  border-color: var(--gr-brand-primary);
+  color: var(--gr-text-inverse);
+}
+
+.gr-btn--primary:hover {
+  background: var(--gr-brand-accent);
+  border-color: var(--gr-brand-accent);
+}
+
+.gr-card {
+  background: var(--gr-bg-card);
+  border: 1px solid var(--gr-border-subtle);
+  border-radius: var(--gr-radius-md);
+  box-shadow: var(--gr-shadow-sm);
+  padding: var(--gr-space-lg);
+}
+
+.gr-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gr-surface-muted);
+  color: var(--gr-brand-primary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}

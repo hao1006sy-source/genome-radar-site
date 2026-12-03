@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/deep-read.css">
 <link rel="stylesheet" href="assets/milkdown.bundle.css">
 <script defer src="assets/library-store.js"></script>
+<script defer src="assets/evidence-store.js"></script>
 <script type="module" src="assets/deep-read.js"></script>
 <link rel="stylesheet" href="assets/ai-settings.css"><script defer src="assets/ai-settings.js"></script></head>
 <body>
@@ -87,5 +88,64 @@
     </section>
   </div>
 </main>
+<section id="gr-evidence-panel" class="gr-container gr-card" aria-label="证据记录" style="margin:1.5rem auto;">
+  <h2 style="margin:0 0 0.75rem;font-size:1.1rem;color:var(--gr-brand-primary);">结构化证据记录（Evidence Store）</h2>
+  <form id="ev-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.6rem;margin-bottom:0.9rem;">
+    <input id="ev-conclusion" placeholder="学术结论（必填）" required style="padding:0.45rem;border:1px solid var(--gr-border-strong);border-radius:6px;">
+    <input id="ev-quote" placeholder="原文证据片段" style="padding:0.45rem;border:1px solid var(--gr-border-strong);border-radius:6px;">
+    <input id="ev-page" type="number" min="1" placeholder="PDF 页码" style="padding:0.45rem;border:1px solid var(--gr-border-strong);border-radius:6px;">
+    <input id="ev-figure" placeholder="Figure / Table 编号" style="padding:0.45rem;border:1px solid var(--gr-border-strong);border-radius:6px;">
+    <select id="ev-status" style="padding:0.45rem;border:1px solid var(--gr-border-strong);border-radius:6px;">
+      <option value="ai_pending">AI 提取，待核验</option>
+      <option value="verified">已人工核验</option>
+      <option value="insufficient">证据不足</option>
+    </select>
+    <button type="submit" class="gr-btn gr-btn--primary">添加证据</button>
+  </form>
+  <div id="ev-list" style="display:grid;gap:0.5rem;font-size:0.9rem;"></div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var params = new URLSearchParams(location.search);
+  var aid = params.get('article') || params.get('id') || 'default';
+  var form = document.getElementById('ev-form'), list = document.getElementById('ev-list');
+  function renderEv() {
+    if (!window.GenomeEvidenceStore || !list) return;
+    var rows = window.GenomeEvidenceStore.getByArticle(aid);
+    if (!rows.length) { list.textContent = '暂无证据记录。'; return; }
+    list.innerHTML = rows.map(function(r) {
+      var st = r.status === 'verified' ? '已人工核验' : (r.status === 'insufficient' ? '证据不足' : 'AI 提取，待核验');
+      return '<div style="padding:0.6rem;border:1px solid var(--gr-border-subtle);border-radius:6px;background:#fff;">' +
+        '<strong>' + r.conclusion.replace(/</g,'&lt;') + '</strong> ' +
+        '<span class="gr-badge">' + st + '</span>' +
+        (r.page ? ' <span class="gr-badge">P.' + r.page + '</span>' : '') +
+        (r.figure ? ' <span class="gr-badge">' + r.figure.replace(/</g,'&lt;') + '</span>' : '') +
+        (r.quote ? '<p style="margin:0.3rem 0 0;color:var(--gr-text-secondary);">“' + r.quote.replace(/</g,'&lt;') + '”</p>' : '') +
+        '<button type="button" data-del-ev="' + r.id + '" style="margin-top:0.35rem;font-size:0.78rem;color:#b42318;background:none;border:none;cursor:pointer;padding:0;">删除</button>' +
+        '</div>';
+    }).join('');
+    list.querySelectorAll('[data-del-ev]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        window.GenomeEvidenceStore.removeEvidence(aid, btn.getAttribute('data-del-ev'));
+        renderEv();
+      });
+    });
+  }
+  if (form) form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!window.GenomeEvidenceStore) return;
+    window.GenomeEvidenceStore.addEvidence(aid, {
+      conclusion: document.getElementById('ev-conclusion').value,
+      quote: document.getElementById('ev-quote').value,
+      page: document.getElementById('ev-page').value,
+      figure: document.getElementById('ev-figure').value,
+      status: document.getElementById('ev-status').value
+    });
+    form.reset();
+    renderEv();
+  });
+  renderEv();
+});
+</script>
 </body>
 </html>

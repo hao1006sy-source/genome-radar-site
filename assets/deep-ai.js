@@ -5,7 +5,7 @@ const prompt=`请基于所提供的论文 PDF，以中文输出 JSON 对象：se
 export function setupAI({Store,article,getFile,saveNotes}){
  const button=document.getElementById('ai-analyze'),panel=document.getElementById('ai-analysis'),status=document.getElementById('ai-analysis-status'),preview=document.getElementById('ai-analysis-preview'),apply=document.getElementById('ai-apply');let draft=null;
  function showError(message){status.textContent=message}
- async function request(url,options){const response=await fetch(url,options);if(!response.ok)throw Error('请求失败（HTTP '+response.status+'），请检查密钥、模型权限、余额及网络。');return response.json()}
+ async function request(url,options,timeoutMs=120000){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeoutMs);try{const response=await fetch(url,{...options,signal:ctrl.signal});if(!response.ok)throw Error('请求失败（HTTP '+response.status+'），请检查密钥、模型权限、余额及网络。');return await response.json()}catch(e){if(e.name==='AbortError')throw Error('请求超时，请检查网络或稍后重试');throw e}finally{clearTimeout(timer)}}
  button.addEventListener('click',async()=>{
   const file=getFile(),key=window.GenomeAISettings?.getKey();if(!file){showError('请先选择本地 PDF。');return}if(!key){showError('请先在 AI 设置中保存个人 API Key。');return}
   if(!confirm('将上传当前 PDF 至 DeepSeek，按页收取解析费，并按输入和输出 Token 收费。费用计入您的 DeepSeek 账号。实际金额以官方账单为准。是否继续？'))return;
