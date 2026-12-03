@@ -31,11 +31,13 @@ jobs:
           node-version: '20'
       - name: Run data quality & link checks
         run: python scripts/check_data_quality.py
-      - name: Run V2.0 module unit tests
-        run: node scripts/test_v2_modules.js
+      - name: Run V2.0 & V2.1 module unit tests
+        run: |
+          node scripts/test_v2_modules.js
+          node scripts/test_compare_modules.js
       - name: Run JavaScript syntax check
         run: |
-          for f in assets/ai-settings.js assets/deep-ai.js assets/library-store.js assets/library.js assets/search.js assets/site-nav.js assets/dashboard.js assets/recommendation-engine.js assets/search-parser.js assets/citation-export.js assets/evidence-store.js assets/deep-report.js; do
+          for f in assets/ai-settings.js assets/deep-ai.js assets/library-store.js assets/library.js assets/search.js assets/site-nav.js assets/dashboard.js assets/recommendation-engine.js assets/search-parser.js assets/citation-export.js assets/evidence-store.js assets/deep-report.js assets/compare-store.js assets/compare-templates.js assets/compare-ai.js assets/compare-export.js assets/compare.js; do
             node -c "$f"
           done
       - name: Check for accidental credential leaks

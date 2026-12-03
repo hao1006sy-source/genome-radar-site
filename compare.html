@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多文献对比工作台 · 基因组雷达</title>
+  <link rel="stylesheet" href="assets/site-nav.css">
+  <link rel="stylesheet" href="assets/ai-settings.css">
+  <link rel="stylesheet" href="assets/compare.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="cmp-shell">
+    <section class="cmp-toolbar" aria-label="对比项目管理">
+      <h1 style="margin:0;font-size:1.2rem;color:var(--gr-brand-primary);">多文献对比工作台</h1>
+      <select id="cmp-project-select" aria-label="选择对比项目"></select>
+      <button type="button" id="cmp-new-project" class="gr-btn">新建项目</button>
+      <select id="cmp-template-select" aria-label="选择科研模板"></select>
+      <input id="cmp-custom-metric" placeholder="新增自定义指标名称" aria-label="新增自定义指标">
+      <button type="button" id="cmp-add-metric" class="gr-btn">添加指标</button>
+    </section>
+
+    <section class="cmp-toolbar" aria-label="添加文献与矩阵操作">
+      <input id="cmp-article-search" list="cmp-article-options" placeholder="搜索索引文献标题或输入 DOI 添加..." style="min-width:260px;flex:1;">
+      <datalist id="cmp-article-options"></datalist>
+      <button type="button" id="cmp-add-article" class="gr-btn gr-btn--primary">加入对比</button>
+      <label><input type="checkbox" id="cmp-unit-norm"> 统一单位(Mb)</label>
+      <label><input type="checkbox" id="cmp-hide-empty"> 隐藏空白指标</label>
+      <label><input type="checkbox" id="cmp-only-diff"> 仅看差异</label>
+      <button type="button" id="cmp-undo" class="gr-btn">撤销</button>
+      <button type="button" id="cmp-ai-extract" class="gr-btn">AI 辅助提取</button>
+    </section>
+
+    <section class="cmp-toolbar" aria-label="导出与备份">
+      <button type="button" id="cmp-exp-csv" class="gr-btn">导出 CSV</button>
+      <button type="button" id="cmp-exp-xls" class="gr-btn">导出 Excel</button>
+      <button type="button" id="cmp-exp-md" class="gr-btn">导出 Markdown</button>
+      <button type="button" id="cmp-exp-json" class="gr-btn">备份 JSON</button>
+      <label class="gr-btn" for="cmp-imp-json">恢复 JSON</label>
+      <input id="cmp-imp-json" type="file" accept=".json,application/json" hidden>
+      <button type="button" id="cmp-print" class="gr-btn">打印 / PDF</button>
+      <span id="cmp-status" role="status" aria-live="polite" style="font-size:0.85rem;color:var(--gr-text-secondary);margin-left:auto;"></span>
+    </section>
+
+    <section class="cmp-table-wrap" aria-label="结构化对比矩阵">
+      <table class="cmp-table" id="cmp-table"></table>
+    </section>
+
+    <section id="cmp-charts" class="cmp-charts" aria-label="可比数值指标可视化"></section>
+  </main>
+
+  <dialog id="cmp-cell-dialog" style="max-width:480px;width:90%;border-radius:10px;border:1px solid var(--gr-border-strong);padding:1.2rem;">
+    <form id="cmp-cell-form" style="display:grid;gap:0.65rem;">
+      <h2 id="cmp-dlg-title" style="margin:0;font-size:1.05rem;">编辑对比单元格</h2>
+      <label>指标值 <input id="cmp-dlg-val" style="width:100%;padding:0.45rem;"></label>
+      <label>缺失状态（值留空时生效）
+        <select id="cmp-dlg-missing" style="width:100%;padding:0.45rem;">
+          <option value="unextracted">未提取</option>
+          <option value="unreported">原文未报告</option>
+          <option value="na">不适用</option>
+          <option value="insufficient">证据不足</option>
+          <option value="pending">待人工核验</option>
+        </select>
+      </label>
+      <label>原文证据片段 <textarea id="cmp-dlg-quote" rows="3" style="width:100%;padding:0.45rem;"></textarea></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+        <label>PDF 页码 <input id="cmp-dlg-page" type="number" min="1" style="width:100%;padding:0.45rem;"></label>
+        <label>图表编号 <input id="cmp-dlg-fig" placeholder="Fig. 1 / Table 1" style="width:100%;padding:0.45rem;"></label>
+      </div>
+      <label>核验状态
+        <select id="cmp-dlg-verify" style="width:100%;padding:0.45rem;">
+          <option value="verified">已人工核验</option>
+          <option value="pending">待核验</option>
+          <option value="insufficient">证据不足</option>
+        </select>
+      </label>
+      <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
+        <button type="button" id="cmp-dlg-cancel" class="gr-btn">取消</button>
+        <button type="submit" class="gr-btn gr-btn--primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="assets/site-nav.js"></script>
+  <script defer src="assets/ai-settings.js"></script>
+  <script defer src="assets/library-store.js"></script>
+  <script defer src="assets/compare-store.js"></script>
+  <script defer src="assets/compare-templates.js"></script>
+  <script defer src="assets/compare-ai.js"></script>
+  <script defer src="assets/compare-export.js"></script>
+  <script defer src="assets/compare.js"></script>
+</body>
+</html>

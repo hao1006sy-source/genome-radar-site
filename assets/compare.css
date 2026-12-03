@@ -1,0 +1,19 @@
+/* Genome Radar V2.1 · 多文献对比工作台样式 */
+body { background: var(--gr-bg-page, #f8f6f0); color: var(--gr-text-primary, #1c241f); font-family: var(--gr-font-sans); margin: 0; }
+.cmp-shell { max-width: 1400px; margin: 1rem auto 3rem; padding: 0 1rem; display: grid; gap: 1rem; }
+.cmp-toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; background: #fff; border: 1px solid var(--gr-border-subtle); border-radius: 10px; padding: 0.85rem 1rem; }
+.cmp-toolbar select, .cmp-toolbar input { padding: 0.42rem 0.6rem; border: 1px solid var(--gr-border-strong); border-radius: 6px; font-size: 0.9rem; background: #fff; }
+.cmp-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--gr-border-subtle); border-radius: 10px; max-height: 70vh; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 720px; }
+.cmp-table th, .cmp-table td { border: 1px solid var(--gr-border-subtle); padding: 0.65rem 0.75rem; vertical-align: top; text-align: left; }
+.cmp-table thead th { position: sticky; top: 0; background: #f2f5eb; z-index: 3; min-width: 220px; }
+.cmp-table th.cmp-sticky-col, .cmp-table td.cmp-sticky-col { position: sticky; left: 0; background: #faf9f5; z-index: 2; min-width: 170px; font-weight: 600; color: var(--gr-brand-primary); }
+.cmp-table thead th.cmp-sticky-col { z-index: 4; background: #e7ebd9; }
+.cmp-cell-val { min-height: 1.5rem; cursor: pointer; white-space: pre-wrap; }
+.cmp-cell-missing { color: var(--gr-text-muted); font-style: italic; }
+.cmp-cell-meta { margin-top: 0.35rem; font-size: 0.78rem; color: var(--gr-text-secondary); display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.cmp-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.cmp-bar-row { display: grid; grid-template-columns: 140px 1fr 70px; gap: 0.5rem; align-items: center; margin: 0.35rem 0; font-size: 0.84rem; }
+.cmp-bar-track { background: #e7ebd9; height: 12px; border-radius: 6px; overflow: hidden; }
+.cmp-bar-fill { background: var(--gr-brand-primary, #173e2d); height: 100%; }
+@media print { .gr-site-header, .cmp-toolbar, .cmp-no-print { display: none !important; } .cmp-table-wrap { max-height: none; overflow: visible; } }

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.0] - 2026-12-03
+
+### Added
+- **多文献对比与科研综述工作台**（`compare.html`、`assets/compare.css`、`assets/compare.js`）：支持多对比项目持久化、2-10 篇论文 DOI 去重添加、左侧固定指标列与顶部固定论文标题的横向对比矩阵、单元格编辑、证据关联、单位标准化（`Gb`/`kb`/`Mb`）、隐藏空白/仅看差异、撤销与自动保存。
+- **七种专业科研对比模板**（`assets/compare-templates.js`）：涵盖基因组组装、泛基因组、GWAS 与群体遗传学、表观基因组学、功能基因组学、单细胞与空间组学及通用文献综述，支持自定义指标。
+- **AI 辅助结构化提取与科研导出**（`assets/compare-ai.js`、`assets/compare-export.js`）：支持基于精读证据/笔记/摘要的 DeepSeek 结构化提取（需用户确认）；支持防公式注入 CSV、多 Sheet Excel XML、Markdown 综述矩阵、JSON 项目备份及可打印报告。
+- **全站导航与首页入口**（`assets/site-nav.js`、`assets/dashboard.js`）：新增「文献对比」导航入口与「加入对比」快捷按钮。
+- **自动化测试与 CI 门禁**（`scripts/test_compare_modules.js`、`.github/workflows/static.yml`）：纳入 V2.1 对比模块单测与语法校验。
+
 ## [2.0.2] - 2026-12-03
 
 ### Fixed
