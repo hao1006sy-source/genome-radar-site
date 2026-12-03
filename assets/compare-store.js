@@ -1,151 +1,21 @@
-/* Genome Radar V2.1 · 多文献对比项目持久化存储 */
-(function(global) {
-  'use strict';
-  var KEY = 'gr_compare_projects_v1';
-
-  function normDoi(doi) {
-    return String(doi || '').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').toLowerCase();
-  }
-
-  function articleKey(a) {
-    var d = normDoi(a && a.doi);
-    return d ? 'doi:' + d : 'id:' + String((a && (a.id || a.articleId)) || '');
-  }
-
-  function blankProject(name, templateId) {
-    var now = new Date().toISOString();
-    return {
-      id: 'cmp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      name: String(name || '未命名对比项目').trim(),
-      templateId: templateId || 'genome_assembly',
-      articles: [],
-      customMetrics: [],
-      cells: {},
-      createdAt: now,
-      updatedAt: now
-    };
-  }
-
-  function readAll() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return { version: 1, activeId: null, projects: [] };
-      var data = JSON.parse(raw);
-      if (!data || !Array.isArray(data.projects)) return { version: 1, activeId: null, projects: [] };
-      return data;
-    } catch (e) {
-      return { version: 1, activeId: null, projects: [] };
-    }
-  }
-
-  function writeAll(data) {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  }
-
-  function getActive() {
-    var data = readAll();
-    if (!data.projects.length) {
-      var p = blankProject('默认植物基因组对比', 'genome_assembly');
-      data.projects.push(p);
-      data.activeId = p.id;
-      writeAll(data);
-      return p;
-    }
-    return data.projects.find(function(p) { return p.id === data.activeId; }) || data.projects[0];
-  }
-
-  function saveProject(proj) {
-    var data = readAll();
-    proj.updatedAt = new Date().toISOString();
-    var idx = data.projects.findIndex(function(p) { return p.id === proj.id; });
-    if (idx >= 0) data.projects[idx] = proj;
-    else data.projects.push(proj);
-    data.activeId = proj.id;
-    writeAll(data);
-    return proj;
-  }
-
-  function addArticle(proj, article) {
-    if (!proj || !article) return { added: false, reason: '无效文献' };
-    if (proj.articles.length >= 10) return { added: false, reason: '最多支持 10 篇文献对比' };
-    var k = articleKey(article);
-    if (proj.articles.some(function(x) { return articleKey(x) === k; })) {
-      return { added: false, reason: '该文献已在对比列表中（DOI/ID 去重）' };
-    }
-    proj.articles.push({
-      id: article.id || article.articleId || k,
-      doi: normDoi(article.doi),
-      title_zh: article.title_zh || '',
-      title_en: article.title_en || '',
-      journal: article.journal || '',
-      publication_date: article.publication_date || article.publication_year || '',
-      primary_species: article.primary_species || '',
-      summary: article.summary || '',
-      article_url: article.article_url || ''
-    });
-    saveProject(proj);
-    return { added: true };
-  }
-
-  function removeArticle(proj, aid) {
-    proj.articles = proj.articles.filter(function(a) { return a.id !== aid && articleKey(a) !== aid; });
-    saveProject(proj);
-  }
-
-  function setCell(proj, articleId, metricId, patch) {
-    var ck = articleId + '::' + metricId;
-    var cur = proj.cells[ck] || {
-      articleId: articleId,
-      metricId: metricId,
-      value: '',
-      numericValue: null,
-      unit: '',
-      originalValue: '',
-      evidenceQuote: '',
-      page: null,
-      figure: '',
-      table: '',
-      sourceType: 'manual',
-      verificationStatus: 'pending',
-      missingReason: 'unextracted'
-    };
-    var next = Object.assign({}, cur, patch || {}, { updatedAt: new Date().toISOString() });
-    if (next.value !== '' && next.value != null) next.missingReason = '';
-    proj.cells[ck] = next;
-    saveProject(proj);
-    return next;
-  }
-
-  function createProject(name, templateId) {
-    var data = readAll();
-    var p = blankProject(name, templateId);
-    data.projects.push(p);
-    data.activeId = p.id;
-    writeAll(data);
-    return p;
-  }
-
-  function setActive(id) {
-    var data = readAll();
-    if (data.projects.some(function(p) { return p.id === id; })) {
-      data.activeId = id;
-      writeAll(data);
-    }
-    return getActive();
-  }
-
-  function addToQueue(article) {
-    var p = getActive();
-    return addArticle(p, article);
-  }
-
-  var api = {
-    KEY: KEY, normDoi: normDoi, articleKey: articleKey,
-    readAll: readAll, writeAll: writeAll, getActive: getActive,
-    saveProject: saveProject, createProject: createProject, setActive: setActive,
-    addArticle: addArticle, removeArticle: removeArticle, setCell: setCell,
-    addToQueue: addToQueue
-  };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else global.GenomeCompareStore = api;
-})(typeof window !== 'undefined' ? window : globalThis);
+(function(g){'use strict';
+const T=typeof module==='object'&&module.exports?require('./compare-templates.js'):g.GenomeCompareTemplates;
+const KEY='gr_compare_v1',MAX=10,states=['unextracted','not_reported','not_applicable','insufficient','pending','verified'];
+const uid=()=>globalThis.crypto?.randomUUID?.()||'c-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+const str=(v,n=20000)=>typeof v==='string'?v.slice(0,n):'';
+const validId=v=>typeof v==='string'&&v.length>0&&v.length<=500&&!['__proto__','constructor','prototype'].includes(v);
+const doi=v=>{let s=String(v||'').trim();try{s=decodeURIComponent(s)}catch{}s=s.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'').toLowerCase();return /^10\.\d{4,9}\/\S+$/.test(s)?s:''};
+function article(a){if(!a||!validId(a.id))throw Error('文献 ID 无效');const out={id:a.id,doi:doi(a.doi)};for(const k of ['title_zh','title_en','journal','publication_date','publication_year','abstract','summary','primary_species','article_url','source'])out[k]=str(a[k]);if(!out.title_zh&&!out.title_en)throw Error('缺少真实文献标题');return out;}
+const key=a=>doi(a.doi)?'doi:'+doi(a.doi):'id:'+a.id;
+const blank=()=>({version:1,active:null,projects:[],customTemplates:[]});
+function metric(m){if(!m||!validId(m.id)||!str(m.label,200).trim()||!['','Mb','%','QV','count'].includes(m.unit||''))throw Error('指标定义无效');return {id:m.id,label:str(m.label,200),unit:m.unit||''};}
+function cell(c,articleId,metricId,definition){if(!c||typeof c!=='object')throw Error('单元格数据无效');const o={articleId,metricId};for(const k of ['value','unit','originalValue','evidenceQuote','figure','table','sourceType','sourceRef','note','comparisonContext','updatedAt'])o[k]=str(c[k]);o.numericValue=typeof c.numericValue==='number'&&Number.isFinite(c.numericValue)&&c.numericValue>=0?c.numericValue:null;if(definition)o.numericValue=definition.unit&&T?T.normalize(o.originalValue||o.value,o.unit,definition.unit):null;o.page=Number.isSafeInteger(c.page)&&c.page>0?c.page:null;o.verificationStatus=states.includes(c.verificationStatus)?c.verificationStatus:'unextracted';if(['unextracted','not_reported','not_applicable','insufficient'].includes(o.verificationStatus)){o.numericValue=null;}if(o.verificationStatus==='verified'&&!o.evidenceQuote.trim())throw Error('人工核验需要证据原文');return o;}
+function validate(s){if(!s||s.version!==1||!Array.isArray(s.projects)||s.projects.length>100)throw Error('对比备份版本或结构无效');const ids=new Set();const projects=s.projects.map(p=>{if(!p||!validId(p.id)||ids.has(p.id)||!str(p.name,120).trim()||!Array.isArray(p.articles)||p.articles.length>MAX||!Array.isArray(p.metrics)||p.metrics.length>100||!Array.isArray(p.cells)||p.cells.length>1000)throw Error('对比项目结构无效');ids.add(p.id);const articles=p.articles.map(article),metrics=p.metrics.map(metric);if(new Set(articles.map(key)).size!==articles.length||new Set(articles.map(a=>a.id)).size!==articles.length||new Set(metrics.map(m=>m.id)).size!==metrics.length)throw Error('重复文献或指标');const ai=new Set(articles.map(a=>a.id)),mi=new Set(metrics.map(m=>m.id)),seen=new Set();const cells=p.cells.map(c=>{if(!c||!ai.has(c.articleId)||!mi.has(c.metricId))throw Error('单元格引用无效');const k=JSON.stringify([c.articleId,c.metricId]);if(seen.has(k))throw Error('重复单元格');seen.add(k);return cell(c,c.articleId,c.metricId,metrics.find(m=>m.id===c.metricId))});return {id:p.id,name:str(p.name,120),template:str(p.template,100),articles,metrics,cells,updatedAt:str(p.updatedAt,80)}});const customTemplates=(s.customTemplates||[]);if(!Array.isArray(customTemplates)||customTemplates.length>50)throw Error('自定义模板格式无效');const tids=new Set();const cleanTemplates=customTemplates.map(t=>{if(!t||!validId(t.id)||tids.has(t.id)||!str(t.name,120).trim()||!Array.isArray(t.metrics)||t.metrics.length>100)throw Error('自定义模板格式无效');tids.add(t.id);const metrics=t.metrics.map(metric);if(new Set(metrics.map(m=>m.id)).size!==metrics.length)throw Error('重复指标');return {id:t.id,name:str(t.name,120),metrics}});return {version:1,active:ids.has(s.active)?s.active:projects[0]?.id||null,projects,customTemplates:cleanTemplates};}
+function read(storage=g.localStorage){const raw=storage.getItem(KEY);return raw?validate(JSON.parse(raw)):blank();}
+function write(s,storage=g.localStorage){const clean=validate(s);storage.setItem(KEY,JSON.stringify(clean));return clean;}
+function create(name,template){return {id:uid(),name:str(name,120).trim()||'未命名对比',template:template.id,articles:[],metrics:template.metrics.map(metric),cells:[],updatedAt:new Date().toISOString()};}
+function add(p,values){const next=p.articles.slice(),seen=new Set(next.map(key));for(const a0 of values){const a=article(a0),k=key(a);if(seen.has(k)||next.some(x=>x.id===a.id))continue;if(next.length>=MAX)throw Error('每个项目最多 10 篇文献');next.push(a);seen.add(k);}p.articles=next;return p;}
+function setCell(p,a,m,data){if(!p.articles.some(x=>x.id===a)||!p.metrics.some(x=>x.id===m))throw Error('文献或指标不存在');const c=cell({...data,updatedAt:new Date().toISOString()},a,m,p.metrics.find(x=>x.id===m));p.cells=p.cells.filter(x=>x.articleId!==a||x.metricId!==m);p.cells.push(c);return c;}
+function merge(current,incoming){const a=validate(current),b=validate(incoming);for(const p of b.projects){const existing=a.projects.find(x=>x.id===p.id);if(existing&&JSON.stringify(existing)===JSON.stringify(p))continue;if(existing){p.id=uid();p.name=(p.name+'（导入副本）').slice(0,120);}a.projects.push(p);}for(const t of b.customTemplates){const old=a.customTemplates.find(x=>x.id===t.id);if(old&&JSON.stringify(old)===JSON.stringify(t))continue;if(old){t.id=uid();t.name=(t.name+'（导入副本）').slice(0,120);}a.customTemplates.push(t)}return validate(a);}
+const api={KEY,MAX,states,uid,doi,key,article,metric,cell,blank,validate,read,write,create,add,setCell,merge};if(typeof module==='object'&&module.exports)module.exports=api;else g.GenomeCompareStore=api;
+})(typeof window==='undefined'?globalThis:window);

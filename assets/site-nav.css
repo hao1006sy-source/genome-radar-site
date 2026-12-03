@@ -54,3 +54,7 @@
   .topbar:has(.gr-week-global) .issue-tag{font-size:10px}
   .topbar:has(.gr-week-global) .tools{gap:0;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
 }
+
+/* 文献对比入口：独立链接，保留原有文献卡片。 */
+.gr-compare-result{min-width:0;display:flex;flex-direction:column;gap:4px}.gr-compare-result>.result-card{flex:1}.gr-compare-add{display:inline-block;align-self:flex-start;color:#315b3e;padding:4px 8px;border:1px solid #a8b8a2;border-radius:4px;font-size:12px;text-decoration:none}.gr-compare-add:hover{background:#e7ebd9}
+@media(max-width:1180px){.gr-header-inner .gr-primary-nav{overflow-x:auto;justify-content:flex-start}}

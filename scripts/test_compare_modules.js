@@ -1,32 +1,17 @@
-const assert = require('assert');
-const tpl = require('../assets/compare-templates.js');
-const exp = require('../assets/compare-export.js');
-const ai = require('../assets/compare-ai.js');
-const store = require('../assets/compare-store.js');
-
-// 1. 七种模板完整性
-assert.strictEqual(Object.keys(tpl.TEMPLATES).length, 7);
-assert.strictEqual(tpl.toMb('1.5 Gb'), 1536);
-assert.strictEqual(tpl.toMb('500 kb'), 0.4883);
-
-// 2. DOI 去重校验
-const proj = { id: 'p1', name: '测试项目', templateId: 'genome_assembly', articles: [], customMetrics: [], cells: {} };
-const r1 = store.normDoi('https://doi.org/10.1016/J.MOLP.2026.11.011');
-assert.strictEqual(r1, '10.1016/j.molp.2026.11.011');
-
-// 3. CSV 防公式注入与 Markdown / Excel XML 导出
-assert.strictEqual(exp.escCsv('=SUM(A1:A2)'), "'=SUM(A1:A2)");
-proj.articles.push({ id: 'a1', title_zh: '蓬蘽基因组', doi: '10.1016/j.molp.2026.11.011', journal: 'Mol Plant', publication_date: '2026-11-29' });
-proj.cells['a1::genome_size'] = { value: '240 Mb', evidenceQuote: '240 Mb assembly', page: 2, verificationStatus: 'verified' };
-const csv = exp.toCSV(proj, tpl.TEMPLATES.genome_assembly.metrics);
-assert(csv.startsWith('\uFEFF') && csv.includes('240 Mb'));
-const md = exp.toMarkdown(proj, tpl.TEMPLATES.genome_assembly.metrics);
-assert(md.includes('| 基因组大小 | 240 Mb |'));
-const xml = exp.toExcelXML(proj, tpl.TEMPLATES.genome_assembly.metrics);
-assert(xml.includes('<Worksheet ss:Name="原始证据">'));
-
-// 4. AI 结构化校验
-const valid = ai.validateAIOutput(JSON.stringify({ metrics: { genome_size: { value: '240 Mb', evidenceQuote: '240 Mb', page: 2 } } }), tpl.TEMPLATES.genome_assembly.metrics);
-assert.strictEqual(valid.genome_size.verificationStatus, 'pending');
-
-console.log('[PASS] All V2.1 compare module tests passed.');
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const S=require('../assets/compare-store.js'),T=require('../assets/compare-templates.js'),A=require('../assets/compare-ai.js'),E=require('../assets/compare-export.js');
+async function main(){
+ assert.equal(T.templates.length,7);assert.equal(T.templates[0].metrics.length,18);
+ assert.equal(T.normalize('2000','kb','Mb'),2);assert.equal(T.normalize('1.2','Gb','Mb'),1200);assert.equal(T.normalize('101','%','%'),null);assert.equal(T.normalize('1.2','count','count'),null);assert.equal(T.normalize('','Mb','Mb'),null);
+ const a={id:'test:a',title_zh:'测试论文甲',doi:'10.0000/test-a'},b={id:'test:b',title_zh:'测试论文乙',doi:'10.0000/test-b'},p=S.create('测试项目',T.templates[0]);S.add(p,[a,{...a,id:'duplicate',doi:'https://doi.org/10.0000/TEST-A'},b]);assert.equal(p.articles.length,2);
+ const m=p.metrics.find(x=>x.label==='基因组大小');S.setCell(p,a.id,m.id,{originalValue:'2',value:'2',unit:'Mb',numericValue:2,evidenceQuote:'测试证据',verificationStatus:'verified',comparisonContext:'测试条件'});
+ assert.throws(()=>S.setCell(p,b.id,m.id,{verificationStatus:'verified'}));const c=S.setCell(p,b.id,m.id,{numericValue:0,verificationStatus:'not_reported'});assert.equal(c.numericValue,null);
+ let s={version:1,active:p.id,projects:[p]},mem=new Map(),storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};S.write(s,storage);assert.deepEqual(S.read(storage),S.validate(s));assert.equal(S.merge(s,s).projects.length,1);const tampered=JSON.parse(JSON.stringify(s));tampered.projects[0].cells[0].numericValue=999;assert.equal(S.validate(tampered).projects[0].cells[0].numericValue,2);const custom={id:'custom-fixture',name:'测试模板',metrics:[m]};assert.equal(S.merge(s,{...S.blank(),customTemplates:[custom]}).customTemplates[0].name,'测试模板');assert.throws(()=>S.validate({...s,projects:[{...p,cells:[{articleId:'unknown',metricId:m.id}]}]}));
+ const src=[{id:'abstract',type:'abstract',text:'Fixture test: genome size 2 Mb.'}];const result={cells:[{metricId:m.id,value:'2',unit:'Mb',quote:'genome size 2 Mb',sourceId:'abstract',status:'reported'}]};assert.equal(A.parse(result,[m],src)[0].verificationStatus,'pending');assert.equal(A.parse({cells:[{...result.cells[0],quote:'invented'}]},[m],src)[0].verificationStatus,'insufficient');assert.throws(()=>A.parse({cells:[result.cells[0],result.cells[0]]},[m],src));
+ const pdf=await A.readPdf({size:10,arrayBuffer:async()=>new ArrayBuffer(10)},async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({numPages:1,getPage:async()=>({getTextContent:async()=>({items:[{str:'Fixture page text'}]})})}),destroy:async()=>{}})}));assert.deepEqual(pdf.pages,[{page:1,text:'Fixture page text'}]);
+ const mock=async()=>({ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(result)}}]})});assert.equal((await A.extract({metrics:[m],src,key:'fixture-only',fetcher:mock}))[0].value,'2');await assert.rejects(A.extract({metrics:[m],src,key:'fixture-only',fetcher:async()=>({ok:false,status:429})}),/429/);
+ p.name='测试项目';assert(E.csv(p).startsWith('\ufeff'));assert(E.markdown(p).includes('原始证据'));assert.equal(E.sheets(p).length,5);assert.equal(E.xlsx(p)[0],80);assert(E.csv({...p,articles:[{...a,title_zh:'=1+1'}]}).includes("'=1+1"));
+ if(process.env.GR_TEST_XLSX)fs.writeFileSync(process.env.GR_TEST_XLSX,E.xlsx(p));console.log('PASS: templates, units, dedup, persistence, backup validation, evidence, mocked AI, CSV, Markdown, XLSX');
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

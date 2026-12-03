@@ -1,228 +1,27 @@
-/* Genome Radar V2.1 · 多文献对比工作台控制器 */
-(function() {
-  'use strict';
-
-  var Store = window.GenomeCompareStore;
-  var Tpl = window.GenomeCompareTemplates;
-  var Exp = window.GenomeCompareExport;
-  var AI = window.GenomeCompareAI;
-
-  var allArticles = [];
-  var undoStack = [];
-  var editing = null;
-
-  function $(id) { return document.getElementById(id); }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
-  }
-  function statusMsg(msg) { var el = $('cmp-status'); if (el) el.textContent = msg; }
-
-  function getMetrics(proj) {
-    var base = (Tpl.TEMPLATES[proj.templateId] || Tpl.TEMPLATES.genome_assembly).metrics;
-    return base.concat(proj.customMetrics || []);
-  }
-
-  function pushUndo(proj) {
-    undoStack.push(JSON.stringify(proj));
-    if (undoStack.length > 20) undoStack.shift();
-  }
-
-  function download(name, content, mime) {
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
-    a.download = name;
-    a.click();
-    setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
-  }
-
-  function renderProjects() {
-    var data = Store.readAll();
-    var active = Store.getActive();
-    var sel = $('cmp-project-select');
-    sel.innerHTML = data.projects.map(function(p) {
-      return '<option value="' + esc(p.id) + '"' + (p.id === active.id ? ' selected' : '') + '>' + esc(p.name) + ' (' + p.articles.length + '篇)</option>';
-    }).join('');
-    var tsel = $('cmp-template-select');
-    tsel.innerHTML = Object.values(Tpl.TEMPLATES).map(function(t) {
-      return '<option value="' + esc(t.id) + '"' + (t.id === active.templateId ? ' selected' : '') + '>' + esc(t.name) + '</option>';
-    }).join('');
-  }
-
-  function renderTable() {
-    var proj = Store.getActive();
-    var metrics = getMetrics(proj);
-    var arts = proj.articles || [];
-    var normUnit = $('cmp-unit-norm').checked;
-    var hideEmpty = $('cmp-hide-empty').checked;
-    var onlyDiff = $('cmp-only-diff').checked;
-
-    var thead = '<thead><tr><th class="cmp-sticky-col">对比指标</th>' + arts.map(function(a) {
-      return '<th><div style="font-weight:700;color:var(--gr-brand-primary);">' + esc(a.title_zh || a.title_en || a.id) + '</div>' +
-        '<div style="font-size:0.78rem;color:var(--gr-text-secondary);margin:0.2rem 0;">' + esc([a.journal, a.publication_date, a.doi].filter(Boolean).join(' · ')) + '</div>' +
-        '<div style="display:flex;gap:0.4rem;"><a href="deep-read.html?article=' + encodeURIComponent(a.id) + '" style="font-size:0.78rem;">精读</a>' +
-        '<button type="button" data-rm-art="' + esc(a.id) + '" style="font-size:0.78rem;color:#b42318;background:none;border:none;cursor:pointer;padding:0;">移除</button></div></th>';
-    }).join('') + '</tr></thead>';
-
-    var bodyRows = metrics.filter(function(m) {
-      if (!hideEmpty && !onlyDiff) return true;
-      var vals = arts.map(function(a) { var c = proj.cells[a.id + '::' + m.id]; return (c && c.value) ? c.value : ''; });
-      if (hideEmpty && vals.every(function(v) { return !v; })) return false;
-      if (onlyDiff && new Set(vals.filter(Boolean)).size <= 1) return false;
-      return true;
-    }).map(function(m) {
-      var tds = arts.map(function(a) {
-        var c = proj.cells[a.id + '::' + m.id] || {};
-        var displayVal = c.value || '';
-        if (normUnit && m.kind === 'size' && displayVal) {
-          var mb = Tpl.toMb(displayVal);
-          if (mb !== null) displayVal = mb + ' Mb';
-        }
-        var missingMap = { unreported: '未报告', unextracted: '未提取', na: '不适用', insufficient: '证据不足', pending: '待核验' };
-        var textHtml = displayVal ? '<div class="cmp-cell-val">' + esc(displayVal) + '</div>' : '<div class="cmp-cell-val cmp-cell-missing">' + esc(missingMap[c.missingReason] || '未提取') + '</div>';
-        var meta = [];
-        if (c.page) meta.push('P.' + c.page);
-        if (c.figure) meta.push(c.figure);
-        if (c.verificationStatus === 'verified') meta.push('✓已核验');
-        return '<td data-edit-cell="' + esc(a.id) + '::' + esc(m.id) + '">' + textHtml + (meta.length ? '<div class="cmp-cell-meta">' + esc(meta.join(' · ')) + '</div>' : '') + '</td>';
-      }).join('');
-      return '<tr><td class="cmp-sticky-col">' + esc(m.label) + '</td>' + tds + '</tr>';
-    }).join('');
-
-    $('cmp-table').innerHTML = thead + '<tbody>' + (bodyRows || '<tr><td colspan="10">请先添加至少 1 篇论文开始对比。</td></tr>') + '</tbody>';
-    renderCharts(proj, metrics);
-  }
-
-  function renderCharts(proj, metrics) {
-    var box = $('cmp-charts');
-    var arts = proj.articles || [];
-    if (!arts.length) { box.innerHTML = ''; return; }
-    var comparable = metrics.filter(function(m) { return m.comparable; });
-    var html = [];
-    comparable.forEach(function(m) {
-      var points = arts.map(function(a) {
-        var c = proj.cells[a.id + '::' + m.id];
-        if (!c || !c.value) return null;
-        var num = m.kind === 'size' ? Tpl.toMb(c.value) : parseFloat(String(c.value).replace(/[^\d.]/g, ''));
-        return (num !== null && !isNaN(num)) ? { label: a.title_zh || a.id, num: num, raw: c.value } : null;
-      }).filter(Boolean);
-      if (points.length < 2) return;
-      var max = Math.max.apply(null, points.map(function(p) { return p.num; })) || 1;
-      html.push('<div class="gr-card"><h3 style="margin:0 0 0.5rem;font-size:0.98rem;">' + esc(m.label) + (m.unit ? ' (' + esc(m.unit) + ')' : '') + '</h3>' +
-        points.map(function(p) {
-          var pct = Math.max(4, Math.round((p.num / max) * 100));
-          return '<div class="cmp-bar-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(p.label) + '</span>' +
-            '<div class="cmp-bar-track"><div class="cmp-bar-fill" style="width:' + pct + '%;"></div></div><span>' + esc(p.raw) + '</span></div>';
-        }).join('') + '</div>');
-    });
-    box.innerHTML = html.join('');
-  }
-
-  function refresh() { renderProjects(); renderTable(); }
-
-  function bind() {
-    $('cmp-project-select').addEventListener('change', function(e) { Store.setActive(e.target.value); refresh(); });
-    $('cmp-new-project').addEventListener('click', function() {
-      var name = prompt('请输入新对比项目名称：', '植物基因组对比 ' + new Date().toLocaleDateString());
-      if (!name) return;
-      Store.createProject(name, $('cmp-template-select').value);
-      refresh();
-    });
-    $('cmp-template-select').addEventListener('change', function(e) {
-      var p = Store.getActive(); pushUndo(p); p.templateId = e.target.value; Store.saveProject(p); refresh();
-    });
-    $('cmp-add-metric').addEventListener('click', function() {
-      var val = $('cmp-custom-metric').value.trim();
-      if (!val) return;
-      var p = Store.getActive(); pushUndo(p);
-      p.customMetrics.push({ id: 'custom_' + Date.now(), label: val, comparable: false });
-      Store.saveProject(p); $('cmp-custom-metric').value = ''; refresh();
-    });
-    $('cmp-add-article').addEventListener('click', function() {
-      var q = $('cmp-article-search').value.trim();
-      if (!q) return;
-      var hit = allArticles.find(function(a) { return (a.title_zh + ' ' + a.title_en + ' ' + a.doi + ' ' + a.id).toLowerCase().indexOf(q.toLowerCase()) !== -1; });
-      if (!hit) hit = { id: 'ext:' + Date.now(), doi: Store.normDoi(q), title_zh: q };
-      var p = Store.getActive(); pushUndo(p);
-      var res = Store.addArticle(p, hit);
-      statusMsg(res.added ? '已加入对比' : res.reason);
-      $('cmp-article-search').value = ''; refresh();
-    });
-    $('cmp-table').addEventListener('click', function(e) {
-      var rm = e.target.closest('[data-rm-art]');
-      if (rm) { var p = Store.getActive(); pushUndo(p); Store.removeArticle(p, rm.getAttribute('data-rm-art')); refresh(); return; }
-      var td = e.target.closest('[data-edit-cell]');
-      if (!td) return;
-      var parts = td.getAttribute('data-edit-cell').split('::');
-      var p2 = Store.getActive(), c = p2.cells[parts[0] + '::' + parts[1]] || {};
-      editing = { aid: parts[0], mid: parts[1] };
-      $('cmp-dlg-val').value = c.value || '';
-      $('cmp-dlg-missing').value = c.missingReason || 'unextracted';
-      $('cmp-dlg-quote').value = c.evidenceQuote || '';
-      $('cmp-dlg-page').value = c.page || '';
-      $('cmp-dlg-fig').value = c.figure || '';
-      $('cmp-dlg-verify').value = c.verificationStatus || 'verified';
-      $('cmp-cell-dialog').showModal();
-    });
-    $('cmp-dlg-cancel').addEventListener('click', function() { $('cmp-cell-dialog').close(); });
-    $('cmp-cell-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      if (!editing) return;
-      var p = Store.getActive(); pushUndo(p);
-      Store.setCell(p, editing.aid, editing.mid, {
-        value: $('cmp-dlg-val').value.trim(),
-        missingReason: $('cmp-dlg-missing').value,
-        evidenceQuote: $('cmp-dlg-quote').value.trim(),
-        page: $('cmp-dlg-page').value ? Number($('cmp-dlg-page').value) : null,
-        figure: $('cmp-dlg-fig').value.trim(),
-        verificationStatus: $('cmp-dlg-verify').value
-      });
-      $('cmp-cell-dialog').close(); refresh(); statusMsg('已保存修改');
-    });
-    ['cmp-unit-norm', 'cmp-hide-empty', 'cmp-only-diff'].forEach(function(id) { $(id).addEventListener('change', renderTable); });
-    $('cmp-undo').addEventListener('click', function() {
-      if (!undoStack.length) { statusMsg('无可撤销操作'); return; }
-      Store.saveProject(JSON.parse(undoStack.pop())); refresh(); statusMsg('已撤销上一步修改');
-    });
-    $('cmp-exp-csv').addEventListener('click', function() { var p = Store.getActive(); download('compare-matrix.csv', Exp.toCSV(p, getMetrics(p)), 'text/csv;charset=utf-8'); });
-    $('cmp-exp-xls').addEventListener('click', function() { var p = Store.getActive(); download('compare-matrix.xls', Exp.toExcelXML(p, getMetrics(p)), 'application/vnd.ms-excel'); });
-    $('cmp-exp-md').addEventListener('click', function() { var p = Store.getActive(); download('compare-matrix.md', Exp.toMarkdown(p, getMetrics(p)), 'text/markdown;charset=utf-8'); });
-    $('cmp-exp-json').addEventListener('click', function() { download('compare-backup.json', JSON.stringify(Store.readAll(), null, 2), 'application/json'); });
-    $('cmp-imp-json').addEventListener('change', async function(e) {
-      var f = e.target.files[0]; if (!f) return;
-      try {
-        var obj = JSON.parse(await f.text());
-        if (!obj || !Array.isArray(obj.projects)) throw new Error('备份格式无效');
-        Store.writeAll(obj); refresh(); statusMsg('项目备份已恢复');
-      } catch (err) { statusMsg('恢复失败：' + err.message); }
-      e.target.value = '';
-    });
-    $('cmp-print').addEventListener('click', function() { window.print(); });
-    $('cmp-ai-extract').addEventListener('click', async function() {
-      var p = Store.getActive();
-      if (!p.articles.length) { statusMsg('请先添加至少 1 篇论文'); return; }
-      if (!confirm('将基于所选论文的摘要/笔记/证据调用 DeepSeek API 提取 ' + p.articles.length + ' 篇文献的结构化指标，是否继续？')) return;
-      statusMsg('正在提取…');
-      try {
-        var metrics = getMetrics(p);
-        for (var i = 0; i < p.articles.length; i++) {
-          var extracted = await AI.extractForArticle(p.articles[i], metrics);
-          Object.keys(extracted).forEach(function(mid) {
-            if (extracted[mid].value) Store.setCell(p, p.articles[i].id, mid, extracted[mid]);
-          });
-        }
-        refresh(); statusMsg('AI 提取完成（已标注待核验）');
-      } catch (err) { statusMsg('AI 提取未完成：' + err.message); }
-    });
-  }
-
-  fetch('assets/search-index.json').then(function(r) { return r.json(); }).then(function(d) {
-    allArticles = d.articles || [];
-    var dl = $('cmp-article-options');
-    if (dl) dl.innerHTML = allArticles.map(function(a) { return '<option value="' + esc(a.title_zh || a.title_en) + '">'; }).join('');
-  }).catch(function() {});
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { bind(); refresh(); });
-  else { bind(); refresh(); }
-})();
+(function(){'use strict';
+const S=window.GenomeCompareStore,T=window.GenomeCompareTemplates,E=window.GenomeCompareExport,A=window.GenomeCompareAI,L=window.GenomeLibrary,$=id=>document.getElementById(id);
+let state,catalog=[],library={},picked=new Set(),undo=[],edit=null,preview=[],previewProject=null,busy=null;
+const msg=x=>{$('message').textContent=x instanceof Error?x.message:String(x)};
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b};
+const p=()=>state.projects.find(x=>x.id===state.active);
+const templates=()=>[...T.templates,...(state.customTemplates||[])];
+const title=a=>a.title_zh||a.title_en;
+const record=a=>library.records?.[L?.key(a)]||Object.values(library.records||{}).find(r=>r.articleId===a.id);
+const current=(a,m)=>p().cells.find(c=>c.articleId===a.id&&c.metricId===m.id);
+function save(){state=S.write(state);}
+function mutate(fn){if(busy){msg('请先取消正在进行的 AI 提取');return false}const old=JSON.stringify(state);try{fn();if(p())p().updatedAt=new Date().toISOString();save();undo.push(old);if(undo.length>30)undo.shift();preview=[];previewProject=null;render();return true}catch(e){state=JSON.parse(old);msg(e);return false}}
+function opt(sel,values,first){const old=sel.value;sel.replaceChildren();if(first)sel.add(new Option(first[1],first[0]));for(const [v,t] of values)sel.add(new Option(t,v));if([...sel.options].some(x=>x.value===old))sel.value=old;}
+function catalogList(){const map=new Map();for(const a of [...catalog,...Object.values(library.records||{}).map(r=>r.metadata).filter(Boolean)]){try{const clean=S.article(a);if(!map.has(S.key(clean)))map.set(S.key(clean),clean);}catch{}}return [...map.values()]}
+function loadLibrary(){try{library=L?.read()||{records:{}};}catch(e){library={records:{}};msg('文献库读取失败：'+e.message)}}
+function picker(){const q=$('query').value.trim().toLowerCase(),scope=$('scope').value,list=catalogList().filter(a=>scope!=='library'||record(a)).filter(a=>!q||[a.title_zh,a.title_en,a.doi,a.primary_species].join(' ').toLowerCase().includes(q));const active=new Set(p().articles.map(S.key));const box=$('paper-picker');box.replaceChildren();for(const a of list.slice(0,250)){const id=S.key(a),label=el('label'),input=el('input');input.type='checkbox';input.disabled=active.has(id);input.checked=input.disabled||picked.has(id);input.onchange=()=>{if(input.checked)picked.add(id);else picked.delete(id);$('pick-count').textContent='已选择 '+picked.size+' 篇'};label.append(input,el('span',title(a)+(a.journal?' · '+a.journal:'')));box.append(label)}if(!list.length)box.append(el('p','未找到匹配文献'));$('pick-count').textContent='已选择 '+picked.size+' 篇；显示 '+Math.min(list.length,250)+' / '+list.length+' 篇';}
+function papers(){const box=$('selected-papers');box.replaceChildren();$('paper-count').textContent=p().articles.length+' / 10';p().articles.forEach((a,i)=>{let item=el('div',null,'cmp-paper');item.append(el('strong',title(a)),el('p',[a.journal,a.publication_date||a.publication_year,a.doi].filter(Boolean).join(' · ')));let up=btn('上移',()=>mutate(()=>{const x=p().articles;[x[i-1],x[i]]=[x[i],x[i-1]]})),down=btn('下移',()=>mutate(()=>{const x=p().articles;[x[i+1],x[i]]=[x[i],x[i+1]]}));up.disabled=i===0;down.disabled=i===p().articles.length-1;item.append(up,down,btn('移除',()=>{if(confirm('移除该论文及本项目中对应单元格？'))mutate(()=>{p().articles=p().articles.filter(x=>x.id!==a.id);p().cells=p().cells.filter(c=>c.articleId!==a.id)})}));box.append(item)})}
+function matrix(){const project=p(),single=$('single').value,sort=$('sort').value,norm=$('normalized').checked;let arts=project.articles.filter(a=>!single||a.id===single);if(sort)arts=arts.slice().sort((a,b)=>{const metric=project.metrics.find(m=>m.id===sort),x=current(a,metric)?.numericValue,y=current(b,metric)?.numericValue;return (y??-Infinity)-(x??-Infinity)});const table=$('matrix');table.replaceChildren();const head=el('thead'),tr=el('tr');tr.append(el('th','对比指标'));for(const a of arts){const th=el('th');th.scope='col';th.append(el('strong',title(a)),el('p',[a.journal,a.publication_date||a.publication_year].filter(Boolean).join(' · '),'muted'));if(a.doi){const link=el('a',a.doi);link.href='https://doi.org/'+a.doi.split('/').map(encodeURIComponent).join('/');link.target='_blank';link.rel='noopener noreferrer';th.append(link)}else if(/^(?:personal-supplement\/)?\d{4}-\d{2}-\d{2}(?:-supp-\d+)?\/index\.html\?article=[1-9]\d*$/.test(a.article_url)){const link=el('a','查看周报');link.href=a.article_url;th.append(link)}tr.append(th)}head.append(tr);table.append(head);const body=el('tbody');for(const [i,m] of project.metrics.entries()){let vals=arts.map(a=>current(a,m));if($('hide-empty').checked&&!vals.some(c=>c&&c.verificationStatus!=='unextracted'))continue;if($('differences').checked&&(vals.length<2||new Set(vals.map(c=>c?JSON.stringify([c.originalValue,c.unit,c.verificationStatus]):'')).size<2))continue;let row=el('tr'),th=el('th',m.label);th.scope='row';if(m.unit)th.append(el('small',' · '+m.unit));const actions=el('div',null,'metric-actions');const move=d=>mutate(()=>{const x=p().metrics;[x[i],x[i+d]]=[x[i+d],x[i]]});const up=btn('↑',()=>move(-1)),down=btn('↓',()=>move(1));up.disabled=i===0;down.disabled=i===project.metrics.length-1;actions.append(up,down,btn('删除',()=>{if(confirm('删除指标及对应数据？'))mutate(()=>{p().metrics=p().metrics.filter(x=>x.id!==m.id);p().cells=p().cells.filter(c=>c.metricId!==m.id)})}));th.append(actions);row.append(th);for(const [j,a] of arts.entries()){const c=vals[j],td=el('td'),text=c?(norm&&c.numericValue!==null?c.numericValue+' '+m.unit:[c.originalValue||c.value,c.unit].filter(Boolean).join(' '))||E.status[c.verificationStatus]:'未提取';const b=btn(text,()=>openCell(a,m));b.setAttribute('aria-label',m.label+' / '+title(a));b.append(el('small',c?E.status[c.verificationStatus]:'点击编辑'));td.append(b);row.append(td)}body.append(row)}table.append(body);if(!arts.length){const row=el('tr'),td=el('td','从左侧添加至少两篇文献开始对比');td.colSpan=2;row.append(td);body.prepend(row)}}
+function chart(){const m=p().metrics.find(x=>x.id===$('chart-metric').value),box=$('chart');box.replaceChildren();if(!m||!m.unit){box.append(el('p','请选择具有明确标准单位的数值指标。'));return}const rows=p().articles.map(a=>({a,c:current(a,m)}));const valid=rows.filter(x=>x.c?.verificationStatus==='verified'&&x.c.numericValue!==null&&x.c.comparisonContext.trim());if(valid.length<2){box.append(el('p','至少需要两篇已人工核验、可转换单位且填写可比条件的文献。'));return}const contexts=new Set(valid.map(x=>x.c.comparisonContext.trim()));if(contexts.size!==1){box.append(el('p','可比条件不同（如 BUSCO 数据库、样本定义或实验方法），暂不绘图。'));return}box.append(el('p','可比条件：'+valid[0].c.comparisonContext+'；标准单位：'+m.unit));const max=Math.max(...valid.map(x=>x.c.numericValue),1);for(const {a,c} of valid){const row=el('div',null,'cmp-bar'),track=el('div'),bar=el('i');bar.style.width=c.numericValue/max*100+'%';bar.title=c.evidenceQuote;track.append(bar);row.append(el('span',title(a)),track,el('span',c.numericValue+' '+m.unit));box.append(row,el('p','证据：'+c.evidenceQuote,'muted'))}if(valid.length!==rows.length)box.append(el('p','其余 '+(rows.length-valid.length)+' 篇因缺失或待核验未绘图。','muted'))}
+function render(){const project=p();opt($('projects'),state.projects.map(x=>[x.id,x.name]));$('projects').value=state.active;opt($('template'),templates().map(t=>[t.id,t.name]));$('template').value=project.template;const nums=project.metrics.filter(m=>m.unit).map(m=>[m.id,m.label]);opt($('sort'),nums,['','原顺序']);opt($('single'),project.articles.map(a=>[a.id,title(a)]),['','全部']);opt($('chart-metric'),nums,['','选择指标']);opt($('ai-paper'),project.articles.map(a=>[a.id,title(a)]),['all','全部项目论文']);opt($('ai-metric'),project.metrics.map(m=>[m.id,m.label]),['all','全部指标']);$('undo').disabled=!undo.length;$('ai-apply').disabled=!preview.length;$('ai-preview').replaceChildren();picker();papers();matrix();chart();}
+function openCell(a,m){edit={a,m,ref:current(a,m)?.sourceRef||''};const c=current(a,m)||{};$('cell-title').textContent=m.label+' · '+title(a);for(const [id,key] of [['value','originalValue'],['unit','unit'],['quote','evidenceQuote'],['page','page'],['figure','figure'],['table','table'],['context','comparisonContext'],['note','note']])$('cell-'+id).value=c[key]??'';$('cell-status').value=c.verificationStatus||'unextracted';$('cell-source').value=c.sourceType||'manual';$('cell-error').textContent='';const ev=(window.GenomeEvidenceStore?.getByArticle(a.id)||[]).filter(x=>x.status==='verified'&&x.quote);opt($('ev-pick'),ev.map(x=>[x.id,(x.conclusion||x.quote).slice(0,100)]),['','选择证据']);$('ev-pick').value='';$('ev-pick').onchange=()=>{const v=ev.find(x=>x.id===$('ev-pick').value);if(!v)return;edit.ref=v.id;$('cell-quote').value=v.quote;$('cell-page').value=v.page||'';$('cell-figure').value=v.figure||'';$('cell-source').value='verified_evidence';$('cell-status').value='pending'};$('cell-dialog').showModal()}
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+async function aiStart(){if(busy)return;const project=p(),arts=project.articles.filter(a=>$('ai-paper').value==='all'||a.id===$('ai-paper').value),metrics=project.metrics.filter(m=>$('ai-metric').value==='all'||m.id===$('ai-metric').value),manual=$('fulltext').value.trim(),pdf=$('ai-pdf').files[0];if(!arts.length||!metrics.length){msg('请先选择论文和指标');return}if((manual||pdf)&&arts.length!==1){msg('全文仅可关联单篇论文，请先选择对应论文');return}let pdfData={pages:[],truncated:false};if(pdf){$('ai-start').disabled=true;try{msg('正在本地提取 PDF 文本…');pdfData=await A.readPdf(pdf);}catch(e){msg(e);return}finally{$('ai-start').disabled=false}if(project.id!==p().id){msg('项目已变化，请重新选择论文');return}}const inputs=arts.map(a=>({a,src:A.sources(a,record(a),window.GenomeEvidenceStore?.getByArticle(a.id),manual,pdfData.pages)}));const key=window.GenomeAISettings?.getKey();if(!key){msg('请先配置个人 AI Key');return}const summary=inputs.map(x=>title(x.a)+'：'+x.src.map(s=>s.type+'（'+s.text.length+' 字符）').join('、')).join('\n');if(!confirm('将以下数据发送至 DeepSeek，预计 '+inputs.length+' 次模型调用，可能产生费用：\n'+summary+(pdfData.truncated?'\nPDF 文本达到 100000 字符上限，仅发送已提取部分。':'')+'\n确认发送？'))return;preview=[];previewProject=project.id;busy=new AbortController();$('ai-start').disabled=true;$('ai-cancel').disabled=false;$('ai-apply').disabled=true;$('ai-preview').replaceChildren();try{for(const {a,src} of inputs){msg('正在提取：'+title(a));const cells=await A.extract({metrics,src,key,signal:busy.signal});for(const c of cells)preview.push({...c,articleId:a.id});}for(const c of preview){const row=el('div',null,'cmp-preview-row');row.append(el('strong',title(project.articles.find(a=>a.id===c.articleId))+' / '+metrics.find(m=>m.id===c.metricId).label),el('p',(c.value||'证据不足')+' '+c.unit+' · '+E.status[c.verificationStatus]),el('p',c.evidenceQuote||'没有可核验原文'));$('ai-preview').append(row)}$('ai-apply').disabled=!preview.length;msg('提取完成，请核对预览后写入；全部结果均待人工核验。')}catch(e){preview=[];previewProject=null;msg(e.name==='AbortError'?'提取已取消或超时；可重新发起。':e.message)}finally{busy=null;$('ai-start').disabled=false;$('ai-cancel').disabled=true}}
+function bind(){for(const id of ['query','scope'])$(id).addEventListener(id==='query'?'input':'change',picker);for(const id of ['hide-empty','differences','normalized','sort','single'])$(id).onchange=matrix;$('chart-metric').onchange=chart;$('projects').onchange=()=>{if(busy){$('projects').value=state.active;msg('请先取消 AI 提取');return}state.active=$('projects').value;save();undo=[];preview=[];picked.clear();render()};$('new-project').onclick=()=>{const n=prompt('项目名称','新建文献对比');if(n?.trim())mutate(()=>{const x=S.create(n,templates().find(t=>t.id===$('template').value)||T.templates[0]);state.projects.push(x);state.active=x.id;picked.clear()})};$('rename-project').onclick=()=>{const n=prompt('项目名称',p().name);if(n?.trim())mutate(()=>p().name=n)};$('delete-project').onclick=()=>{if(confirm('删除当前项目及其所有矩阵数据？'))mutate(()=>{state.projects=state.projects.filter(x=>x.id!==state.active);if(!state.projects.length)state.projects.push(S.create('我的文献对比',T.templates[0]));state.active=state.projects[0].id})};$('apply-template').onclick=()=>{const t=templates().find(x=>x.id===$('template').value);if(t&&confirm('应用模板将替换指标，原模板的单元格将移除。可撤销。'))mutate(()=>{p().template=t.id;p().metrics=t.metrics.map(x=>({...x}));p().cells=p().cells.filter(c=>p().metrics.some(m=>m.id===c.metricId))})};$('save-template').onclick=()=>{const n=prompt('自定义模板名称',p().name+'模板');if(n?.trim())mutate(()=>{const t={id:S.uid(),name:n.trim().slice(0,120),metrics:p().metrics.map(x=>({...x}))};state.customTemplates.push(t);p().template=t.id})};$('add-selected').onclick=()=>{const values=catalogList().filter(a=>picked.has(S.key(a)));if(values.length&&mutate(()=>S.add(p(),values))){picked.clear();picker();msg('已添加文献')}};$('add-metric').onclick=()=>{const name=prompt('指标名称');if(name?.trim()){const u=prompt('标准单位（留空表示文本；Mb / % / QV / count）','');if(u!==null)mutate(()=>p().metrics.push(S.metric({id:S.uid(),label:name,unit:u.trim()})))}};$('undo').onclick=()=>{if(busy)return;const old=undo.pop();if(old){state=S.write(JSON.parse(old));preview=[];render()}};opt($('cell-status'),S.states.map(s=>[s,E.status[s]]));$('cell-close').onclick=()=>$('cell-dialog').close();$('cell-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cell-value').value);$('cell-error').textContent='已复制'}catch{$('cell-error').textContent='复制失败，请手动选择文本'}};$('cell-form').onsubmit=e=>{e.preventDefault();try{const {a,m,ref}=edit,raw=$('cell-value').value,unit=$('cell-unit').value,status=$('cell-status').value;const data={value:raw,originalValue:raw,unit,numericValue:m.unit?T.normalize(raw,unit,m.unit):null,verificationStatus:status,evidenceQuote:$('cell-quote').value,page:$('cell-page').value?Number($('cell-page').value):null,figure:$('cell-figure').value,table:$('cell-table').value,sourceType:$('cell-source').value,sourceRef:ref,note:$('cell-note').value,comparisonContext:$('cell-context').value};S.cell(data,a.id,m.id);if(mutate(()=>S.setCell(p(),a.id,m.id,data)))$('cell-dialog').close();}catch(err){$('cell-error').textContent=err.message}};$('ai-start').onclick=aiStart;$('ai-cancel').onclick=()=>busy?.abort();$('ai-apply').onclick=()=>{if(previewProject!==p().id)return;if(!confirm('应用预览会替换相同论文与指标的单元格，是否继续？'))return;const values=preview.slice();mutate(()=>{for(const c of values){const m=p().metrics.find(x=>x.id===c.metricId);S.setCell(p(),c.articleId,c.metricId,{...c,numericValue:m.unit?T.normalize(c.value,c.unit,m.unit):null})}})};document.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>{try{const f=b.dataset.export;if(f==='csv')download('genome-radar-compare.csv',E.csv(p()),'text/csv;charset=utf-8');if(f==='xlsx')download('genome-radar-compare.xlsx',E.xlsx(p()),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');if(f==='md')download('genome-radar-compare.md',E.markdown(p()),'text/markdown;charset=utf-8');if(f==='json')download('genome-radar-compare.json',JSON.stringify({version:1,active:p().id,projects:[p()],customTemplates:state.customTemplates},null,2),'application/json')}catch(e){msg(e)}});$('import').onchange=async()=>{const file=$('import').files[0];try{if(!file)return;if(file.size>10*1024*1024)throw Error('备份超过 10 MB');const input=S.validate(JSON.parse(await file.text()));if(mutate(()=>{state=S.merge(state,input)}))msg('对比备份已合并')}catch(e){msg(e)}finally{$('import').value=''}};$('print').onclick=()=>{const box=$('print-evidence');box.replaceChildren(el('h2','原始证据与核验记录'));for(const c of p().cells){if(!c.evidenceQuote)continue;const a=p().articles.find(x=>x.id===c.articleId),m=p().metrics.find(x=>x.id===c.metricId);box.append(el('h3',title(a)+' · '+m.label),el('p',c.evidenceQuote),el('p',[E.status[c.verificationStatus],c.sourceType,c.page?'PDF 第 '+c.page+' 页':'',c.figure,c.table,c.comparisonContext].filter(Boolean).join(' · ')))}window.print()};window.addEventListener('gr-library-change',()=>{loadLibrary();picker()});}
+async function init(){try{state=S.read();if(!state.projects.length){const x=S.create('我的文献对比',T.templates[0]);state.projects.push(x);state.active=x.id;save()}loadLibrary();bind();render();const response=await fetch('assets/search-index.json',{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('文献索引加载失败');const data=await response.json();if(!Array.isArray(data.articles))throw Error('文献索引格式无效');catalog=data.articles.concat(data.retired_articles||[]);const id=new URLSearchParams(location.search).get('add');if(id){const a=catalogList().find(x=>x.id===id)||catalog.find(x=>x.id===id);if(a){if(mutate(()=>S.add(p(),[a])))msg('已将论文加入当前对比项目')}else msg('未找到待添加的论文');const u=new URL(location.href);u.searchParams.delete('add');history.replaceState(null,'',u)}render()}catch(e){msg(e)}}
+init();})();

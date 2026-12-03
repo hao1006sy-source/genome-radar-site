@@ -1,90 +1,14 @@
-/* Genome Radar V2.1 · 对比矩阵科研导出模块 (CSV / Excel XML / Markdown / JSON) */
-(function(global) {
-  'use strict';
-
-  function escCsv(val) {
-    var s = String(val == null ? '' : val);
-    // 防止 CSV 公式注入 (=, +, -, @)
-    if (/^[=+\-@]/.test(s)) s = "'" + s;
-    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
-    return s;
-  }
-
-  function escXml(val) {
-    return String(val == null ? '' : val).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  function toCSV(proj, metrics) {
-    var header = ['指标'].concat((proj.articles || []).map(function(a) { return a.title_zh || a.title_en || a.id; }));
-    var rows = [header.map(escCsv).join(',')];
-    (metrics || []).forEach(function(m) {
-      var row = [m.label];
-      (proj.articles || []).forEach(function(a) {
-        var c = proj.cells && proj.cells[a.id + '::' + m.id];
-        row.push(c && c.value ? c.value : (c && c.missingReason ? c.missingReason : '未提取'));
-      });
-      rows.push(row.map(escCsv).join(','));
-    });
-    return '\uFEFF' + rows.join('\r\n');
-  }
-
-  function toMarkdown(proj, metrics) {
-    var arts = proj.articles || [];
-    var lines = ['# ' + (proj.name || '多文献对比矩阵'), '', '| 指标 | ' + arts.map(function(a) { return a.title_zh || a.title_en || a.id; }).join(' | ') + ' |'];
-    lines.push('| :--- | ' + arts.map(function() { return ':---'; }).join(' | ') + ' |');
-    (metrics || []).forEach(function(m) {
-      var cols = arts.map(function(a) {
-        var c = proj.cells && proj.cells[a.id + '::' + m.id];
-        var val = (c && c.value) ? c.value : '未提取';
-        return String(val).replace(/\|/g, '\\|').replace(/\n/g, ' ');
-      });
-      lines.push('| ' + m.label + ' | ' + cols.join(' | ') + ' |');
-    });
-    lines.push('', '## 参考文献', '');
-    arts.forEach(function(a, i) {
-      lines.push((i + 1) + '. ' + (a.title_zh || a.title_en) + (a.journal ? ' *' + a.journal + '*' : '') + (a.doi ? ' DOI: ' + a.doi : ''));
-    });
-    return lines.join('\n');
-  }
-
-  function sheetXml(name, tableRows) {
-    var trs = tableRows.map(function(r) {
-      return '<Row>' + r.map(function(cell) { return '<Cell><Data ss:Type="String">' + escXml(cell) + '</Data></Cell>'; }).join('') + '</Row>';
-    }).join('');
-    return '<Worksheet ss:Name="' + escXml(name) + '"><Table>' + trs + '</Table></Worksheet>';
-  }
-
-  function toExcelXML(proj, metrics) {
-    var arts = proj.articles || [];
-    var infoRows = [['ID', '中文标题', '英文标题', '期刊', '日期', 'DOI', '物种']];
-    arts.forEach(function(a) {
-      infoRows.push([a.id, a.title_zh, a.title_en, a.journal, a.publication_date, a.doi, a.primary_species]);
-    });
-
-    var matRows = [['指标'].concat(arts.map(function(a) { return a.title_zh || a.title_en || a.id; }))];
-    var evRows = [['文献', '指标', '值', '原文证据', '页码', '图表', '核验状态']];
-    var defRows = [['指标ID', '指标名称', '可数值比较', '单位']];
-
-    (metrics || []).forEach(function(m) {
-      defRows.push([m.id, m.label, m.comparable ? '是' : '否', m.unit || '']);
-      var r = [m.label];
-      arts.forEach(function(a) {
-        var c = proj.cells && proj.cells[a.id + '::' + m.id];
-        r.push(c && c.value ? c.value : '未提取');
-        if (c && (c.value || c.evidenceQuote)) {
-          evRows.push([a.title_zh || a.id, m.label, c.value || '', c.evidenceQuote || '', c.page || '', c.figure || '', c.verificationStatus || 'pending']);
-        }
-      });
-      matRows.push(r);
-    });
-
-    return '<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>' +
-      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
-      sheetXml('文献信息', infoRows) + sheetXml('对比矩阵', matRows) + sheetXml('原始证据', evRows) + sheetXml('指标定义', defRows) +
-      '</Workbook>';
-  }
-
-  var api = { toCSV: toCSV, toMarkdown: toMarkdown, toExcelXML: toExcelXML, escCsv: escCsv };
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else global.GenomeCompareExport = api;
-})(typeof window !== 'undefined' ? window : globalThis);
+(function(g){'use strict';
+const status={unextracted:'未提取',not_reported:'未报告',not_applicable:'不适用',insufficient:'证据不足',pending:'待人工核验',verified:'已人工核验'};
+const cell=(p,a,m)=>p.cells.find(c=>c.articleId===a.id&&c.metricId===m.id);
+const value=c=>c?([c.originalValue||c.value,c.unit].filter(Boolean).join(' ')+(c.verificationStatus!=='verified'?' ['+status[c.verificationStatus]+']':'')):status.unextracted;
+function sheets(p){return [{name:'文献信息',rows:[['ID','标题','期刊','发表日期','DOI'],...p.articles.map(a=>[a.id,a.title_zh||a.title_en,a.journal,a.publication_date||a.publication_year,a.doi])]},{name:'对比矩阵',rows:[['指标',...p.articles.map(a=>a.title_zh||a.title_en)],...p.metrics.map(m=>[m.label,...p.articles.map(a=>value(cell(p,a,m)))])]},{name:'原始证据',rows:[['论文 ID','指标 ID','原值','标准值','原单位','原文','页码','图','表','来源','来源引用','核验','备注','比较条件'],...p.cells.map(c=>[c.articleId,c.metricId,c.originalValue,c.numericValue??'',c.unit,c.evidenceQuote,c.page??'',c.figure,c.table,c.sourceType,c.sourceRef,status[c.verificationStatus],c.note,c.comparisonContext])]},{name:'指标定义',rows:[['指标 ID','名称','标准单位'],...p.metrics.map(m=>[m.id,m.label,m.unit])]},{name:'核验记录',rows:[['论文 ID','指标 ID','核验状态','更新时间'],...p.cells.map(c=>[c.articleId,c.metricId,status[c.verificationStatus],c.updatedAt])]}];}
+function safe(v){let s=String(v??'');return /^[\s\u0000-\u001f]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s)?"'"+s:s;}
+function csv(p){return '\ufeff'+sheets(p)[1].rows.map(r=>r.map(v=>'"'+safe(v).replaceAll('"','""')+'"').join(',')).join('\r\n');}
+function markdown(p){const esc=s=>String(s??'').replaceAll('\\','\\\\').replaceAll('|','\\|').replace(/\r?\n/g,' ');let r=sheets(p)[1].rows;return '# '+esc(p.name)+'\n\n'+r.map((row,i)=>'| '+row.map(esc).join(' | ')+' |'+(i===0?'\n| '+row.map(()=> '---').join(' | ')+' |':'')).join('\n')+'\n\n## 原始证据\n'+p.cells.filter(c=>c.evidenceQuote).map(c=>'- '+esc(p.articles.find(a=>a.id===c.articleId)?.title_zh||c.articleId)+' / '+esc(p.metrics.find(m=>m.id===c.metricId)?.label)+': '+esc(c.evidenceQuote)+'（'+esc(c.sourceType)+'；'+status[c.verificationStatus]+'）').join('\n')+'\n\n## 文献\n'+p.articles.map(a=>'- '+esc(a.title_zh||a.title_en)+(a.doi?' — DOI: '+esc(a.doi):'')).join('\n');}
+const xml=s=>String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const enc=s=>new TextEncoder().encode(s);const crc=b=>{let c=0xffffffff;for(const v of b){c^=v;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0};
+function zip(files){let chunks=[],central=[],offset=0,cs=0;const h=(n)=>new Uint8Array(n);const put=(b,i,v,n=4)=>n===2?new DataView(b.buffer).setUint16(i,v,true):new DataView(b.buffer).setUint32(i,v,true);for(const [name,text] of Object.entries(files)){let n=enc(name),d=enc(text),c=crc(d),a=h(30),b=h(46);put(a,0,0x04034b50);put(a,4,20,2);put(a,14,c);put(a,18,d.length);put(a,22,d.length);put(a,26,n.length,2);put(b,0,0x02014b50);put(b,4,20,2);put(b,6,20,2);put(b,16,c);put(b,20,d.length);put(b,24,d.length);put(b,28,n.length,2);put(b,42,offset);chunks.push(a,n,d);central.push(b,n);offset+=a.length+n.length+d.length;cs+=b.length+n.length}let end=h(22);put(end,0,0x06054b50);put(end,8,Object.keys(files).length,2);put(end,10,Object.keys(files).length,2);put(end,12,cs);put(end,16,offset);let out=h(offset+cs+22),pos=0;for(const b of [...chunks,...central,end]){out.set(b,pos);pos+=b.length}return out;}
+function xlsx(p){const sh=sheets(p),ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/package/2006/relationships',office='http://schemas.openxmlformats.org/officeDocument/2006/relationships';const files={'[Content_Types].xml':`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`,'_rels/.rels':`<Relationships xmlns="${rel}"><Relationship Id="rId1" Type="${office}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':`<workbook xmlns="${ns}" xmlns:r="${office}"><sheets>${sh.map((s,i)=>`<sheet name="${xml(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`,'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${rel}">${sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${office}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}</Relationships>`};const col=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};sh.forEach((s,i)=>files[`xl/worksheets/sheet${i+1}.xml`]=`<worksheet xmlns="${ns}"><sheetData>${s.rows.map((r,j)=>`<row r="${j+1}">${r.map((v,k)=>typeof v==='number'&&Number.isFinite(v)?`<c r="${col(k)}${j+1}"><v>${v}</v></c>`:`<c r="${col(k)}${j+1}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`);return zip(files)}
+const api={status,sheets,value,csv,markdown,xlsx};if(typeof module==='object'&&module.exports)module.exports=api;else g.GenomeCompareExport=api;
+})(typeof window==='undefined'?globalThis:window);

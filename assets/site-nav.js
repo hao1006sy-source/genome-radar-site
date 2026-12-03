@@ -68,7 +68,8 @@
     var oldLibrary = tools && tools.querySelector('.library-nav');
     if (oldHome) oldHome.remove();
     if (oldLibrary) oldLibrary.remove();
-    var nav = buildNav(header, '../', '', true);
+    var prefix = location.pathname.includes('/personal-supplement/') ? '../../' : '../';
+    var nav = buildNav(header, prefix, '', true);
     var wrap = document.createElement('div');
     wrap.className = 'gr-week-global';
     wrap.appendChild(nav);
