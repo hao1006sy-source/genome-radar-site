@@ -371,34 +371,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   <div class="search-status" id="search-status" aria-live="polite" hidden></div>
 </header>
 <main class="page-shell" id="main-content">
-<section id="gr-workbench" class="gr-container" aria-label="个人科研工作台" style="margin-bottom:2rem;">
-  <div class="wb-stats-bar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:1rem 0 1.5rem;">
-    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">本周精选文献</div><strong id="wb-stat-weekly" style="font-size:1.4rem;color:var(--gr-brand-primary);">20</strong></div>
-    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">全站去重文献</div><strong data-stat="deduplicated_article_count" style="font-size:1.4rem;color:var(--gr-brand-primary);">193</strong></div>
-    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">关注研究专题</div><strong id="wb-stat-topics" style="font-size:1.4rem;color:var(--gr-brand-primary);">0</strong></div>
-    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">待阅读文献</div><strong id="wb-stat-todo" style="font-size:1.4rem;color:var(--gr-brand-primary);">0</strong></div>
-    <div class="gr-card" style="padding:12px 16px;"><div style="font-size:0.82rem;color:var(--gr-text-secondary);">正在精读</div><strong id="wb-stat-reading" style="font-size:1.4rem;color:var(--gr-brand-primary);">0</strong></div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
-    <section class="gr-card" aria-label="与你的研究相关">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
-        <h2 style="margin:0;font-size:1.15rem;color:var(--gr-brand-primary);">与你的研究相关</h2>
-        <a href="my-radar.html" style="font-size:0.85rem;color:var(--gr-brand-accent);">配置科研画像 →</a>
-      </div>
-      <div id="wb-recommendations" style="display:grid;gap:0.85rem;">正在匹配研究文献…</div>
-    </section>
-    <div style="display:grid;gap:1.25rem;align-content:start;">
-      <section class="gr-card" aria-label="本周重要研究发现">
-        <h2 style="margin:0 0 0.8rem;font-size:1.15rem;color:var(--gr-brand-primary);">本周重要研究发现</h2>
-        <div id="wb-weekly-preview" style="display:grid;gap:0.75rem;">正在加载本周精选…</div>
-      </section>
-      <section class="gr-card" aria-label="继续我的科研任务">
-        <h2 style="margin:0 0 0.8rem;font-size:1.15rem;color:var(--gr-brand-primary);">继续我的科研任务</h2>
-        <div id="wb-recent-tasks" style="display:grid;gap:0.65rem;"></div>
-      </section>
-    </div>
-  </div>
-</section>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-intro">
       <p class="intro-kicker">Plant genomics · weekly reading</p>
@@ -583,6 +555,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{
       </ul>
     </aside>
   </div>
+<section id="gr-workbench" class="gr-container" aria-label="个人科研工作台" style="margin:2rem auto 1.5rem;padding-top:1.5rem;border-top:1px solid var(--gr-border-subtle);">
+  <div class="wb-stats-bar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 1rem;">
+    <div class="gr-card" style="padding:10px 14px;"><div style="font-size:0.8rem;color:var(--gr-text-secondary);">本周精选文献</div><strong id="wb-stat-weekly" style="font-size:1.25rem;color:var(--gr-brand-primary);">20</strong></div>
+    <div class="gr-card" style="padding:10px 14px;"><div style="font-size:0.8rem;color:var(--gr-text-secondary);">全站去重文献</div><strong data-stat="deduplicated_article_count" style="font-size:1.25rem;color:var(--gr-brand-primary);">193</strong></div>
+    <div class="gr-card" style="padding:10px 14px;"><div style="font-size:0.8rem;color:var(--gr-text-secondary);">关注研究专题</div><strong id="wb-stat-topics" style="font-size:1.25rem;color:var(--gr-brand-primary);">0</strong></div>
+    <div class="gr-card" style="padding:10px 14px;"><div style="font-size:0.8rem;color:var(--gr-text-secondary);">待阅读文献</div><strong id="wb-stat-todo" style="font-size:1.25rem;color:var(--gr-brand-primary);">0</strong></div>
+    <div class="gr-card" style="padding:10px 14px;"><div style="font-size:0.8rem;color:var(--gr-text-secondary);">正在精读</div><strong id="wb-stat-reading" style="font-size:1.25rem;color:var(--gr-brand-primary);">0</strong></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;">
+    <section class="gr-card" aria-label="与你的研究相关" style="padding:1rem 1.15rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+        <h2 style="margin:0;font-size:1.05rem;color:var(--gr-brand-primary);">与你的研究相关</h2>
+        <a href="my-radar.html" style="font-size:0.82rem;color:var(--gr-brand-accent);">配置科研画像 →</a>
+      </div>
+      <div id="wb-recommendations" style="display:grid;gap:0.65rem;">正在匹配研究文献…</div>
+    </section>
+    <div style="display:grid;gap:1rem;align-content:start;">
+      <section class="gr-card" aria-label="本周重要研究发现" style="padding:1rem 1.15rem;">
+        <h2 style="margin:0 0 0.6rem;font-size:1.05rem;color:var(--gr-brand-primary);">本周重要研究发现</h2>
+        <div id="wb-weekly-preview" style="display:grid;gap:0.55rem;">正在加载本周精选…</div>
+      </section>
+      <section class="gr-card" aria-label="继续我的科研任务" style="padding:1rem 1.15rem;">
+        <h2 style="margin:0 0 0.6rem;font-size:1.05rem;color:var(--gr-brand-primary);">继续我的科研任务</h2>
+        <div id="wb-recent-tasks" style="display:grid;gap:0.5rem;"></div>
+      </section>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="site-footer" id="about">
   <div class="footer-inner">

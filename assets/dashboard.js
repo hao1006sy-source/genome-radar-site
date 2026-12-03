@@ -2,6 +2,28 @@
 (function() {
   'use strict';
 
+  var TOPIC_ZH = {
+    'assembly-annotation': '基因组组装与注释',
+    'pangenome': '泛基因组',
+    'variation-gwas': '遗传变异与性状关联',
+    'evolution': '进化与比较基因组学',
+    'epigenetics': '表观遗传与基因调控',
+    'single-cell': '单细胞与空间组学',
+    'methods-tools': '生物信息学方法与工具',
+    'functional-genomics': '植物功能基因组学',
+    'genome-editing-breeding': '基因组编辑与分子育种'
+  };
+  function topicLabel(id) {
+    if (!id) return '前沿进展';
+    var k = String(id).trim();
+    return TOPIC_ZH[k] || k;
+  }
+  function formatReason(reason) {
+    return String(reason || '').replace(/专题:\s*([a-z0-9-]+)/gi, function(_, id) {
+      return '专题: ' + topicLabel(id.toLowerCase());
+    });
+  }
+
   function esc(s) {
     return String(s || '').replace(/[&<>"']/g, function(c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -66,8 +88,8 @@
             '<span>' + esc(a.journal || '') + ' · ' + esc(a.publication_date || a.issue || '') + '</span></div>' +
             '<h3><a href="' + esc(a.article_url || ('search.html?q=' + encodeURIComponent(a.doi || a.title_en || ''))) + '">' + esc(a.title_zh || a.title_en) + '</a></h3>' +
             '<p class="wb-rec-en">' + esc(a.title_en || '') + '</p>' +
-            '<p class="wb-rec-summary">' + esc(a.summary || '') + '</p>' +
-            '<p class="wb-rec-reason"><strong>推荐依据：</strong>' + esc(r.reasons.join('；')) + '</p>' +
+            '<p class="wb-rec-summary" style="margin:0.35rem 0;font-size:0.86rem;line-height:1.45;">' + esc(a.summary || '') + '</p>' +
+            '<p class="wb-rec-reason" style="margin:0.25rem 0 0.45rem;font-size:0.82rem;"><strong>推荐依据：</strong>' + esc(r.reasons.map(formatReason).join('；')) + '</p>' +
             '<div class="wb-rec-actions">' +
               '<a class="gr-btn" href="deep-read.html?article=' + encodeURIComponent(a.id || '') + '">精读</a>' +
               (a.doi ? '<a class="gr-btn" href="https://doi.org/' + esc(a.doi) + '" target="_blank" rel="noopener noreferrer">原文 DOI</a>' : '') +
@@ -80,9 +102,9 @@
       if (weeklyBox) {
         weeklyBox.innerHTML = latestArticles.slice(0, 4).map(function(a) {
           return '<div class="wb-weekly-item">' +
-            '<span class="gr-badge">' + esc(a.primary_topic || a.category || '前沿进展') + '</span>' +
-            '<a href="' + esc(a.article_url || '#') + '">' + esc(a.title_zh || a.title_en) + '</a>' +
-            '<p>' + esc(a.summary || '') + '</p></div>';
+            '<span class="gr-badge">' + esc(topicLabel(a.primary_topic || a.category)) + '</span>' +
+            ' <a href="' + esc(a.article_url || '#') + '" style="font-weight:600;font-size:0.9rem;">' + esc(a.title_zh || a.title_en) + '</a>' +
+            '<p style="margin:0.25rem 0 0;font-size:0.83rem;color:var(--gr-text-secondary);line-height:1.45;">' + esc(a.summary || '') + '</p></div>';
         }).join('');
       }
     } catch (e) {

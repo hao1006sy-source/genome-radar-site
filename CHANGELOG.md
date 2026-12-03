@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.2] - 2026-12-03
+
+### Changed
+- **首页首屏恢复与工作台下移**（`index.html`、`assets/dashboard.js`）：恢复原有最新一期学术周报首屏封面与历史归档展示顺序，将 `#gr-workbench` 个人科研工作台紧凑下移至历史归档之后、页脚之前，并将内部英文专题 ID（如 `assembly-annotation`、`single-cell`、`evolution`）映射为中文学术专题名称。
+
 ## [2.1.1] - 2026-12-03
 
 ### Removed
