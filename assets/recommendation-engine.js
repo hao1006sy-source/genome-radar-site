@@ -1,21 +1,32 @@
-/* Genome Radar V2.0 · 可解释个性化推荐引擎 */
+/* Genome Radar V2.0.1 · 可解释个性化推荐引擎 */
 (function(global) {
   'use strict';
 
-  function normList(arr) {
+  function extractTerms(arr) {
     if (!Array.isArray(arr)) return [];
-    return arr.map(function(x) {
-      return typeof x === 'string' ? x.trim().toLowerCase() : (x && (x.name || x.id || x.label) || '').toString().trim().toLowerCase();
-    }).filter(Boolean);
+    var out = [];
+    arr.forEach(function(x) {
+      if (typeof x === 'string') {
+        if (x.trim()) out.push(x.trim().toLowerCase());
+      } else if (x && typeof x === 'object') {
+        ['name', 'zh', 'en', 'latin', 'symbol', 'id', 'label'].forEach(function(k) {
+          if (typeof x[k] === 'string' && x[k].trim()) out.push(x[k].trim().toLowerCase());
+        });
+        if (Array.isArray(x.aliases)) {
+          x.aliases.forEach(function(a) { if (typeof a === 'string' && a.trim()) out.push(a.trim().toLowerCase()); });
+        }
+      }
+    });
+    return Array.from(new Set(out));
   }
 
   function matchArticles(articles, profile, limit) {
     limit = limit || 6;
     if (!Array.isArray(articles) || !articles.length) return [];
-    var sp = normList(profile && profile.followed_species);
-    var tp = normList(profile && profile.followed_topics);
-    var gn = normList(profile && profile.followed_genes);
-    var mt = normList(profile && profile.followed_methods);
+    var sp = extractTerms(profile && profile.followed_species);
+    var tp = extractTerms(profile && profile.followed_topics);
+    var gn = extractTerms(profile && profile.followed_genes);
+    var mt = extractTerms(profile && profile.followed_methods);
     var hasProfile = sp.length || tp.length || gn.length || mt.length;
 
     if (!hasProfile) {
@@ -31,6 +42,7 @@
       tp.forEach(function(t) { if (text.indexOf(t) !== -1 || (a.primary_topic || '').toLowerCase() === t) reasons.push('专题: ' + t); });
       gn.forEach(function(g) { if (text.indexOf(g) !== -1) reasons.push('基因: ' + g); });
       mt.forEach(function(m) { if (text.indexOf(m) !== -1) reasons.push('方法: ' + m); });
+      reasons = Array.from(new Set(reasons));
       return { article: a, reasons: reasons, matchCount: reasons.length };
     }).filter(function(item) { return item.matchCount > 0; });
 
@@ -43,5 +55,7 @@
     return scored.slice(0, limit);
   }
 
-  global.GenomeRecommendationEngine = { matchArticles: matchArticles };
-})(window);
+  var api = { matchArticles: matchArticles, extractTerms: extractTerms };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else global.GenomeRecommendationEngine = api;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -37,6 +37,19 @@
     return Array.isArray(all[articleId]) ? all[articleId] : [];
   }
 
+  function updateEvidence(articleId, evidenceId, patch) {
+    var all = loadAll();
+    if (!Array.isArray(all[articleId])) return null;
+    var updated = null;
+    all[articleId] = all[articleId].map(function(item) {
+      if (item.id !== evidenceId) return item;
+      updated = Object.assign({}, item, patch || {}, { updatedAt: new Date().toISOString() });
+      return updated;
+    });
+    saveAll(all);
+    return updated;
+  }
+
   function removeEvidence(articleId, evidenceId) {
     var all = loadAll();
     if (!Array.isArray(all[articleId])) return;
@@ -44,5 +57,5 @@
     saveAll(all);
   }
 
-  global.GenomeEvidenceStore = { addEvidence: addEvidence, getByArticle: getByArticle, removeEvidence: removeEvidence };
+  global.GenomeEvidenceStore = { addEvidence: addEvidence, updateEvidence: updateEvidence, getByArticle: getByArticle, removeEvidence: removeEvidence };
 })(window);

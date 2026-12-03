@@ -1,4 +1,4 @@
-/* Genome Radar V2.0 · 首页科研工作台控制器 */
+/* Genome Radar V2.0.1 · 首页科研工作台控制器 */
 (function() {
   'use strict';
 
@@ -19,17 +19,20 @@
     var root = document.getElementById('gr-workbench');
     if (!root) return;
 
-    // 1. 个人本地统计
-    var lib = readJSON('gr_library_v1', { items: {} });
-    var items = lib && lib.items ? Object.values(lib.items) : [];
-    var todoCount = items.filter(function(i) { return !i.status || i.status === 'todo'; }).length;
-    var readingCount = items.filter(function(i) { return i.status === 'reading'; }).length;
+    // 1. 个人本地统计：兼容 library-store.js 的 records 结构及 unread / reading / done 状态
+    var lib = (window.GenomeLibrary && typeof window.GenomeLibrary.read === 'function')
+      ? window.GenomeLibrary.read()
+      : readJSON('gr_library_v1', { records: {} });
+    var recordsMap = (lib && lib.records) ? lib.records : (lib && lib.items ? lib.items : {});
+    var records = Object.values(recordsMap);
+    var todoCount = records.filter(function(i) { return !i.status || i.status === 'unread' || i.status === 'todo'; }).length;
+    var readingCount = records.filter(function(i) { return i.status === 'reading'; }).length;
     var elTodo = document.getElementById('wb-stat-todo');
     var elReading = document.getElementById('wb-stat-reading');
     if (elTodo) elTodo.textContent = todoCount;
     if (elReading) elReading.textContent = readingCount;
 
-    // 2. 加载文献索引与科研画像
+    // 2. 加载文献索引与科研画像（统一兼容 my-radar.js 的 gr_research_profile_draft）
     try {
       var [siRes, profRes] = await Promise.all([
         fetch('assets/search-index.json'),
@@ -43,13 +46,13 @@
       var elWeekly = document.getElementById('wb-stat-weekly');
       if (elWeekly) elWeekly.textContent = latestArticles.length || 20;
 
-      var localProf = readJSON('gr_research_profile_v1', null);
+      var localProf = readJSON('gr_research_profile_draft', null) || readJSON('gr_research_profile_v1', null);
       var remoteProf = profRes && profRes.ok ? await profRes.json() : null;
       var profile = localProf || remoteProf || {};
       var elTopics = document.getElementById('wb-stat-topics');
       if (elTopics) elTopics.textContent = (profile.followed_topics || []).length;
 
-      // 3. 渲染「与你的研究相关」
+      // 3. 渲染「与你的研究相关」（统一使用 deep-read.html?article=）
       var recBox = document.getElementById('wb-recommendations');
       if (recBox && window.GenomeRecommendationEngine) {
         var recs = window.GenomeRecommendationEngine.matchArticles(articles, profile, 4);
@@ -63,7 +66,7 @@
             '<p class="wb-rec-summary">' + esc(a.summary || '') + '</p>' +
             '<p class="wb-rec-reason"><strong>推荐依据：</strong>' + esc(r.reasons.join('；')) + '</p>' +
             '<div class="wb-rec-actions">' +
-              '<a class="gr-btn" href="deep-read.html?id=' + encodeURIComponent(a.id || '') + '">精读</a>' +
+              '<a class="gr-btn" href="deep-read.html?article=' + encodeURIComponent(a.id || '') + '">精读</a>' +
               (a.doi ? '<a class="gr-btn" href="https://doi.org/' + esc(a.doi) + '" target="_blank" rel="noopener noreferrer">原文 DOI</a>' : '') +
             '</div></article>';
         }).join('');
@@ -83,16 +86,17 @@
       console.warn('Dashboard data load warning:', e);
     }
 
-    // 5. 渲染「继续我的科研任务」
+    // 5. 渲染「继续我的科研任务」（统一使用 deep-read.html?article=）
     var taskBox = document.getElementById('wb-recent-tasks');
     if (taskBox) {
-      if (!items.length) {
+      if (!records.length) {
         taskBox.innerHTML = '<p class="wb-empty">暂无本地阅读或收藏记录。您可以前往 <a href="search.html">全站文献搜索</a> 或 <a href="library.html">个人文献库</a> 开始积累。</p>';
       } else {
-        taskBox.innerHTML = items.slice(0, 3).map(function(i) {
+        taskBox.innerHTML = records.slice(0, 3).map(function(i) {
+          var stLabel = i.status === 'reading' ? '在读' : (i.status === 'done' ? '精读完成' : '待读');
           return '<div class="wb-task-item"><strong>' + esc(i.title_zh || i.title_en || i.id) + '</strong>' +
-            '<span>状态：' + esc(i.status === 'reading' ? '在读' : (i.status === 'done' ? '精读完成' : '待读')) + '</span>' +
-            '<a class="gr-btn" href="deep-read.html?id=' + encodeURIComponent(i.id || '') + '">继续精读</a></div>';
+            '<span>状态：' + esc(stLabel) + '</span>' +
+            '<a class="gr-btn" href="deep-read.html?article=' + encodeURIComponent(i.id || '') + '">继续精读</a></div>';
         }).join('');
       }
     }

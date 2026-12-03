@@ -31,6 +31,8 @@ jobs:
           node-version: '20'
       - name: Run data quality & link checks
         run: python scripts/check_data_quality.py
+      - name: Run V2.0 module unit tests
+        run: node scripts/test_v2_modules.js
       - name: Run JavaScript syntax check
         run: |
           for f in assets/ai-settings.js assets/deep-ai.js assets/library-store.js assets/search.js assets/site-nav.js; do

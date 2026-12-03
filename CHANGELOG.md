@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.1] - 2026-12-03
+
+### Fixed
+- **首页科研工作台数据一致性**（`assets/dashboard.js`）：统一读取 `GenomeLibrary.read().records`（兼容 `unread` / `reading` / `done`）与 `gr_research_profile_draft`，统一精读链接为 `deep-read.html?article=`。
+- **推荐引擎对象字段与别名匹配**（`assets/recommendation-engine.js`）：支持物种、基因、方法对象字段（`zh` / `en` / `latin` / `symbol` / `aliases`）解析与去重。
+- **布尔检索解析器**（`assets/search-parser.js`）：支持括号嵌套、`NOT > AND > OR` 运算优先级、连续 `OR`、引号短语及错误语法提示。
+- **书目导出空库保护与字段完善**（`assets/library.js`、`assets/citation-export.js`）：空文献库时提示无可导出文献（不再自动导出前 20 篇），支持真实作者、DOI 规范化、特殊字符转义及引用键去重。
+- **精读证据闭环**（`assets/evidence-store.js`、`deep-read.html`）：新增 `updateEvidence` 状态切换编辑与点击页码跳转 PDF 页面。
+- **CI 门禁**：在 `.github/workflows/static.yml` 接入 `node scripts/test_v2_modules.js`。
+
 ## [2.0.0] - 2026-12-03
 
 ### Added

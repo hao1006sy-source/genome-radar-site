@@ -118,11 +118,29 @@ document.addEventListener('DOMContentLoaded', function() {
       return '<div style="padding:0.6rem;border:1px solid var(--gr-border-subtle);border-radius:6px;background:#fff;">' +
         '<strong>' + r.conclusion.replace(/</g,'&lt;') + '</strong> ' +
         '<span class="gr-badge">' + st + '</span>' +
-        (r.page ? ' <span class="gr-badge">P.' + r.page + '</span>' : '') +
+        (r.page ? ' <button type="button" data-jump-page="' + r.page + '" class="gr-badge" style="cursor:pointer;border:none;">P.' + r.page + '</button>' : '') +
         (r.figure ? ' <span class="gr-badge">' + r.figure.replace(/</g,'&lt;') + '</span>' : '') +
         (r.quote ? '<p style="margin:0.3rem 0 0;color:var(--gr-text-secondary);">“' + r.quote.replace(/</g,'&lt;') + '”</p>' : '') +
-        '<button type="button" data-del-ev="' + r.id + '" style="margin-top:0.35rem;font-size:0.78rem;color:#b42318;background:none;border:none;cursor:pointer;padding:0;">删除</button>' +
-        '</div>';
+        '<div style="margin-top:0.35rem;display:flex;gap:0.75rem;">' +
+          '<button type="button" data-verify-ev="' + r.id + '" data-cur-status="' + r.status + '" style="font-size:0.78rem;color:var(--gr-brand-accent);background:none;border:none;cursor:pointer;padding:0;">切换核验状态</button>' +
+          '<button type="button" data-del-ev="' + r.id + '" style="font-size:0.78rem;color:#b42318;background:none;border:none;cursor:pointer;padding:0;">删除</button>' +
+        '</div></div>';
+    }).join('');
+    list.querySelectorAll('[data-jump-page]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var pg = btn.getAttribute('data-jump-page');
+        var pi = document.getElementById('pdf-page');
+        if (pi) { pi.value = pg; pi.dispatchEvent(new Event('change')); }
+      });
+    });
+    list.querySelectorAll('[data-verify-ev]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var cur = btn.getAttribute('data-cur-status');
+        var next = cur === 'ai_pending' ? 'verified' : (cur === 'verified' ? 'insufficient' : 'ai_pending');
+        window.GenomeEvidenceStore.updateEvidence(aid, btn.getAttribute('data-verify-ev'), { status: next });
+        renderEv();
+      });
+    });
     }).join('');
     list.querySelectorAll('[data-del-ev]').forEach(function(btn) {
       btn.addEventListener('click', function() {
