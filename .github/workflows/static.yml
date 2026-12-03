@@ -35,7 +35,7 @@ jobs:
         run: node scripts/test_v2_modules.js
       - name: Run JavaScript syntax check
         run: |
-          for f in assets/ai-settings.js assets/deep-ai.js assets/library-store.js assets/search.js assets/site-nav.js; do
+          for f in assets/ai-settings.js assets/deep-ai.js assets/library-store.js assets/library.js assets/search.js assets/site-nav.js assets/dashboard.js assets/recommendation-engine.js assets/search-parser.js assets/citation-export.js assets/evidence-store.js assets/deep-report.js; do
             node -c "$f"
           done
       - name: Check for accidental credential leaks

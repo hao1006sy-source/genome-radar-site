@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.2] - 2026-12-03
+
+### Fixed
+- **首页统计与任务标题对齐**（`assets/dashboard.js`）：对齐 `library-store.js` 真实状态（`to_read` / `unread` / `read` 与 `deepRead.status === 'reading'`），使用 `articleId` 关联 `search-index.json` 或 `metadata` 获取真实论文标题。
+- **书目导出支持外部文献与去重**（`assets/library.js`）：复用 `records` 与 `metadata`，支持外部 DOI 导入文献导出并按记录键去重。
+- **精读证据备份与报告集成**（`assets/library.js`、`assets/deep-report.js`）：JSON 备份/恢复支持 `evidences`（向后兼容旧版），精读报告自动渲染结构化证据记录。
+- **CI 语法检查扩展**（`.github/workflows/static.yml`）：将全部 V2.0 新增及修复 JS 模块纳入 `node -c` 门禁。
+
 ## [2.0.1] - 2026-12-03
 
 ### Fixed
