@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>植物基因组学文献简报 · 个人科研专刊 (2026-12-06-supp-01)</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#292d28;--forest:#173e2d;--green:#375f42;--sage:#e9eddc;--line:#d8ddcf;--muted:#757b72}
+*{box-sizing:border-box}
+html{background:#e8e6df;color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;-webkit-font-smoothing:antialiased}
+body{margin:0}
+a{color:inherit}
+.print-toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #d7d9cf;background:rgba(251,250,245,.94);backdrop-filter:blur(8px);font:13px/1.4 "Microsoft YaHei",sans-serif}
+.print-toolbar .toolbar-title{margin-right:auto;color:var(--forest);font-weight:700}
+.print-toolbar button,.print-toolbar a{padding:7px 13px;border:1px solid #d3dacb;border-radius:999px;background:#fffef9;color:var(--forest);text-decoration:none;cursor:pointer}
+.print-toolbar button.primary{border-color:var(--forest);background:var(--forest);color:white}
+.print-stack{width:min(100%,1000px);margin:24px auto 70px}
+.print-page{position:relative;width:210mm;min-height:297mm;margin:0 auto 22px;padding:15mm;background:var(--paper);box-shadow:0 8px 28px rgba(30,42,32,.13)}
+.print-cover{display:flex;flex-direction:column;justify-content:space-between;border:1px solid #e0e1d6}
+.brandline{display:flex;align-items:center;gap:12px;padding-bottom:8mm;border-bottom:1px solid #bfc8b7;color:var(--forest)}
+.brand-mark{width:13mm;height:13mm;flex:none;color:#315e3c}
+.brand-name{font-size:15pt;font-weight:700;letter-spacing:.09em}
+.brand-en{margin-left:2px;color:#66735d;font:9pt Georgia,serif;letter-spacing:.22em}
+.cover-top{position:relative;z-index:1}
+.cover-kicker{margin:17mm 0 4mm;color:#79856f;font:600 9pt Georgia,serif;letter-spacing:.23em}
+.cover-title{max-width:145mm;margin:0;color:var(--forest);font-size:37pt;line-height:1.28;letter-spacing:.07em}
+.cover-title span{display:block}
+.cover-subtitle{margin:5mm 0 0;color:#687260;font:11pt Georgia,serif;letter-spacing:.19em}
+.cover-rule{width:18mm;height:1.3mm;margin:8mm 0;background:#28543a}
+.cover-issue{margin:0;color:var(--forest);font-size:20pt;font-weight:700}
+.cover-window{margin:2mm 0 0;color:#626d60;font-size:10pt;letter-spacing:.04em}
+.cover-summary{display:flex;margin-top:8mm;padding:5mm 0;border-top:1px solid #d8ddcf;border-bottom:1px solid #d8ddcf}
+.cover-stat{flex:1;text-align:center}
+.cover-stat+.cover-stat{border-left:1px solid #d3d9ca}
+.cover-stat strong{display:block;color:var(--forest);font-size:21pt;line-height:1.2}
+.cover-stat span{display:block;margin-top:1.5mm;color:#66715e;font-size:9pt}
+.cover-art-wrap{position:relative;min-height:82mm;margin:4mm -3mm 0;overflow:hidden;border-radius:3mm}
+.cover-field{display:block;width:100%;height:84mm;object-fit:cover;object-position:center 55%;opacity:.96}
+.cover-dna{position:absolute;top:-5mm;right:-5mm;width:55mm;height:95mm;object-fit:cover;object-position:right center;opacity:.24;mix-blend-mode:multiply}
+.cover-caption{position:absolute;left:5mm;bottom:4mm;padding:2.4mm 4mm;border:1px solid rgba(203,211,190,.72);border-radius:2mm;background:rgba(251,250,245,.84);color:#496346;font-size:8pt;letter-spacing:.07em}
+.cover-bottom{display:flex;justify-content:space-between;align-items:end;gap:6mm;margin-top:3mm;color:#77806e;font-size:8pt;letter-spacing:.1em}
+.cover-bottom{font-size:7.4pt;letter-spacing:.06em}.cover-bottom span:first-child{min-width:48mm;white-space:nowrap}.cover-bottom span:last-child{text-align:right}
+.print-toc{padding-top:13mm}
+.section-kicker{margin:0 0 2mm;color:#78856f;font:600 8pt Georgia,serif;letter-spacing:.22em}
+.page-heading{display:flex;align-items:end;justify-content:space-between;gap:12mm;margin-bottom:7mm;padding-bottom:4mm;border-bottom:1px solid #abb8a6}
+.page-heading h1{margin:0;color:var(--forest);font-size:25pt;line-height:1.25}
+.page-heading .toc-total{color:#586653;font-size:10pt;white-space:nowrap}
+.toc-groups{display:grid;gap:7mm}
+.toc-group-title{display:flex;align-items:baseline;gap:3mm;margin:0 0 2mm;padding-bottom:2mm;border-bottom:1px solid #d5ddcf;color:var(--forest);font-size:14pt}
+.toc-group-title small{color:#768071;font:600 7pt Georgia,serif;letter-spacing:.16em}
+.toc-group-title em{margin-left:auto;color:#6b7565;font-size:8pt;font-style:normal}
+.toc-row{display:grid;grid-template-columns:10mm minmax(0,1fr) 29mm 10mm;align-items:baseline;gap:2mm;min-height:7.4mm;padding:1.25mm 0;border-bottom:1px solid #e3e4db;text-decoration:none}
+.toc-row:hover{background:#f1f2e8}
+.toc-num{color:#74805f;font:600 9pt Georgia,serif}
+.toc-title{overflow-wrap:anywhere;color:#2f342f;font-size:8.2pt;line-height:1.45}
+.toc-journal{overflow:hidden;color:#687365;font-size:7pt;text-align:right;text-overflow:ellipsis;white-space:nowrap}
+.toc-page{color:var(--forest);font:8pt Georgia,serif;text-align:right}
+.toc-page::before{content:"· "}
+.print-article{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:267mm;padding:0 1mm;break-before:page;page-break-before:always;break-inside:auto}
+.article-inner{position:relative;z-index:1;display:flex;flex:1;flex-direction:column;min-height:267mm}
+.article-ornament{position:absolute;z-index:0;top:16mm;right:-5mm;width:45mm;height:128mm;object-fit:cover;object-position:right center;opacity:.14;pointer-events:none}
+.article-brandbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 3mm;border-bottom:1px solid #c8d1c1;color:var(--forest);font-size:8pt}
+.article-brandbar .brand-left{font-weight:700;letter-spacing:.08em}
+.article-brandbar .brand-left small{margin-left:2mm;color:#75816c;font:6.5pt Georgia,serif;letter-spacing:.18em}
+.article-brandbar .brand-right{color:#63705e;font-size:7.2pt}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:2.5mm;margin:6mm 0 4mm;color:#586151;font-size:8pt}
+.meta-journal{color:var(--forest);font-size:12pt;font-weight:700;font-style:italic}
+.meta-pill{padding:.8mm 2.2mm;border-radius:2mm;background:#edf0e5;color:#355840;font-size:7.5pt}
+.meta-sep{color:#adb6a8}
+.meta-tags{margin-left:1mm;color:#6f786a}
+.meta-date{margin-left:auto;color:#6a7267}
+.article-title-zh{margin:0;color:var(--forest);font-size:24pt;line-height:1.36;letter-spacing:.015em;overflow-wrap:anywhere}
+.article-title-en{margin:2.5mm 0 0;color:#6c756d;font:9pt/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.article-rule{width:16mm;height:1mm;margin:4mm 0 5mm;background:#315f40}
+.finding-bar{display:grid;grid-template-columns:25mm minmax(0,1fr);gap:4mm;align-items:start;margin:0;padding:3mm 4mm;border-left:1.1mm solid #315e3c;border-radius:1mm;background:#f0f1e6}
+.finding-label{padding-right:3mm;border-right:1px solid #c6cfbd;color:var(--forest);font-size:10pt;font-weight:700}
+.finding-text{color:#30352f;font-size:9pt;line-height:1.6}
+.article-grid{display:grid;flex:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"what finding" "why next";align-content:start;gap:7mm 11mm;margin:8mm 1mm 6mm}
+.module{min-width:0;break-inside:avoid;page-break-inside:avoid}
+.module h2{margin:0 0 2.4mm;padding-bottom:2mm;border-bottom:1px solid #abb9a6;color:var(--forest);font-size:13pt;line-height:1.35}
+.module p{margin:0;color:#303530;font-size:9pt;line-height:1.74;overflow-wrap:anywhere}
+.module-what{grid-area:what}.module-finding{grid-area:finding}.module-why{grid-area:why}.module-next{grid-area:next}
+.article-stage{margin:5mm 1mm 4mm;padding-top:3mm;border-top:1px solid #e0e3d9;color:#66715f;font-size:7.5pt;line-height:1.5}
+.article-stage b{margin-right:2mm;color:#44553f}
+.article-foot{display:flex;align-items:center;flex-wrap:wrap;gap:2mm;padding-top:3mm;border-top:1px solid #bfc9b9;color:#606a5f;font-size:7.2pt}
+.article-foot .affil{flex:1;min-width:34mm;text-align:center}
+.article-foot a{color:var(--forest);text-decoration-color:#9ba995;text-underline-offset:2px}
+.article-foot .doi,.article-foot .pmid{white-space:nowrap}
+.article-foot .source-link{margin-left:auto;font-weight:700;white-space:nowrap}
+.article-foot>*+*{padding-left:3mm;border-left:1px solid #c8d1c1}
+.print-article .module,.print-article .article-foot{break-inside:avoid;page-break-inside:avoid}
+[data-mode="article"] .print-cover,[data-mode="article"] .print-toc{display:none}
+[data-mode="article"] .print-article:not(.selected-article){display:none}
+@media(max-width:800px){
+  .print-toolbar{justify-content:flex-start;overflow:auto}
+  .print-toolbar .toolbar-title{min-width:max-content}
+  .print-stack{width:100%;margin:12px auto 40px;overflow:auto}
+  .print-page{margin:0 10px 15px;transform-origin:top left}
+}
+@media print{
+  @page{size:A4 portrait;margin:15mm;
+    @top-left{content:"";font-family:"Noto Serif SC","Songti SC",serif;font-size:7pt;color:#466047}
+    @top-right{content:"";font-family:"Noto Serif SC","Songti SC",serif;font-size:7pt;color:#6e786b}
+    @bottom-left{content:"PLANT GENOMICS WEEKLY DIGEST";font-family:Georgia,serif;font-size:6.5pt;letter-spacing:1pt;color:#899181}
+    @bottom-right{content:"个人科研专刊 (2026-12-06-supp-01) · " counter(page) " / " counter(pages);font-family:Georgia,"Songti SC",serif;font-size:7pt;color:#53624f}
+  }
+  @page:first{@top-left{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-right{content:""}}
+  html,body{width:auto;height:auto;background:white}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-toolbar{display:none!important}
+  .print-stack{display:block;width:auto;margin:0;overflow:visible}
+  .print-page{width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;overflow:visible;box-shadow:none}
+  .print-cover{min-height:267mm;padding:8mm 7mm 4mm;break-after:page;page-break-after:always}
+  .print-cover .brandline{padding-bottom:5mm}
+  .cover-kicker{margin-top:13mm}
+  .cover-title{font-size:34pt}
+  .cover-art-wrap{min-height:71mm}
+  .cover-field{height:73mm}
+  .print-toc{padding-top:1mm}
+  .page-heading{margin-bottom:6mm}
+  .print-article{min-height:267mm}
+  .article-inner{min-height:267mm}
+  [data-mode="article"] .print-article{break-before:auto;page-break-before:auto}
+  .print-article:first-of-type{break-before:page;page-break-before:always}
+  [data-mode="article"] .print-article:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head>
+<body data-mode="issue">
+<div class="print-toolbar">
+  <strong class="toolbar-title">基因组雷达　·　个人科研专刊 (2026-12-06-supp-01)</strong>
+  <span class="toolbar-mode" id="toolbarMode">整期 PDF 预览</span>
+  <button type="button" onclick="window.print()" class="primary">打印 / 保存 PDF</button>
+  <a href="index.html">返回本期网页</a>
+</div>
+<main class="print-stack">
+
+<section class="print-page print-cover" aria-label="简报封面">
+  <div class="cover-top">
+    <div class="brandline">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 43V10" stroke="currentColor" stroke-width="2"/><path d="M23 27C12 26 7 19 7 9c10 1 16 7 16 18Z" fill="#e9eddc" stroke="currentColor" stroke-width="1.7"/><path d="M25 31c1-11 7-17 17-18-1 10-7 16-17 18Z" fill="#e9eddc" stroke="currentColor" stroke-width="1.7"/><path d="m11 12 12 13m15-8L26 29M16 43h17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="brand-name">基因组雷达</span><span class="brand-en">GENOME RADAR</span>
+    </div>
+    <p class="cover-kicker">PLANT GENOMICS · WEEKLY READING</p>
+    <h1 class="cover-title"><span>植物基因组学</span><span>文献简报</span></h1>
+    <p class="cover-subtitle">PLANT GENOMICS WEEKLY DIGEST</p>
+    <div class="cover-rule"></div>
+    <p class="cover-issue">个人科研专刊 (2026-12-06-supp-01)</p>
+    <p class="cover-window">检索窗口　基于四维科研画像动态检索与深度智能研判 · 历史文献发现</p>
+    <div class="cover-summary"><div class="cover-stat"><strong>5</strong><span>篇精选文献</span></div><div class="cover-stat"><strong>5</strong><span>研究文章</span></div><div class="cover-stat"><strong>0</strong><span>方法工具</span></div></div>
+  </div>
+  <div class="cover-art-wrap">
+    <img class="cover-field" src="../assets/search-maize-banner.webp" alt="玉米田与植株学术插画">
+    <img class="cover-dna" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+    <span class="cover-caption">PLANT GENOMICS · WEEKLY ARCHIVE</span>
+  </div>
+  <div class="cover-bottom"><span>基因组雷达　·　GENOME RADAR</span><span>Plant Genome 1　·　J Agric Food Chem 1　·　Adv Sci (Weinh) 1　·　Int J Mol Sci 1　·　Sci Rep 1</span></div>
+</section>
+
+<section class="print-page print-toc" aria-label="本期目录">
+  <p class="section-kicker">CONTENTS OF THIS ISSUE</p>
+  <div class="page-heading"><h1>本期目录</h1><span class="toc-total">5 篇　·　个人科研专刊 (2026-12-06-supp-01)</span></div>
+  <div class="toc-groups"><section class="toc-group"><h2 class="toc-group-title">研究文章<small>RESEARCH ARTICLES</small><em>共 5 篇</em></h2><a class="toc-row" href="#article-01" data-toc-number="1"><span class="toc-num">01</span><span class="toc-title">染色体级基因组组装解析水稻抗旱产量QTL结构</span><span class="toc-journal">Plant Genome</span><span class="toc-page" data-for="1">3</span></a><a class="toc-row" href="#article-02" data-toc-number="2"><span class="toc-num">02</span><span class="toc-title">整合GWAS解析大豆亚精胺稳态调控网络</span><span class="toc-journal">J Agric Food Chem</span><span class="toc-page" data-for="2">4</span></a><a class="toc-row" href="#article-03" data-toc-number="3"><span class="toc-num">03</span><span class="toc-title">整合高光谱i-trait筛选与基因验证解析棉花耐盐遗传</span><span class="toc-journal">Adv Sci (Weinh)</span><span class="toc-page" data-for="3">5</span></a><a class="toc-row" href="#article-04" data-toc-number="4"><span class="toc-num">04</span><span class="toc-title">大豆UMAMIT家族鉴定与GmUMAMIT118提高种子蛋白</span><span class="toc-journal">Int J Mol Sci</span><span class="toc-page" data-for="4">6</span></a><a class="toc-row" href="#article-05" data-toc-number="5"><span class="toc-num">05</span><span class="toc-title">全基因组关联定位并验证调控旱胁迫下超早熟橙玉米产量与农艺性状的基因组区域</span><span class="toc-journal">Sci Rep</span><span class="toc-page" data-for="5">7</span></a></section><section class="toc-group"><h2 class="toc-group-title">方法工具<small>METHODS & TOOLS</small><em>共 0 篇</em></h2><p class="print-empty">本组暂无文献。</p></section></div>
+</section>
+
+<article class="print-article" id="article-01" data-article-number="1" aria-label="文章 01">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">个人科研专刊 (2026-12-06-supp-01)　·　文章 01</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Genome</span><span class="meta-pill">3区</span><span class="meta-pill">IF 2.9</span><span class="meta-sep">│</span><span class="meta-tags">研究文章</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-01</span></div>
+    <h1 class="article-title-zh">染色体级基因组组装解析水稻抗旱产量QTL结构</h1>
+    <p class="article-title-en">A chromosome-level genome assembly of an elite indica breeding line resolves the genomic architecture of drought-yield QTLs qDTY(2.2) and qDTY(4.1) in rice</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">印度香稻育种系染色体级组装，揭示qDTY(2.2)和qDTY(4.1)抗旱产量QTL的基因组结构。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>对优良籼稻育种系进行染色体级基因组组装，结合QTL定位与比较基因组分析，解析qDTY(2.2)和qDTY(4.1)的基因组架构。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>组装获得染色体水平基因组，qDTY(2.2)和qDTY(4.1)区间内鉴定出结构变异与候选基因，揭示抗旱产量QTL的复杂基因组结构。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>提供了抗旱育种关键QTL的精细物理图谱与候选基因，育种家可据此开发功能标记，加速分子标记辅助选择。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>需通过转基因或基因编辑验证候选基因功能，并在多环境中评估QTL效应。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>前沿方法突破</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1002/tpg2.70330">DOI 10.1002/tpg2.70330</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/42920244/">PMID 42920244</a> <span class="affil"></span> <a class="source-link" href="https://doi.org/10.1002/tpg2.70330">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-02" data-article-number="2" aria-label="文章 02">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">个人科研专刊 (2026-12-06-supp-01)　·　文章 02</span></div>
+    <div class="article-meta"><span class="meta-journal">J Agric Food Chem</span><span class="meta-sep">│</span><span class="meta-tags">研究文章</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-10-07</span></div>
+    <h1 class="article-title-zh">整合GWAS解析大豆亚精胺稳态调控网络</h1>
+    <p class="article-title-en">Integrated GWAS and Functional Analyses Reveal a Multi-Layer Regulatory Network Orchestrating Spermidine Homeostasis and Stress Tolerance in Soybean (Glycine max (L.) Merr.)</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">GWAS锁定调控大豆亚精胺含量的关键位点，并验证其提升逆境耐受性的多层调控机制。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以大豆（Glycine max (L.) Merr.）自然群体为材料，测定亚精胺含量并开展全基因组关联分析，定位显著关联位点；结合候选基因关联分析、单倍型分析、转录组与功能验证（转基因/突变体验证），构建从转录因子到代谢酶的多层调控网络。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>GWAS鉴定出与亚精胺含量显著关联的位点及候选基因，其中关键转录因子通过直接结合代谢酶启动子调控亚精胺合成；单倍型分析显示优异等位变异与高亚精胺含量及干旱/盐胁迫下存活率提升相关，转基因验证表明过表达该调控节点可显著提高亚精胺积累并增强胁迫耐受性。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>将亚精胺稳态从单一代谢酶控制改写为转录因子—代谢酶多层调控网络，并给出可选择的优异单倍型；大豆耐逆分子育种与多胺代谢研究者可直接取用该位点与调控模块。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>尚缺田间多年多点逆境试验验证优异单倍型的产量效应，以及转录因子直接靶标的全基因组结合证据。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>机理深度解析</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1021/acs.jafc.6c11124">DOI 10.1021/acs.jafc.6c11124</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/42915795/">PMID 42915795</a> <span class="affil"></span> <a class="source-link" href="https://doi.org/10.1021/acs.jafc.6c11124">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-03" data-article-number="3" aria-label="文章 03">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">个人科研专刊 (2026-12-06-supp-01)　·　文章 03</span></div>
+    <div class="article-meta"><span class="meta-journal">Adv Sci (Weinh)</span><span class="meta-sep">│</span><span class="meta-tags">研究文章</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-10-26</span></div>
+    <h1 class="article-title-zh">整合高光谱i-trait筛选与基因验证解析棉花耐盐遗传</h1>
+    <p class="article-title-en">An Integrated Framework Coupling Hierarchical Hyperspectral i-trait Screening, Gene Identification, and Functional Validation for Genetic Dissection of Salt Tolerance in Cotton</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">高光谱i-trait框架结合GWAS与功能验证，锁定棉花耐盐关键基因。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以棉花耐盐群体为材料，采集时序高光谱数据，提取层次化i-trait，进行全基因组关联分析，并对候选基因进行功能验证。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>i-trait与耐盐性显著关联，GWAS鉴定到多个耐盐位点，功能验证证实关键基因调控盐胁迫响应。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>建立的高光谱i-trait框架可迁移至其他作物耐逆遗传解析，加速基因克隆。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>需扩大群体规模并在大田盐碱环境中验证i-trait的稳健性及基因效应。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>前沿方法突破</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1002/advs.78504">DOI 10.1002/advs.78504</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/42934887/">PMID 42934887</a> <span class="affil"></span> <a class="source-link" href="https://doi.org/10.1002/advs.78504">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-04" data-article-number="4" aria-label="文章 04">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">个人科研专刊 (2026-12-06-supp-01)　·　文章 04</span></div>
+    <div class="article-meta"><span class="meta-journal">Int J Mol Sci</span><span class="meta-sep">│</span><span class="meta-tags">研究文章</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-08-07</span></div>
+    <h1 class="article-title-zh">大豆UMAMIT家族鉴定与GmUMAMIT118提高种子蛋白</h1>
+    <p class="article-title-en">Genome-Wide Identification of the Soybean UMAMIT Family and Functional Analysis of GmUMAMIT118 in Improving Seed Protein Content</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">全基因组鉴定大豆UMAMIT家族，GmUMAMIT118被证实可提高种子蛋白含量。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>对大豆UMAMIT氨基酸转运蛋白家族进行全基因组鉴定，并克隆GmUMAMIT118开展功能验证。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>GmUMAMIT118在大豆中过表达后种子蛋白含量提升，家族成员数量与表达模式已系统注释。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把UMAMIT介导的氨基酸外排与大豆种子蛋白积累直接关联，为品质改良提供可操作的候选基因。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>尚缺多环境田间试验与独立遗传背景下的重复验证，以确认蛋白增幅稳定。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>机理深度解析</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.3390/ijms27167079">DOI 10.3390/ijms27167079</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/42653086/">PMID 42653086</a> <span class="affil"></span> <a class="source-link" href="https://doi.org/10.3390/ijms27167079">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-05" data-article-number="5" aria-label="文章 05">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">个人科研专刊 (2026-12-06-supp-01)　·　文章 05</span></div>
+    <div class="article-meta"><span class="meta-journal">Sci Rep</span><span class="meta-sep">│</span><span class="meta-tags">研究文章</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-07-14</span></div>
+    <h1 class="article-title-zh">全基因组关联定位并验证调控旱胁迫下超早熟橙玉米产量与农艺性状的基因组区域</h1>
+    <p class="article-title-en">Genome-wide association identifies and validates genomic region controlling grain yield and agronomic traits in extra-early orange maize inbred lines under drought</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">对超早熟橙玉米自交系进行全基因组关联分析，定位并验证了同时控制干旱下产量和多个农艺性状的基因组区域。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以超早熟橙玉米自交系为材料，在干旱胁迫下考察产量及农艺性状，利用全基因组关联分析（GWAS）定位显著关联位点，并对关键基因组区域进行验证。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>鉴定到同时与籽粒产量和多个农艺性状显著关联的基因组区域，该区域在干旱条件下对产量及相关性状具有稳定控制作用，并经过独立验证。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>将干旱下玉米产量与农艺性状的遗传控制聚焦到可验证的基因组区域，为分子标记辅助选择提供直接可用的靶点，育种者可将该区域标记纳入超早熟橙玉米的耐旱改良。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>需通过转基因或基因编辑功能验证该区域内候选基因的效应，并在更多遗传背景和田间干旱环境中评估标记的育种价值。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>前沿方法突破</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1038/s41598-026-62540-0">DOI 10.1038/s41598-026-62540-0</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/42448753/">PMID 42448753</a> <span class="affil"></span> <a class="source-link" href="https://doi.org/10.1038/s41598-026-62540-0">原始论文 ↗</a></footer>
+  </div>
+</article>
+</main>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var mode=params.get('mode')==='article'?'article':'issue';
+  document.body.dataset.mode=mode;
+  if(mode==='article'){
+    var issueLabel=(document.querySelector('.brand-right')||{textContent:''}).textContent.split('　·　')[0].replace(/["\\]/g,'');
+    var firstPageFooter=document.createElement('style');
+    firstPageFooter.textContent='@media print{@page:first{@bottom-left{content:"PLANT GENOMICS WEEKLY DIGEST";font-family:Georgia,serif;font-size:6.5pt;letter-spacing:1pt;color:#899181}@bottom-right{content:"'+issueLabel+' · " counter(page) " / " counter(pages);font-family:Georgia,"Songti SC",serif;font-size:7pt;color:#53624f}}}';
+    document.head.appendChild(firstPageFooter);
+  }
+  var articles=[].slice.call(document.querySelectorAll('.print-article'));
+  var selected=Math.max(1,parseInt(params.get('article')||'1',10)||1);
+  articles.forEach(function(article){
+    if(Number(article.dataset.articleNumber)===selected) article.classList.add('selected-article');
+  });
+  document.getElementById('toolbarMode').textContent=mode==='article'?'单篇文章 PDF 预览':'整期 PDF 预览';
+  function updatePageNumbers(){
+    var page=3, pageBodyMm=267;
+    articles.forEach(function(article){
+      var height=article.getBoundingClientRect().height;
+      var pageCount=Math.max(1,Math.ceil((height-1)/(pageBodyMm*3.779527559)));
+      article.dataset.pageCount=String(pageCount);
+      var row=document.querySelector('.toc-page[data-for="'+article.dataset.articleNumber+'"]');
+      if(row) row.textContent=String(page);
+      page+=pageCount;
+    });
+  }
+  function refresh(){updatePageNumbers();requestAnimationFrame(updatePageNumbers)}
+  window.addEventListener('load',refresh);
+  window.addEventListener('beforeprint',refresh);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(refresh);
+  window.addEventListener('resize',refresh);
+  document.querySelectorAll('img').forEach(function(img){img.addEventListener('load',refresh,{once:true})});
+  if(params.get('autoprint')==='1'){
+    var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    ready.then(function(){setTimeout(function(){
+      Promise.all([].slice.call(document.images).map(function(img){
+        return img.complete?Promise.resolve():new Promise(function(resolve){img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})})
+      })).then(function(){refresh();setTimeout(function(){window.print()},500)})
+    },350)});
+  }
+})();
+</script>
+</body>
+</html>
