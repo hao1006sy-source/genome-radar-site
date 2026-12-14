@@ -1,8 +1,14 @@
 {
   "schema_version": 1,
-  "article_count": 200,
-  "issue_count": 10,
+  "article_count": 220,
+  "issue_count": 11,
   "issues": [
+    {
+      "issue": "2026-12-13",
+      "week": "2026年第50周",
+      "window": "2026-12-03 ~ 2026-12-13",
+      "count": 20
+    },
     {
       "issue": "2026-12-06",
       "week": "2026年第49周",
@@ -65,6 +71,1126 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-13:43146486",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 1,
+      "title_zh": "组装牡丹14.3 Gb染色体级基因组并解析FAD2亚功能化",
+      "title_en": "Paeonia giga-genome evolution and functional diversification of ARF5-FAD2 module in seed polyunsaturated fatty acid biosynthesis.",
+      "journal": "J Integr Plant Biol",
+      "publication_date": "2026-12-07",
+      "research_direction": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "keywords": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "category": "研究文章",
+      "summary": "栽培牡丹‘洛阳红’14.3 Gb染色体级基因组完成组装，着丝粒以Tekay反转录转座子为主。",
+      "abstract": "栽培牡丹‘洛阳红’14.3 Gb染色体级基因组完成组装，着丝粒以Tekay反转录转座子为主。 以栽培牡丹‘洛阳红’为材料，组装并注释14.3 Gb染色体级基因组，着丝粒以Tekay反转录转座子为主；结合系统发育基因组学、三个芍药属物种比较基因组学、多组学分析与功能实验，定位种子多不饱和脂肪酸积累差异的遗传与调控基础。 比较P. suffruticosa、P. ludlowii与P. ostii发现FAD2发生亚功能化：FAD2-1催化活性更强，ARF5介导的生长素响应模块在三个物种间差异调控FAD2-1转录，对应多不饱和脂肪酸积累的多样性；系统发育基因组学重建牡丹演化历史并揭示环境适应的基因组特征。 大基因组高杂合一直限制芍药属基因组资源，栽培牡丹参考基因组使FAD2-1催化差异与ARF5调控差异成为可检验的育种靶点；做木本油料脂肪酸改良与高杂合大基因组组装的人可直接对照这套比较与多组学路线。 ARF5-FAD2模块目前只在三个芍药属物种间建立关联，还缺在更多栽培品种与遗传转化体系中的功能验证，以确认其解释种子脂肪酸变异的普遍性。 14.3 Gb基因组 + 三物种比较与功能实验",
+      "impact_factor": 9.3,
+      "quartile": "1区",
+      "doi": "10.1111/jipb.70451",
+      "pmid": "43146486",
+      "level": "oa_url",
+      "affiliation": "中国科学院植物研究所",
+      "stage": "14.3 Gb基因组 + 三物种比较与功能实验",
+      "article_url": "2026-12-13/index.html?article=1",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "assembly-annotation",
+      "secondary_topics": [
+        "evolution",
+        "methods-tools"
+      ],
+      "subtopics": [
+        "long-read-sequencing"
+      ],
+      "research_methods": [
+        "长读长 PacBio HiFi 测序",
+        "全基因组从头 De Novo 组装",
+        "全长转录本结构注释 (Iso-Seq)"
+      ],
+      "contribution_types": [
+        "resource",
+        "technology"
+      ],
+      "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43164439",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 2,
+      "title_zh": "组装 Trichosanthes pilosa 两性基因组，解析 Y 染色体分化",
+      "title_en": "Trichosanthes pilosa genomes provide insights into sex chromosome differentiation in a dioecious cucurbit.",
+      "journal": "J Integr Plant Biol",
+      "publication_date": "2026-12-10",
+      "research_direction": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "keywords": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "category": "研究文章",
+      "summary": "约 9 Mb 的 Y 连锁区扩张至 X 对应区的 2.5 倍，主要源于逆转录转座子累积。",
+      "abstract": "约 9 Mb 的 Y 连锁区扩张至 X 对应区的 2.5 倍，主要源于逆转录转座子累积。 对雌雄异株葫芦科植物 Trichosanthes pilosa 的两个性别分别组装近无缺口、端粒到端粒的基因组，并解析其两套雄性单倍型；在 2 号染色体上定位 Y 连锁区，结合 X-Y 配子同源基因分化与表达数据划分演化层次。 Y 连锁区约 9 Mb，为 X 对应区的约 2.5 倍；X-Y 分化界定两个演化层，dS 估算时间约 15 Mya 与 1.3 Mya；共线区基因顺序基本保守，一处小倒位不与层界重合；Y 区注释基因多于 X 区，其中 150 个基因模型无转录本支持、仅与未知功能蛋白同源，多为假基因或非功能逆转座复制。 非模式雌雄异株葫芦科此前缺少端粒到端粒级别的性染色体组装，重复富集区难以跨越；这份两性基因组把 Y 区扩张、两个演化层与有限的 Y 退化放到同一坐标系，做葫芦科性别决定比较的研究者可据此重估 CmWIP1 的普适性。 还缺一场功能验证：Y 区候选性别分化基因与 CmWIP1 无同源性，需通过遗传转化或敲除确认其确为性别决定因子；X 表达升高所提示的部分剂量补偿也需直接表达量测定核实。 端粒到端粒两性基因组 + 比较与表达分析",
+      "impact_factor": 9.3,
+      "quartile": "1区",
+      "doi": "10.1111/jipb.70470",
+      "pmid": "43164439",
+      "level": "abstract",
+      "affiliation": "中国科学院昆明植物研究所",
+      "stage": "端粒到端粒两性基因组 + 比较与表达分析",
+      "article_url": "2026-12-13/index.html?article=2",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "assembly-annotation",
+      "secondary_topics": [
+        "evolution",
+        "methods-tools"
+      ],
+      "subtopics": [
+        "long-read-sequencing"
+      ],
+      "research_methods": [
+        "长读长 PacBio HiFi 测序",
+        "全基因组从头 De Novo 组装",
+        "全长转录本结构注释 (Iso-Seq)"
+      ],
+      "contribution_types": [
+        "resource",
+        "technology"
+      ],
+      "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43164435",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 3,
+      "title_zh": "组装麻黄染色体级基因组，揭示裸子植物加速演化与麻黄碱候选基因",
+      "title_en": "Rapid genome evolution and candidate genes associated with ephedrine biosynthesis in Ephedra monosperma.",
+      "journal": "J Integr Plant Biol",
+      "publication_date": "2026-12-10",
+      "research_direction": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "keywords": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "category": "研究文章",
+      "summary": "麻黄染色体级基因组显示买麻藤类基因组演化加速，并锁定麻黄碱合成候选还原酶基因。",
+      "abstract": "麻黄染色体级基因组显示买麻藤类基因组演化加速，并锁定麻黄碱合成候选还原酶基因。 以买麻藤目最早分化支系单子麻黄为材料，组装出染色体级基因组；联合核与质体数据做系统发育分析，并与其他裸子植物比较基因组结构、共线性保留与基因结构变化，同时整合转录组、代谢组、同源基因功能与基因家族演化分析。 核与质体数据一致支持Gnepine假说，将买麻藤目置于松科姐妹群；比较基因组显示买麻藤类基因组演化加速，表现为广泛基因组重排、共线性保留降低及谱系特异性基因结构改变；跨裸子植物共线性保留降低与替换速率升高显著相关；DNA复制、修复与损伤响应通路呈谱系特异性重塑；鉴定出可能参与麻黄碱合成的候选基因，含可能参与关键还原步骤的COR类还原酶。 把买麻藤目从系统发育位置之争推进到基因组结构层面，共线性保留与替换速率的关联为裸子植物分子速率异质性提供可检验的结构解释；麻黄碱候选基因与COR类还原酶可直接作为生化与合成生物学验证的起点。 还缺对COR类还原酶候选基因的生化功能验证，以及共线性保留与替换速率关联在更广裸子植物取样中的因果检验。 染色体级基因组 + 比较与多组学分析",
+      "impact_factor": 9.3,
+      "quartile": "1区",
+      "doi": "10.1111/jipb.70473",
+      "pmid": "43164435",
+      "level": "abstract",
+      "affiliation": "中国科学院植物研究所",
+      "stage": "染色体级基因组 + 比较与多组学分析",
+      "article_url": "2026-12-13/index.html?article=3",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "assembly-annotation",
+      "secondary_topics": [
+        "evolution",
+        "methods-tools"
+      ],
+      "subtopics": [
+        "long-read-sequencing"
+      ],
+      "research_methods": [
+        "长读长 PacBio HiFi 测序",
+        "全基因组从头 De Novo 组装",
+        "全长转录本结构注释 (Iso-Seq)"
+      ],
+      "contribution_types": [
+        "resource",
+        "technology"
+      ],
+      "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43152498",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 4,
+      "title_zh": "异源六倍体起源伴随 Hilliella 属分化",
+      "title_en": "Ancient polyploidy accompanies the divergence of a herbaceous genus (Hilliella, Brassicaceae) in the East Asian evergreen broad-leaved forests.",
+      "journal": "Plant J",
+      "publication_date": null,
+      "research_direction": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "keywords": [
+        "组装与注释",
+        "进化与比较"
+      ],
+      "category": "研究文章",
+      "summary": "99 个基因组显示 Hilliella 为异源六倍体，三个亚基因组在晚中新世经杂交形成。",
+      "abstract": "99 个基因组显示 Hilliella 为异源六倍体，三个亚基因组在晚中新世经杂交形成。 对东亚常绿阔叶林特有草本属 Hilliella 的 99 个基因组测序，并组装模式种 Hilliella fumarioides 高质量参考基因组；比较基因组分析判定属级异源六倍体起源，拆分出三套亚基因组，结合亚基因组感知的定年系统发育重建其杂交历史。 祖先 n = 22 基因组由 n = 8（亚基因组 A）与两个 n = 7（B、C）基因组在晚中新世经跨族杂交形成；三套亚基因组以整倍体形式保留，在染色体大小、转座子丰度、基因数与表达模式上相近，核型停滞、亚基因组演化偏倚低；全基因组 SNP 系统发育与混合分析揭示所有已描述种及亚种间清晰的遗传结构，其分化与东亚常绿阔叶林生态区多样性增加同步，可能受亚洲季风增强驱动。 草本植物基因组多样性长期被排除在东亚常绿阔叶林演化讨论之外；Hilliella 显示古老多倍化与该森林生态区扩张同步，提示林下草本的分化历史可反推森林发育，做生态区演化或草本系统基因组学的人可直接借用亚基因组感知的定年框架。 还缺一场跨类群检验：Hilliella 的核型停滞是否代表该森林草本多倍体的普遍模式，需在更多独立起源的草本谱系中验证亚基因组保留与季风事件的时序耦合。 比较基因组 + 99 个基因组重测序",
+      "impact_factor": 6.2,
+      "quartile": "2区",
+      "doi": "10.1111/tpj.71287",
+      "pmid": "43152498",
+      "level": "fulltext",
+      "affiliation": "浙江中医药大学药学院",
+      "stage": "比较基因组 + 99 个基因组重测序",
+      "article_url": "2026-12-13/index.html?article=4",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "assembly-annotation",
+      "secondary_topics": [
+        "evolution",
+        "methods-tools"
+      ],
+      "subtopics": [
+        "long-read-sequencing"
+      ],
+      "research_methods": [
+        "长读长 PacBio HiFi 测序",
+        "全基因组从头 De Novo 组装",
+        "全长转录本结构注释 (Iso-Seq)"
+      ],
+      "contribution_types": [
+        "resource",
+        "technology"
+      ],
+      "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43171312",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 5,
+      "title_zh": "全基因组关联定位玉米种子根数调控基因",
+      "title_en": "Genome-wide association study unveils members of multigene families controlling seminal root number in maize.",
+      "journal": "Plant Physiol",
+      "publication_date": "2026-12-11",
+      "research_direction": [
+        "变异与关联",
+        "方法与工具"
+      ],
+      "keywords": [
+        "变异与关联",
+        "方法与工具"
+      ],
+      "category": "方法工具",
+      "summary": "玉米 Dent 群体关联分析定位 20 个种子根数位点，ZmEXO70 与 ZmEXPA29 负调控种子根形成。",
+      "abstract": "玉米 Dent 群体关联分析定位 20 个种子根数位点，ZmEXO70 与 ZmEXPA29 负调控种子根形成。 以 Dent 玉米自然群体为材料开展全基因组关联分析，定位到 20 个与种子根数相关的数量性状位点；结合插入突变与 CRISPR-Cas9 基因编辑，验证外泌体复合体组分编码基因 ZmEXO70 及第 5 染色体 128.5 kb 簇内 5 个扩展蛋白及类扩展蛋白基因对种子根形成的贡献。 ZmEXO70 是种子根形成的强负调控因子，且不干扰胚胎根系水力性状；第 5 染色体 128.5 kb 簇内 ZmEXPA29、ZmEXPA38、ZmEXPA37、ZmEXPA30 氨基酸序列一致性至少 96%，尽管冗余潜力高，突变体分析显示其对植株存活或育性关键，ZmEXPA30 失活不影响种子根数，ZmEXPA29 则单独负调控种子根形成。 种子根数可遗传位点被拆到具体多基因家族成员，且与根系水力性状解耦，使育种者能单独调整根构型而不牵动水分运输；做玉米根系关联作图与基因编辑验证的团队可直接对照这 20 个位点与 ZmEXO70、ZmEXPA29 的突变表型。 还缺一场在田间多变水分条件下的验证，确认这些位点对种子根数的效应能否在自然群体中稳定重现，以及 ZmEXO70 负调控是否影响成株根系构型。 关联分析 + 突变体与基因编辑验证",
+      "impact_factor": 6.5,
+      "quartile": "2区",
+      "doi": "10.1093/plphys/kiag911",
+      "pmid": "43171312",
+      "level": "oa_url",
+      "affiliation": "蒙彼利埃植物科学研究所（IPSiM）",
+      "stage": "关联分析 + 突变体与基因编辑验证",
+      "article_url": "2026-12-13/index.html?article=5",
+      "primary_species": "玉米 (Zea mays)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "玉米 (Zea mays)"
+      ],
+      "primary_topic": "variation-gwas",
+      "secondary_topics": [
+        "functional-genomics"
+      ],
+      "subtopics": [
+        "gwas-trait-mapping"
+      ],
+      "research_methods": [
+        "全基因组关联分析 (GWAS)",
+        "大规模种质资源群体基因组重测序",
+        "极端表型单倍型与因果等位基因筛查"
+      ],
+      "contribution_types": [
+        "empirical",
+        "mechanism"
+      ],
+      "classification_reason": "基于大规模种质资源群体基因组重测序与表型组数据，系统关联定位玉米 (Zea mays)目标性状的核心位点。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43152574",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 6,
+      "title_zh": "用应用基因组学策略锁定候选基因的因果突变",
+      "title_en": "An Applied Genomics Strategy to Identify Causal Mutations in Candidate Genes for Accelerating Crop Breeding.",
+      "journal": "Plant Biotechnol J",
+      "publication_date": "2026-12-08",
+      "research_direction": [
+        "变异与关联",
+        "方法与工具"
+      ],
+      "keywords": [
+        "变异与关联",
+        "方法与工具"
+      ],
+      "category": "方法工具",
+      "summary": "全基因组关联分析常报出假候选，因果突变需逐基因功能验证才能锁定。",
+      "abstract": "全基因组关联分析常报出假候选，因果突变需逐基因功能验证才能锁定。 以全基因组关联分析得到的候选基因与因果突变为对象，提出一套应用基因组学策略：在统计关联之外，从蛋白质功能改变与表达改变两个层面刻画每个候选基因，把表型差异落到具体的因果突变上，而非停留在标记层面。 全基因组关联分析广泛用于标记发现与候选基因、因果突变鉴定，但受多重复杂因素限制，常预测出假候选；标记即使被视为表型的最终标识，表型差异仍由携带真实因果突变的因果基因决定，每个因果突变都对应蛋白质改变或表达改变，因此逐基因表征是精准且快速育种的前提。 对做关联作图的人，这把判断标准从「位点显著」移到「蛋白或表达有功能改变」，可据此筛掉假候选；作物育种中依赖分子标记筛选群体的团队，也能把标记开发落到因果突变上。 还缺一场在真实育种群体中的验证：该策略能否在已知因果基因之外，稳定区分真因果突变与关联噪音，尚需多性状、多环境的独立数据检验。 策略提出 + 关联候选基因功能表征",
+      "impact_factor": 10.1,
+      "quartile": "1区",
+      "doi": "10.1111/pbi.70812",
+      "pmid": "43152574",
+      "level": "fulltext",
+      "affiliation": "帕拉茨基大学理学院生物化学系",
+      "stage": "策略提出 + 关联候选基因功能表征",
+      "article_url": "2026-12-13/index.html?article=6",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43145906",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 7,
+      "title_zh": "定位大豆种子甲硫氨酸主效基因 SM1",
+      "title_en": "Natural Variation in SM1 Improves Seed Methionine and Protein Content in Soybean.",
+      "journal": "Plant Biotechnol J",
+      "publication_date": "2026-12-06",
+      "research_direction": [
+        "变异与关联"
+      ],
+      "keywords": [
+        "变异与关联"
+      ],
+      "category": "研究文章",
+      "summary": "全基因组关联分析锁定 SM1，其启动子 901 bp 插入提升种子甲硫氨酸与总蛋白，且不与含油量此消彼长。",
+      "abstract": "全基因组关联分析锁定 SM1，其启动子 901 bp 插入提升种子甲硫氨酸与总蛋白，且不与含油量此消彼长。 以大豆种子甲硫氨酸含量为性状做全基因组关联分析，定位到编码天冬氨酸激酶-高丝氨酸脱氢酶（AK-HSDH）的 SM1（Glyma.08G107800）。单倍型 1 的 SM1 启动子携带一段 901 bp 天然插入，引入 GmABI4 结合位点，使 SM1 在种子中表达增强。 SM1 是大豆种子甲硫氨酸含量的首个因果基因。增强 SM1 表达同时提高种子甲硫氨酸与总蛋白含量，且未出现与含油量的常规权衡。SM1 将天冬氨酸衍生氨基酸代谢与氮同化途径整合，协同改善种子蛋白组成与积累。 把大豆高蛋白育种的目标从表型筛选推进到单倍型选择：Hap1 的 901 bp 启动子插入可作为甲硫氨酸与蛋白含量同步提升的筛选标记，让品质育种与含油量目标不再互斥。 还缺在多种遗传背景与多点田间条件下验证 Hap1 插入对甲硫氨酸和蛋白含量的稳定效应，并确认增强 SM1 表达不带来天冬氨酸途径中间产物积累的副作用。 关联定位 + 单倍型功能验证",
+      "impact_factor": 10.1,
+      "quartile": "1区",
+      "doi": "10.1111/pbi.70807",
+      "pmid": "43145906",
+      "level": "oa_url",
+      "affiliation": "中国科学院华南植物园",
+      "stage": "关联定位 + 单倍型功能验证",
+      "article_url": "2026-12-13/index.html?article=7",
+      "primary_species": "大豆 (Glycine max)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "大豆 (Glycine max)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证大豆 (Glycine max)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43162081",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 8,
+      "title_zh": "鉴定 IbARF1.1 等位变异调控甘薯抗性淀粉积累",
+      "title_en": "Allelic variants of ARF1.1 modulate starch metabolism and resistant starch accumulation in sweet potato.",
+      "journal": "Plant Commun",
+      "publication_date": "2026-12-09",
+      "research_direction": [
+        "变异与关联"
+      ],
+      "keywords": [
+        "变异与关联"
+      ],
+      "category": "研究文章",
+      "summary": "IbARF1.1 启动子 9 bp 插入定义高淀粉单倍型，敲低后抗性淀粉最高提升 78%。",
+      "abstract": "IbARF1.1 启动子 9 bp 插入定义高淀粉单倍型，敲低后抗性淀粉最高提升 78%。 以六倍体甘薯为材料，锁定生长素响应转录抑制因子 IbARF1.1 的等位变异，验证其与 IbIAA4.1 的生长素敏感互作，并通过敲低 IbARF1.1、过表达 IbIAA4.1 解析对淀粉代谢的调控路线。 敲低 IbARF1.1 或过表达 IbIAA4.1 提高贮藏根产量、总淀粉与直链淀粉，抗性淀粉较野生型对照最高提升 78%，颗粒变大、结晶度降低、糊化温度升高；IbIAA4.1 减弱 IbARF1.1 对 IbAGPL 与 IbGBSSI 的直接抑制。 把抗性淀粉积累从表型筛选落到可追踪的启动子变异与互作节点，甘薯及块根块茎作物的品质育种者可直接用 9 bp 插入标记做早期选择，不必等贮藏根收获再测淀粉。 还缺在多个六倍体甘薯品种背景中验证 9 bp 插入与 IbIAA4.1 有利等位共分离的田间表现，以及该调控模块在其它块根块茎作物中的保守性检验。 基因克隆 + 转基因验证 + 分子标记开发",
+      "impact_factor": 9.4,
+      "quartile": "1区",
+      "doi": "10.1016/j.xplc.2026.102221",
+      "pmid": "43162081",
+      "level": "abstract",
+      "affiliation": "中国农业大学农学院",
+      "stage": "基因克隆 + 转基因验证 + 分子标记开发",
+      "article_url": "2026-12-13/index.html?article=8",
+      "primary_species": "马铃薯 (Solanum tuberosum)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "马铃薯 (Solanum tuberosum)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证马铃薯 (Solanum tuberosum)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43150683",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 9,
+      "title_zh": "绘制番茄茎尖分生组织单细胞多组学图谱",
+      "title_en": "Molecular dynamics of tomato shoot meristems at single-cell resolution.",
+      "journal": "Plant Commun",
+      "publication_date": "2026-12-07",
+      "research_direction": [
+        "单细胞与空间",
+        "表观与调控"
+      ],
+      "keywords": [
+        "单细胞与空间",
+        "表观与调控"
+      ],
+      "category": "研究文章",
+      "summary": "整合117867个细胞核的单核RNA测序与空间转录组，番茄茎尖分生组织发育被拆成21个细胞群。",
+      "abstract": "整合117867个细胞核的单核RNA测序与空间转录组，番茄茎尖分生组织发育被拆成21个细胞群。 以番茄茎尖分生组织为对象，整合覆盖六个发育阶段的117867个细胞核的单核RNA测序数据与高分辨率空间转录组，构建空间分辨的多组学图谱，据此划分细胞群并重建发育轨迹。 分析界定21个离散细胞群；中央区与薄壁组织被定位为成花转变的核心协调者，其基因模块从光合功能转向核糖体生物合成与干细胞调控；调控网络重建提示GATA因子与锌指蛋白可能靶向成花基因；表达筛选验证SlHY5参与茎尖分生组织维持。 成花转变的调控判断从组织整体推进到细胞群与轨迹层面，中央区与薄壁组织的协调角色及GATA、锌指候选因子可直接进入番茄开花基因的优先验证清单，做分生组织单细胞图谱的团队也能对照其细胞群划分。 GATA因子与锌指蛋白对成花基因的靶向关系尚缺遗传学验证；SlHY5之外候选因子的功能也需在分生组织中逐一检验。 单细胞多组学图谱 + 候选基因功能验证",
+      "impact_factor": 9.4,
+      "quartile": "1区",
+      "doi": "10.1016/j.xplc.2026.102217",
+      "pmid": "43150683",
+      "level": "abstract",
+      "affiliation": "中国科学院大学生命科学学院",
+      "stage": "单细胞多组学图谱 + 候选基因功能验证",
+      "article_url": "2026-12-13/index.html?article=9",
+      "primary_species": "番茄 (Solanum lycopersicum)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "番茄 (Solanum lycopersicum)"
+      ],
+      "primary_topic": "single-cell",
+      "secondary_topics": [
+        "functional-genomics"
+      ],
+      "subtopics": [
+        "single-cell-transcriptomics"
+      ],
+      "research_methods": [
+        "高通量单细胞 RNA 测序 (scRNA-seq)",
+        "无监督聚类与细胞类型注释",
+        "细胞间配体-受体通讯网络推断"
+      ],
+      "contribution_types": [
+        "resource",
+        "technology"
+      ],
+      "classification_reason": "构建番茄 (Solanum lycopersicum)综合单细胞转录组细胞图谱，精细注释主要组织细胞群并挖掘特征调控网络。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43150850",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 10,
+      "title_zh": "鉴定杨树形成层跨年干旱记忆的CG甲基化位点",
+      "title_en": "Persistent drought history in poplar cambium: recurrent CG methylation sites as candidate transannual marks across shoot regeneration.",
+      "journal": "New Phytol",
+      "publication_date": "2026-12-08",
+      "research_direction": [
+        "表观与调控",
+        "进化与比较"
+      ],
+      "keywords": [
+        "表观与调控",
+        "进化与比较"
+      ],
+      "category": "研究文章",
+      "summary": "两年干旱—复水实验显示，同一CG位点的差异甲基化可跨休眠与茎再生被重复检出。",
+      "abstract": "两年干旱—复水实验显示，同一CG位点的差异甲基化可跨休眠与茎再生被重复检出。 以两个遗传背景不同的欧洲黑杨基因型及四个DNA甲基化稳态改变的欧洲山杨×银白杨表观型为材料，开展1年或2年干旱—复水实验，测定生长、叶片生理、植物激素、转录组与甲基化组，比较第一年复水后与第二年再干旱时的响应。 干旱历史对生长影响轻微，却广泛重塑再暴露时的分子响应；胞嘧啶与区域水平分析显示CG与CHH主导的互补架构；第一年复水后与第二年再干旱比较，同一CG位置的差异甲基化胞嘧啶显著高于随机被重复检出，且方向多一致，形成基因型特异的跨年干旱历史特征。 树木形成层经茎切断、休眠与再生后仍保留可重复检出的CG甲基化标记，提示体细胞干旱记忆可能跨年传递；做多年生木本表观遗传与气候适应研究的人，可据此重新审视以单年实验推断树木干旱响应的做法。 还缺一场验证：这些重复检出的CG位点是否在染色质层面影响基因表达，以及在其他杨树基因型与自然干旱波动下能否复现。 2年干旱—复水实验 + 多组学",
+      "impact_factor": 8.3,
+      "quartile": "1区",
+      "doi": "10.1111/nph.71786",
+      "pmid": "43150850",
+      "level": "oa_url",
+      "affiliation": "奥尔良大学P2e研究所",
+      "stage": "2年干旱—复水实验 + 多组学",
+      "article_url": "2026-12-13/index.html?article=10",
+      "primary_species": "杨树 (Populus spp.)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "杨树 (Populus spp.)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "stress-immunity-mechanisms"
+      ],
+      "research_methods": [
+        "靶标基因功能缺失与过表达突变体鉴定",
+        "蛋白互作与激酶磷酸化信号转导验证",
+        "抗逆生理抗性与细胞学指标测定"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "阐明杨树 (Populus spp.)逆境信号感知与免疫激活的核心调控模块，解析关键靶蛋白调控抗逆的分子机理。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43164420",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 11,
+      "title_zh": "宿主驯化的 Harbinger 转座酶与多个三螺旋因子协同调控发育",
+      "title_en": "A host-co-opted Harbinger transposase engages multiple trihelix DNA-binding factors and modulates stage-dependent plant development.",
+      "journal": "J Integr Plant Biol",
+      "publication_date": "2026-12-10",
+      "research_direction": [
+        "进化与比较",
+        "表观与调控"
+      ],
+      "keywords": [
+        "进化与比较",
+        "表观与调控"
+      ],
+      "category": "研究文章",
+      "summary": "拟南芥 HDP3 与多个三螺旋 DNA 结合因子结合，共同促进萌发并介导 ABA 抑制幼苗建成。",
+      "abstract": "拟南芥 HDP3 与多个三螺旋 DNA 结合因子结合，共同促进萌发并介导 ABA 抑制幼苗建成。 以拟南芥 PIF/Harbinger 来源蛋白 HDP3 为对象，检测其在多种组织中与多个三螺旋 DNA 结合因子的结合，并考察脱落酸对该结合因子回收的影响；遗传分析比较 HDP3 与代表性伙伴 ASIL1 在萌发、幼苗建成、叶片发育和开花时间上的效应，转录组比较二者突变体的差异表达基因，系统发育分析追踪三螺旋基因谱系的复制与聚类。 HDP3 与 ASIL1 均促进早期萌发，且为 ABA 完全抑制萌发后幼苗建成所必需；二者在叶片发育与开花时间上效应分化。转录组显示二者对基因表达的影响大部分重叠且方向一致，既有共同上调也有共同下调基因，FLOWERING LOCUS C 是显著例外，与其营养到生殖转变时间不同相符。系统发育分析在苔藓中鉴定出 HDP3 相关候选，推断三螺旋基因谱系分化中发生多次复制，HDP3 结合的三螺旋蛋白呈显著系统发育聚类。 转座酶驯化常被当作单个蛋白获得新功能的个案，这里给出的是被宿主招募的转座酶搭建多伙伴调控模块、并产生阶段依赖表型的路径；做转座元件驯化与三螺旋转录因子演化的人，可据此重新审视基因家族复制后功能分化的判据。 还缺一场在苔藓等基部类群中对 HDP3 相关候选的功能验证，以判断这一多伙伴模块是拟南芥特有还是更早起源；HDP3 与三螺旋因子结合如何随 ABA 动态变化，也需在体内直接测定。 遗传学 + 转录组 + 系统发育分析",
+      "impact_factor": 9.3,
+      "quartile": "1区",
+      "doi": "10.1111/jipb.70475",
+      "pmid": "43164420",
+      "level": "oa_url",
+      "affiliation": "Purdue University 园艺与景观建筑系",
+      "stage": "遗传学 + 转录组 + 系统发育分析",
+      "article_url": "2026-12-13/index.html?article=11",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "evolution",
+      "secondary_topics": [
+        "variation-gwas",
+        "functional-genomics"
+      ],
+      "subtopics": [
+        "domestication-adaptation"
+      ],
+      "research_methods": [
+        "群体历史动态反推 (SMC++)",
+        "受选择消除 (Selective Sweep) 区域扫描",
+        "生态环境关联与适应性分化分析"
+      ],
+      "contribution_types": [
+        "theory",
+        "empirical"
+      ],
+      "classification_reason": "解析计算生物学/多植物通用 (Computational/Multi-species)在长期人工驯化或特殊极端生境演化下的基因组多样性演变与环境适应特征。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43179128",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 12,
+      "title_zh": "构建跨物种转座子分类基准框架 PanTEon",
+      "title_en": "PanTEon: a cross-kingdom framework to guide the design of transposable element classifiers.",
+      "journal": "Nucleic Acids Res",
+      "publication_date": null,
+      "research_direction": [
+        "方法与工具",
+        "组装与注释"
+      ],
+      "keywords": [
+        "方法与工具",
+        "组装与注释"
+      ],
+      "category": "方法工具",
+      "summary": "跨物种转座子分类器性能差异悬殊，F1 分数在 0.31 至 0.95 之间波动。",
+      "abstract": "跨物种转座子分类器性能差异悬殊，F1 分数在 0.31 至 0.95 之间波动。 PanTEon 由自动策展的跨动物、植物、真菌转座子数据库与开放模块化基准平台组成，平台统一了九种机器学习方法的训练、评估与推断流程，并允许接入用户自定义架构，据此对基于机器学习的转座子分类器展开系统评测。 分类器性能随转座子超家族和主要真核生物谱系显著变化，F1 分数跨谱系与工具为 0.31 至 0.95；集成策略与门特异模型可将 F1 分数提升至多 0.09，但跨物种泛化仍然困难。 转座子注释长期受碎片化重复、谱系特异突变与异构分类体系困扰，比较分析难以复现；该框架把分类器评测从各自为政转为统一基准，做植物转座子注释与跨物种比较的团队可据此校准方法选择。 还缺一场以独立植物谱系为留出集的盲测，验证门特异模型在未见物种上的增益是否稳定；同时需确认自定义架构接入后基准结论是否仍可复现。 跨物种数据库 + 九种方法基准评测",
+      "impact_factor": 16.6,
+      "quartile": "1区",
+      "doi": "10.1093/nar/gkag1356",
+      "pmid": "43179128",
+      "level": "fulltext",
+      "affiliation": "巴塞罗那超级计算中心生命科学系",
+      "stage": "跨物种数据库 + 九种方法基准评测",
+      "article_url": "2026-12-13/index.html?article=12",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "assembly-annotation",
+      "secondary_topics": [
+        "evolution",
+        "methods-tools"
+      ],
+      "subtopics": [
+        "long-read-sequencing"
+      ],
+      "research_methods": [
+        "长读长 PacBio HiFi 测序",
+        "全基因组从头 De Novo 组装",
+        "全长转录本结构注释 (Iso-Seq)"
+      ],
+      "contribution_types": [
+        "resource",
+        "technology"
+      ],
+      "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43145721",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 13,
+      "title_zh": "在植物中实现CAST介导的可编程DNA整合",
+      "title_en": "CRISPR-Associated Transposases Enable Programmable DNA Integration in Plants.",
+      "journal": "Plant Biotechnol J",
+      "publication_date": "2026-12-06",
+      "research_direction": [
+        "方法与工具"
+      ],
+      "keywords": [
+        "方法与工具"
+      ],
+      "category": "方法工具",
+      "summary": "evoCAST在植物细胞内实现2.7%整合效率，较野生型提升六倍，92%事件为靶向整合。",
+      "abstract": "evoCAST在植物细胞内实现2.7%整合效率，较野生型提升六倍，92%事件为靶向整合。 以拟南芥原生质体和本氏烟草叶片为材料，重构并优化源自假交替单胞菌的I-F型CRISPR关联转座酶PseCAST，获得evoCAST；通过共因子筛选鉴定植物染色质相关因子AtHMGB2，并在六个内源基因组位点测试靶向整合。 evoCAST整合效率达2.7%，较野生型PseCAST提高六倍，92%整合事件发生在靶位点；与Cas9方案相比，无 indel 连接读段比例更高；在六个内源位点实现整合，AtHMGB2将内源位点整合效率提升至3.1%。 植物基因组工程长期缺少不依赖双链断裂的定点插入工具，CAST在植物中活性未明；evoCAST给出可编程整合的定量基准，做精准插入与性状堆叠的团队可据此重估路线选择。 还缺一场在可遗传世代中的整合稳定性与脱靶验证：当前效率在原生质体与瞬时叶片体系中测得，稳定转化植株中的整合遗传与位点特异性尚未检验。 算法优化 + 两种植物体系验证",
+      "impact_factor": 10.1,
+      "quartile": "1区",
+      "doi": "10.1111/pbi.70809",
+      "pmid": "43145721",
+      "level": "fulltext",
+      "affiliation": "加州理工学院生物与生物工程学部",
+      "stage": "算法优化 + 两种植物体系验证",
+      "article_url": "2026-12-13/index.html?article=13",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43146477",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 14,
+      "title_zh": "用人工智能设计的 OpenCRISPR-1 在水稻中实现可遗传编辑",
+      "title_en": "The computationally designed OpenCRISPR-1 supports efficient and heritable genome editing in rice.",
+      "journal": "J Integr Plant Biol",
+      "publication_date": "2026-12-07",
+      "research_direction": [
+        "方法与工具"
+      ],
+      "keywords": [
+        "方法与工具"
+      ],
+      "category": "方法工具",
+      "summary": "人工设计的 OpenCRISPR-1 在水稻中编辑效率与 CRISPR-Cas9 相当，且可遗传。",
+      "abstract": "人工设计的 OpenCRISPR-1 在水稻中编辑效率与 CRISPR-Cas9 相当，且可遗传。 以人工智能设计、自然界不存在的 OpenCRISPR-1 蛋白为基础构建编辑工具，在水稻中测试其关闭基因与精确改变单个 DNA 碱基的能力，并与 CRISPR-Cas9 对比编辑效率。 OpenCRISPR-1 在水稻中可关闭基因、精确改变单个 DNA 碱基，编辑效率与 CRISPR-Cas9 相当，但不同靶点间效率存在差异；编辑结果可遗传。 编辑工具不再只能取自天然蛋白：人工设计蛋白在水稻中达到 Cas9 水平，使工具选择从“找天然核酸酶”转向“按需设计”，水稻编辑的靶点适配可多一条路径。 还缺一场多靶点、多代遗传的定量比较，以判断靶点间效率差异是否由蛋白本身决定；也缺对其他作物与递送方式的验证。 人工智能设计蛋白 + 水稻编辑验证",
+      "impact_factor": 9.3,
+      "quartile": "1区",
+      "doi": "10.1111/jipb.70481",
+      "pmid": "43146477",
+      "level": "oa_url",
+      "affiliation": "中国农业科学院作物科学研究所",
+      "stage": "人工智能设计蛋白 + 水稻编辑验证",
+      "article_url": "2026-12-13/index.html?article=14",
+      "primary_species": "水稻 (Oryza sativa)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "水稻 (Oryza sativa)"
+      ],
+      "primary_topic": "genome-editing-breeding",
+      "secondary_topics": [
+        "functional-genomics"
+      ],
+      "subtopics": [
+        "crispr-cas-systems"
+      ],
+      "research_methods": [
+        "CRISPR/Cas9 靶向基因定点敲除",
+        "定点突变体表型与农艺性状鉴定",
+        "脱靶率全基因组测序评估"
+      ],
+      "contribution_types": [
+        "technology",
+        "mechanism"
+      ],
+      "classification_reason": "应用 CRISPR/Cas 基因组定向编辑技术精准敲除水稻 (Oryza sativa)关键位点，实现目标性状解耦与创制。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43177741",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 15,
+      "title_zh": "构建玉米腋生分生组织转录组-小RNA图谱并解析miR394调控通路",
+      "title_en": "A transcriptome-small RNA atlas reveals stage-specific regulation of miR394 by KN1 and ZmLAX2-BA1 underlying spatiotemporal initiation of ear meristem in maize.",
+      "journal": "Plant Commun",
+      "publication_date": "2026-12-11",
+      "research_direction": [
+        "方法与工具",
+        "表观与调控"
+      ],
+      "keywords": [
+        "方法与工具",
+        "表观与调控"
+      ],
+      "category": "方法工具",
+      "summary": "72个文库的配对图谱锁定miR394模块，KN1与ZmLAX2/BA1在叶腋时空上反向调控其表达。",
+      "abstract": "72个文库的配对图谱锁定miR394模块，KN1与ZmLAX2/BA1在叶腋时空上反向调控其表达。 以玉米不同发育阶段与叶位的腋生组织为材料，构建配对mRNA与小RNA表达图谱，共72个文库；通过共表达分析鉴定与腋生分生组织起始相关的miRNA模块，并用CRISPR-Cas9单突变体与target mimic敲低株系验证miR394家族功能。 miR394s呈强发育模式并与靶基因ZmLCR表达负相关；抑制miR394s减少腋生分生组织形成、延迟果穗发育，而敲除ZmLCR的AM数目无显著变化；miR394a与miR394b功能冗余。KN1结合MIR394启动子并在幼嫩叶腋抑制转录，ZmLAX2与BA1互作在较老叶腋激活MIR394。 把果穗腋生分生组织起始从静态标记推进到KN1-ZmLAX2/BA1-miR394-ZmLCR1的时空调控链，做玉米穗部性状遗传解析与叶腋发育比较的团队可直接对照该图谱与突变体表型。 还缺一场在田间不同叶位与密度下对miR394剂量效应与果穗产量的关联验证，以及KN1与ZmLAX2/BA1在叶腋边界如何被发育年龄信号切换的直接观测。 图谱构建 + CRISPR突变体功能验证",
+      "impact_factor": 9.4,
+      "quartile": "1区",
+      "doi": "10.1016/j.xplc.2026.102253",
+      "pmid": "43177741",
+      "level": "abstract",
+      "affiliation": "中国科学院植物研究所",
+      "stage": "图谱构建 + CRISPR突变体功能验证",
+      "article_url": "2026-12-13/index.html?article=15",
+      "primary_species": "玉米 (Zea mays)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "玉米 (Zea mays)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证玉米 (Zea mays)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43173262",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 16,
+      "title_zh": "揭示2-MDa叶绿体RNA聚合酶结构",
+      "title_en": "The structure of a 2-MDa chloroplast RNA polymerase reveals unexpected evolutionary complexity.",
+      "journal": "Nat Plants",
+      "publication_date": "2026-12-11",
+      "research_direction": [
+        "进化与比较",
+        "组装与注释"
+      ],
+      "keywords": [
+        "进化与比较",
+        "组装与注释"
+      ],
+      "category": "研究文章",
+      "summary": "莱茵衣藻PEP组装为约2-MDa、含12个新亚基的复合物，规模超过陆生植物。",
+      "abstract": "莱茵衣藻PEP组装为约2-MDa、含12个新亚基的复合物，规模超过陆生植物。 以单细胞绿藻莱茵衣藻为材料，其质体编码RNA聚合酶（PEP）组装为约2-MDa复合物，含12个此前未表征的核编码亚基PEPS1-12；2.7 Å冷冻电镜结构显示部分亚基占据与陆生植物PEP相似的位置，代谢酶折叠被改作结构支架稳定扩展的质体编码核心。 陆生植物PEP约1-MDa，此前将复杂度归因于陆地化需求；莱茵衣藻PEP达约2-MDa，含12个新亚基，结构分辨率2.7 Å，多数新亚基与陆生植物对应物无序列或结构相似性，表明PEP复杂度并非陆生植物演化标志。 陆生植物PEP约1-MDa、莱茵衣藻约2-MDa，直接推翻“复杂度随陆地化升高”的推断；做藻类与陆生植物PEP比较、亚基演化分析的人，可据此重新校准复合物大小的演化极性。 还需在更多绿藻谱系中验证PEPS1-12是否为莱茵衣藻特有，以及这些亚基的逐步招募是否确由构建性中性演化驱动。 结构解析 + 单物种复合物质谱",
+      "impact_factor": 15.8,
+      "quartile": "1区 Top",
+      "doi": "10.1038/s41477-026-02469-4",
+      "pmid": "43173262",
+      "level": "oa_url",
+      "affiliation": "Philipps-Universität Marbu",
+      "stage": "结构解析 + 单物种复合物质谱",
+      "article_url": "2026-12-13/index.html?article=16",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "assembly-annotation",
+      "secondary_topics": [
+        "evolution",
+        "methods-tools"
+      ],
+      "subtopics": [
+        "long-read-sequencing"
+      ],
+      "research_methods": [
+        "长读长 PacBio HiFi 测序",
+        "全基因组从头 De Novo 组装",
+        "全长转录本结构注释 (Iso-Seq)"
+      ],
+      "contribution_types": [
+        "resource",
+        "technology"
+      ],
+      "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43145595",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 17,
+      "title_zh": "低杂交率与生态位分化支撑桦属同源多倍体形成",
+      "title_en": "Low interspecific hybridization and niche differentiation facilitate successful formation and persistence of autopolyploid birches.",
+      "journal": "New Phytol",
+      "publication_date": "2026-12-06",
+      "research_direction": [
+        "进化与比较"
+      ],
+      "keywords": [
+        "进化与比较"
+      ],
+      "category": "研究文章",
+      "summary": "500份桦属样本显示，三个四倍体类群均为近期同源多倍体，种间杂交率可忽略。",
+      "abstract": "500份桦属样本显示，三个四倍体类群均为近期同源多倍体，种间杂交率可忽略。 对桦属Costatae组全部六个现存类群500个个体进行限制性位点关联DNA测序，其中三个二倍体、三个四倍体。结果显示三个四倍体类群均为近期同源多倍体：Betula albosinensis与Betula utilis源自二倍体Betula ashburneri，Betula ermanii源自二倍体Betula costata。 B. ashburneri与B. costata当前杂交率估计可忽略。多倍体与二倍体生态位分化，CBP60A、HRS1、REM4.2和ZYP1等参与胁迫响应与减数分裂的基因在三个四倍体类群中受选择。Costatae组多倍化以同源多倍体为主，可能源于二倍体种间低杂交率、细胞型间生态分化及同源多倍体减数分裂稳定性提高。 同源多倍体形成长期被归因于杂交匮乏与地理隔离，此处以500个体全类群取样给出直接检验，并把生态位分化与减数分裂基因选择纳入同一框架。做桦属或近缘木本多倍体演化与物种形成的研究者，可直接参照其取样与类群划分设计。 还缺一场跨细胞型的同域共存验证：现有样本仅覆盖中国Costatae组，需在二倍体与四倍体重叠分布区检验生态位分化是否足以维持同源多倍体长期存续。 群体测序 + 6类群500个体",
+      "impact_factor": 8.3,
+      "quartile": "1区",
+      "doi": "10.1111/nph.71800",
+      "pmid": "43145595",
+      "level": "abstract",
+      "affiliation": "山东农业大学林学院",
+      "stage": "群体测序 + 6类群500个体",
+      "article_url": "2026-12-13/index.html?article=17",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [
+        "白桦 (Betula platyphylla)"
+      ],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)",
+        "白桦 (Betula platyphylla)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43164401",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 18,
+      "title_zh": "定位 GrRFd 并解析棉花花丝红色丢失机制",
+      "title_en": "Gossypium raimondii GrRFd Restores Red Filaments in Cotton by Complementing the 'ATAACA' Deletion.",
+      "journal": "Plant Biotechnol J",
+      "publication_date": "2026-12-10",
+      "research_direction": [
+        "变异与关联",
+        "进化与比较"
+      ],
+      "keywords": [
+        "变异与关联",
+        "进化与比较"
+      ],
+      "category": "研究文章",
+      "summary": "GrRFd 的 6 bp 缺失引发隐蔽剪接，使栽培棉丢失红色花丝。",
+      "abstract": "GrRFd 的 6 bp 缺失引发隐蔽剪接，使栽培棉丢失红色花丝。 以红丝渐渗系 RF 为材料，将 RF 位点定位到 D07 上源自 Gossypium raimondii 的 205.2 kb 区间，从中鉴定出编码 R2R3-MYB 转录因子的 GrRFd；比较 TM-1 中的同源基因 GhRFd，结合代谢组与转基因验证。 GhRFd 携带 6 bp 缺失（ATAACA），导致隐蔽剪接、移码突变与功能丧失；红丝中矢车菊素-3-O-葡萄糖苷、飞燕草素-3-O-葡萄糖苷和矢车菊素-3-O-芸香糖苷等花青素组分显著升高；GrRFd 在 TM-1 中过表达可恢复花青素积累与红丝表型；GrRFd 与 GhTTG1 互作，经 MBW 复合体协同 GhPC 激活 GhANS、GhDFR、GhF3'5'H 与 GhTT19。 把多倍化后性状丢失归因于单个 6 bp 缺失引起的剪接异常，而非调控网络整体退化；做棉花花色改良与花青素代谢的团队可直接取用 RF 渐渗系与 GrRFd，做植物剪接研究的也可把它当作内含子识别的对照位点。 还缺在更多多倍体背景中验证该 6 bp 缺失是否为红色花丝丢失的普遍原因，以及 GrRFd 过表达对纤维品质与产量的影响尚未测定。 基因定位 + 代谢组 + 转基因验证",
+      "impact_factor": 10.1,
+      "quartile": "1区",
+      "doi": "10.1111/pbi.70798",
+      "pmid": "43164401",
+      "level": "fulltext",
+      "affiliation": "山东省农业科学院经济作物研究所",
+      "stage": "基因定位 + 代谢组 + 转基因验证",
+      "article_url": "2026-12-13/index.html?article=18",
+      "primary_species": "棉花 (Gossypium hirsutum)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "棉花 (Gossypium hirsutum)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证棉花 (Gossypium hirsutum)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43161879",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 19,
+      "title_zh": "揭示高寒荒漠植物生长与防御权衡的转录组效率机制",
+      "title_en": "Transcriptomic efficiency shapes growth-defense trade-offs in alpine desert plants under climate change.",
+      "journal": "Genome Biol",
+      "publication_date": "2026-09-21",
+      "research_direction": [
+        "方法与工具",
+        "进化与比较"
+      ],
+      "keywords": [
+        "方法与工具",
+        "进化与比较"
+      ],
+      "category": "方法工具",
+      "summary": "增温增水下，藏沙蒿保守、驼绒藜机会，转录组可塑性差异决定适应成败。",
+      "abstract": "增温增水下，藏沙蒿保守、驼绒藜机会，转录组可塑性差异决定适应成败。 在青藏高原高寒荒漠，对藏沙蒿（Ajania tibetica）与驼绒藜（Ceratoides compacta）两种优势种开展多年原位增温与增水控制实验，结合生理与转录组测定，构建生理-转录组解耦指数（PTDI），比较二者在生长与防御间的资源分配策略。 增温使藏沙蒿产生氧化胁迫并抑制生长，与水分条件无关；其PTDI较高，核糖体生物合成上调但生理收益甚微。驼绒藜PTDI较低、生长增强，以热激蛋白为核心的分子网络维持蛋白稳态，转录波动小。高成本修复与高效维持两种模式的权衡决定适应成功。 将生长-防御权衡从生理层面推进到转录组效率，PTDI提供可迁移的量化指标；研究高寒植物响应气候变暖的团队可据此重新评估保守型与机会型物种的竞争结局。 PTDI与热激蛋白网络能否在更多高寒物种和更长增温序列中重复，是判断其普适性的关键；群落结构改变的预测尚缺长期观测验证。 多年原位增温增水实验 + 两种高寒荒漠植物",
+      "impact_factor": 10.1,
+      "quartile": "1区",
+      "doi": "10.1186/s13059-026-04282-w",
+      "pmid": "43161879",
+      "level": "fulltext",
+      "affiliation": "扬州大学动物科学与技术学院",
+      "stage": "多年原位增温增水实验 + 两种高寒荒漠植物",
+      "article_url": "2026-12-13/index.html?article=19",
+      "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "计算生物学/多植物通用 (Computational/Multi-species)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "stress-immunity-mechanisms"
+      ],
+      "research_methods": [
+        "靶标基因功能缺失与过表达突变体鉴定",
+        "蛋白互作与激酶磷酸化信号转导验证",
+        "抗逆生理抗性与细胞学指标测定"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "阐明计算生物学/多植物通用 (Computational/Multi-species)逆境信号感知与免疫激活的核心调控模块，解析关键靶蛋白调控抗逆的分子机理。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
+    {
+      "id": "2026-12-13:43145475",
+      "issue": "2026-12-13",
+      "issue_date": "2026-12-13",
+      "issue_week": "2026年第50周",
+      "article_number": 20,
+      "title_zh": "赖氨酸琥珀酰化修饰协调水稻广谱抗性",
+      "title_en": "Lysine succinylation mediates defense responses against viruses and herbivores in rice.",
+      "journal": "Genome Biol",
+      "publication_date": "2026-09-16",
+      "research_direction": [
+        "表观与调控",
+        "方法与工具"
+      ],
+      "keywords": [
+        "表观与调控",
+        "方法与工具"
+      ],
+      "category": "方法工具",
+      "summary": "水稻受病毒与虫害诱导的琥珀酰化组显示，OsHDA714 缺失使四种病虫害抗性显著增强。",
+      "abstract": "水稻受病毒与虫害诱导的琥珀酰化组显示，OsHDA714 缺失使四种病虫害抗性显著增强。 对受病毒侵染和害虫取食的水稻进行定量琥珀酰化组分析，鉴定组蛋白与非组蛋白上广泛的胁迫响应性琥珀酰化位点；CUT&Tag 解析启动子区琥珀酰化富集与基因表达的关系；结合转录组与突变体功能分析，筛选出去琥珀酰化酶 OsSRT702、OsHDA714 和 OsHDA716。 琥珀酰化偏好高丰度蛋白，富集于光合与代谢通路；防御相关基因启动子区琥珀酰化富集与表达正相关。敲除 OsHDA714 显著增强对水稻条纹病毒、水稻黑条矮缩病毒、褐飞虱和二化螟的抗性；突变体中上调基因主要富集于苯丙烷生物合成通路，启动子区多携带琥珀酰化标记，茉莉酸防御通路被激活。 把组蛋白修饰从发育调控拓展到生物胁迫响应，并给出 OsHDA714 这一负调控节点；做抗病虫育种和表观修饰组的人可据此重新审视去乙酰化酶家族在免疫中的分工，直接检验苯丙烷与茉莉酸通路的耦合。 还缺在田间自然侵染条件下验证 hda714 突变体的抗性是否稳定、是否伴随适合度代价，以及 OsHDA714 去琥珀酰化的直接底物位点是否就是防御基因启动子上的标记。 琥珀酰化组 + CUT&Tag + 突变体功能验证",
+      "impact_factor": 10.1,
+      "quartile": "1区",
+      "doi": "10.1186/s13059-026-04271-z",
+      "pmid": "43145475",
+      "level": "fulltext",
+      "affiliation": "扬州大学植物保护学院",
+      "stage": "琥珀酰化组 + CUT&Tag + 突变体功能验证",
+      "article_url": "2026-12-13/index.html?article=20",
+      "primary_species": "水稻 (Oryza sativa)",
+      "comparison_species": [],
+      "validation_species": [],
+      "research_objects": [
+        "水稻 (Oryza sativa)"
+      ],
+      "primary_topic": "functional-genomics",
+      "secondary_topics": [
+        "variation-gwas"
+      ],
+      "subtopics": [
+        "gene-function-validation"
+      ],
+      "research_methods": [
+        "分子生物学功能互补表型鉴定",
+        "基因敲除植株表型精确评测",
+        "下游靶标基因转录激活实验"
+      ],
+      "contribution_types": [
+        "mechanism",
+        "validation"
+      ],
+      "classification_reason": "精细验证水稻 (Oryza sativa)目标候选基因的生化活性与重要农艺表型调控功能。",
+      "classification_confidence": "high",
+      "classification_version": "v2.2",
+      "review_status": "verified"
+    },
     {
       "id": "2026-12-06:43127913",
       "issue": "2026-12-06",
@@ -14854,29 +15980,29 @@
       "source_label": "个人科研专刊"
     },
     {
-      "id": "2026-12-06-supp-01:42920244",
-      "issue": "2026-12-06-supp-01",
-      "issue_date": "2026-12-06",
-      "issue_week": "科研专刊 (2026-12-06-supp-01)",
+      "id": "2026-12-13-supp-01:42304680",
+      "issue": "2026-12-13-supp-01",
+      "issue_date": "2026-12-13",
+      "issue_week": "科研专刊 (2026-12-13-supp-01)",
       "article_number": 1,
       "article_num": 1,
-      "title_zh": "染色体级基因组组装解析水稻抗旱产量QTL结构",
-      "title_en": "A chromosome-level genome assembly of an elite indica breeding line resolves the genomic architecture of drought-yield QTLs qDTY(2.2) and qDTY(4.1) in rice",
-      "journal": "Plant Genome",
-      "publication_date": "2026-12-01",
-      "pub_date": "2026-12-01",
+      "title_zh": "解析甘蔗基因组育种：多倍体组装与图泛基因组策略",
+      "title_en": "Decoding the Mystery of Sugarcane Genome-Based Breeding: Current Advancements, Strategies, and Future Challenges",
+      "journal": "Plant, cell & environment",
+      "publication_date": "2026-06-16",
+      "pub_date": "2026-06-16",
       "research_direction": [
         "pangenome"
       ],
       "keywords": [],
       "category": "研究文章",
-      "summary": "印度香稻育种系染色体级组装，揭示qDTY(2.2)和qDTY(4.1)抗旱产量QTL的基因组结构。 组装获得染色体水平基因组，qDTY(2.2)和qDTY(4.1)区间内鉴定出结构变异与候选基因，揭示抗旱产量QTL的复杂基因组结构。",
-      "abstract": "A chromosome-level genome assembly of an elite indica breeding line resolves the genomic architecture of drought-yield QTLs qDTY(2.2) and qDTY(4.1) in rice",
+      "summary": "综述甘蔗多倍体基因组组装算法与图泛基因组构建，提出大数据驱动育种新策略。 高质量参考基因组组装、综合多组学数据集和精准遗传工程工具的开发，使得靶向操纵关键等位基因以改良产量、抗逆性等农艺性状成为可能；图泛基因组捕获基因组多样性，为多倍体复杂基因组解析提供新范式。",
+      "abstract": "Sugarcane serves as one of the world's most crucial economic crops, with fundamental importance to global sugar production and the sustainable biofuel industry. To meet the rising global demands and tackle various biotic and abiotic stresses, there is an urgent necessity to enhance the sugarcane breeding programme. Deciphering the intricate sugarcane genomes and integrating valuable agronomic traits into elite cultivars are vital to sustainable crop improvement. We review the major challenges in genomics-enabled sugarcane improvement, including genome complexity, polyploidy, and the limitation of traditional breeding methods. We discuss recent advancements in sugarcane genomic research, with a particular focus on cutting-edge strategies and algorithms for polyploid genome assembly, the key features and characteristics of newly assembled sugarcane genomes, and the development of graph-based pangenomes to capture genomic diversity. Our review highlights genomics-based sugarcane breeding from three perspectives: the history of conventional breeding, advanced breeding strategies empowered by genomic resources, and the emerging era of big data-driven crop improvement. These advancements provide powerful tools to accelerate sugarcane breeding and genetic improvement. Over the past decades, sugarcane genomics has made significant progress, including the assembly of high-quality reference genomes, the generation of comprehensive multi-omics datasets, and the development of precision genetic engineering tools. These advancements enable targeted manipulation of key alleles to improve yield, stress tolerance, and other important agronomic traits. Finally, this review summarises key breakthroughs in sugarcane gene-editing technologies and offers future perspectives on how these innovations are reshaping crop enhancement strategies.",
       "impact_factor": null,
-      "doi": "10.1002/tpg2.70330",
-      "pmid": "42920244",
-      "article_url": "personal-supplement/2026-12-06-supp-01/index.html?article=1",
-      "url": "personal-supplement/2026-12-06-supp-01/index.html?article=1",
+      "doi": "10.1111/pce.70679",
+      "pmid": "42304680",
+      "article_url": "personal-supplement/2026-12-13-supp-01/index.html?article=1",
+      "url": "personal-supplement/2026-12-13-supp-01/index.html?article=1",
       "primary_topic": "pangenome",
       "secondary_topics": [],
       "subtopics": [],
@@ -14887,8 +16013,8 @@
       "research_methods": [],
       "research_methods_evidence": [],
       "academic_quality": {
-        "overall_score": 0.9,
-        "content_score": 0.9,
+        "overall_score": 0.8749,
+        "content_score": 0.8749,
         "dimensions": {
           "scientific_importance": 85.0,
           "methodological_innovation": 85.0,
@@ -14899,7 +16025,7 @@
         },
         "rationale": "基于学术数据库与 DeepSeek 模型评估入选",
         "auxiliary_metrics": {
-          "journal": "Plant Genome",
+          "journal": "Plant, cell & environment",
           "impact_factor": 0.0,
           "quartile": "Q1",
           "is_cover_highlight": false
@@ -14908,32 +16034,32 @@
       "genes": [],
       "source_type": "personal_supplement",
       "source_label": "个人科研专刊",
-      "takeaway": "印度香稻育种系染色体级组装，揭示qDTY(2.2)和qDTY(4.1)抗旱产量QTL的基因组结构。"
+      "takeaway": "综述甘蔗多倍体基因组组装算法与图泛基因组构建，提出大数据驱动育种新策略。"
     },
     {
-      "id": "2026-12-06-supp-01:42915795",
-      "issue": "2026-12-06-supp-01",
-      "issue_date": "2026-12-06",
-      "issue_week": "科研专刊 (2026-12-06-supp-01)",
+      "id": "2026-12-13-supp-01:43176479",
+      "issue": "2026-12-13-supp-01",
+      "issue_date": "2026-12-13",
+      "issue_week": "科研专刊 (2026-12-13-supp-01)",
       "article_number": 2,
       "article_num": 2,
-      "title_zh": "整合GWAS解析大豆亚精胺稳态调控网络",
-      "title_en": "Integrated GWAS and Functional Analyses Reveal a Multi-Layer Regulatory Network Orchestrating Spermidine Homeostasis and Stress Tolerance in Soybean (Glycine max (L.) Merr.)",
-      "journal": "J Agric Food Chem",
-      "publication_date": "2026-10-07",
-      "pub_date": "2026-10-07",
+      "title_zh": "大豆种子碳分配权衡：从蛋白QTL到克隆基因的三十年",
+      "title_en": "Renegotiating the Seed's Carbon Bargain: Three Decades from Soybean Protein QTL to Cloned Genes",
+      "journal": "International journal of molecular sciences",
+      "publication_date": "2026-12-05",
+      "pub_date": "2026-12-05",
       "research_direction": [
         "pangenome"
       ],
       "keywords": [],
       "category": "研究文章",
-      "summary": "GWAS锁定调控大豆亚精胺含量的关键位点，并验证其提升逆境耐受性的多层调控机制。 GWAS鉴定出与亚精胺含量显著关联的位点及候选基因，其中关键转录因子通过直接结合代谢酶启动子调控亚精胺合成；单倍型分析显示优异等位变异与高亚精胺含量及干旱/盐胁迫下存活率提升相关，转基因验证表明过表达该调控节点可显著提高亚精胺积累并增强胁迫耐受性。",
-      "abstract": "Integrated GWAS and Functional Analyses Reveal a Multi-Layer Regulatory Network Orchestrating Spermidine Homeostasis and Stress Tolerance in Soybean (Glycine max (L.) Merr.)",
+      "summary": "大豆蛋白与油分权衡的遗传基础被逐步解析，克隆了GmSWEET39和POWR1等关键基因。 15号染色体QTL区域的关键基因GmSWEET39（GmSWEET10a）于2020年被表征，20号染色体位点于2022年解析为CCT基因POWR1；MutMap+筛选发现β-伴大豆球蛋白和蔗糖结合蛋白基因的单突变能提升种子蛋白含量且不影响油分，TILLING-by-Sequencing+验证了这些等位基因的效应。",
+      "abstract": "Soybean feeds much of the world through its seed protein, yet every gain in protein has seemed to cost the seed some of its oil or sugar. Part of this trade-off reflects competition among storage proteins, triacylglycerols and soluble carbohydrates for the carbon and nitrogen that reach a developing seed, but genetic linkage, pleiotropic regulators, nitrogen supply and the environment also shape it. Here we trace how geneticists uncovered the loci that set this balance. Some of the earliest seed protein QTL in any crop were mapped in soybean in 1992, on chromosomes 20 and 15, and about 250 QTLs are now catalogued in SoyBase. Turning these QTL into genes took three decades, slowed by a duplicated genome, limited recombination and difficult transformation. Wheat yielded the first positionally cloned grain protein QTL in 2006. In soybean, the sugar transporter GmSWEET39 (also named GmSWEET10a), located in the chromosome 15 QTL region, was characterized in 2020, and the chromosome 20 locus was resolved to the CCT gene POWR1 in 2022. A forward genetics screen analyzed with MutMap+ identified single mutations in β-conglycinin and sucrose-binding protein genes that raise seed protein while sparing oil, and independent alleles recovered by TILLING-by-Sequencing+, a reverse genetics tool, confirmed these effects. We also cover whole-plant nitrogen supply, genomic resources for allele discovery, comparisons with other plants and consequences for nutrition, and outline how pangenomes and gene editing could finally decouple protein from yield, oil and sugar.",
       "impact_factor": null,
-      "doi": "10.1021/acs.jafc.6c11124",
-      "pmid": "42915795",
-      "article_url": "personal-supplement/2026-12-06-supp-01/index.html?article=2",
-      "url": "personal-supplement/2026-12-06-supp-01/index.html?article=2",
+      "doi": "10.3390/ijms272311043",
+      "pmid": "43176479",
+      "article_url": "personal-supplement/2026-12-13-supp-01/index.html?article=2",
+      "url": "personal-supplement/2026-12-13-supp-01/index.html?article=2",
       "primary_topic": "pangenome",
       "secondary_topics": [],
       "subtopics": [],
@@ -14944,8 +16070,8 @@
       "research_methods": [],
       "research_methods_evidence": [],
       "academic_quality": {
-        "overall_score": 0.88,
-        "content_score": 0.88,
+        "overall_score": 0.8749,
+        "content_score": 0.8749,
         "dimensions": {
           "scientific_importance": 85.0,
           "methodological_innovation": 85.0,
@@ -14956,7 +16082,7 @@
         },
         "rationale": "基于学术数据库与 DeepSeek 模型评估入选",
         "auxiliary_metrics": {
-          "journal": "J Agric Food Chem",
+          "journal": "International journal of molecular sciences",
           "impact_factor": 0.0,
           "quartile": "Q1",
           "is_cover_highlight": false
@@ -14965,32 +16091,32 @@
       "genes": [],
       "source_type": "personal_supplement",
       "source_label": "个人科研专刊",
-      "takeaway": "GWAS锁定调控大豆亚精胺含量的关键位点，并验证其提升逆境耐受性的多层调控机制。"
+      "takeaway": "大豆蛋白与油分权衡的遗传基础被逐步解析，克隆了GmSWEET39和POWR1等关键基因。"
     },
     {
-      "id": "2026-12-06-supp-01:42934887",
-      "issue": "2026-12-06-supp-01",
-      "issue_date": "2026-12-06",
-      "issue_week": "科研专刊 (2026-12-06-supp-01)",
+      "id": "2026-12-13-supp-01:42689114",
+      "issue": "2026-12-13-supp-01",
+      "issue_date": "2026-12-13",
+      "issue_week": "科研专刊 (2026-12-13-supp-01)",
       "article_number": 3,
       "article_num": 3,
-      "title_zh": "整合高光谱i-trait筛选与基因验证解析棉花耐盐遗传",
-      "title_en": "An Integrated Framework Coupling Hierarchical Hyperspectral i-trait Screening, Gene Identification, and Functional Validation for Genetic Dissection of Salt Tolerance in Cotton",
-      "journal": "Adv Sci (Weinh)",
-      "publication_date": "2026-10-26",
-      "pub_date": "2026-10-26",
+      "title_zh": "整合基因组数据与生物信息学提升作物育种",
+      "title_en": "Bioinformatics in crop research: using genomic data for crop improvement",
+      "journal": "Frontiers in plant science",
+      "publication_date": "2026-08-19",
+      "pub_date": "2026-08-19",
       "research_direction": [
         "pangenome"
       ],
       "keywords": [],
       "category": "研究文章",
-      "summary": "高光谱i-trait框架结合GWAS与功能验证，锁定棉花耐盐关键基因。 i-trait与耐盐性显著关联，GWAS鉴定到多个耐盐位点，功能验证证实关键基因调控盐胁迫响应。",
-      "abstract": "An Integrated Framework Coupling Hierarchical Hyperspectral i-trait Screening, Gene Identification, and Functional Validation for Genetic Dissection of Salt Tolerance in Cotton",
+      "summary": "综述生物信息学如何解析高通量测序数据，挖掘分子标记与候选基因以加速作物改良。 生物信息学整合分子育种已实现多类性状的基因挖掘：鉴定出抗病虫害及耐旱、耐盐、耐热基因；开发出养分高效低投入品种；通过产量和品质相关基因提升农艺表现与营养品质；并保护与利用遗传多样性以维持长期育种可持续性。",
+      "abstract": "Sustainable crop development aims to maintain or increase yields while reducing environmental impact and managing the challenges imposed by climate change. As the global population grows and arable land becomes scarcer, the integration of molecular breeding with bioinformatics has emerged as an effective strategy for long-term crop improvement. Bioinformatics enables researchers to analyze and interpret the vast quantities of genetic data generated by high-throughput sequencing, making it possible to identify molecular markers, candidate genes, and regulatory networks linked to specific agronomic traits, which breeders then translate into focused, ecologically sustainable breeding programs. This approach has enabled major progress across several fronts: the identification of genes conferring resistance to biotic stressors (pests, pathogens) and abiotic stressors (drought, salinity, heat); the development of nutrient-efficient, low-input crop varieties; the improvement of agronomic performance and nutritional quality through identification of yield- and quality-related genes; and the conservation and deployment of genetic diversity to safeguard long-term breeding sustainability. By combining genomic data with precision breeding techniques, researchers are developing crops that are better adapted to a growing population and a changing climate, positioning the integration of molecular breeding and bioinformatics as a central pillar of future global food security.",
       "impact_factor": null,
-      "doi": "10.1002/advs.78504",
-      "pmid": "42934887",
-      "article_url": "personal-supplement/2026-12-06-supp-01/index.html?article=3",
-      "url": "personal-supplement/2026-12-06-supp-01/index.html?article=3",
+      "doi": "10.3389/fpls.2026.1868979",
+      "pmid": "42689114",
+      "article_url": "personal-supplement/2026-12-13-supp-01/index.html?article=3",
+      "url": "personal-supplement/2026-12-13-supp-01/index.html?article=3",
       "primary_topic": "pangenome",
       "secondary_topics": [],
       "subtopics": [],
@@ -15001,8 +16127,8 @@
       "research_methods": [],
       "research_methods_evidence": [],
       "academic_quality": {
-        "overall_score": 0.92,
-        "content_score": 0.92,
+        "overall_score": 0.8749,
+        "content_score": 0.8749,
         "dimensions": {
           "scientific_importance": 85.0,
           "methodological_innovation": 85.0,
@@ -15013,7 +16139,7 @@
         },
         "rationale": "基于学术数据库与 DeepSeek 模型评估入选",
         "auxiliary_metrics": {
-          "journal": "Adv Sci (Weinh)",
+          "journal": "Frontiers in plant science",
           "impact_factor": 0.0,
           "quartile": "Q1",
           "is_cover_highlight": false
@@ -15022,32 +16148,32 @@
       "genes": [],
       "source_type": "personal_supplement",
       "source_label": "个人科研专刊",
-      "takeaway": "高光谱i-trait框架结合GWAS与功能验证，锁定棉花耐盐关键基因。"
+      "takeaway": "综述生物信息学如何解析高通量测序数据，挖掘分子标记与候选基因以加速作物改良。"
     },
     {
-      "id": "2026-12-06-supp-01:42653086",
-      "issue": "2026-12-06-supp-01",
-      "issue_date": "2026-12-06",
-      "issue_week": "科研专刊 (2026-12-06-supp-01)",
+      "id": "2026-12-13-supp-01:42394671",
+      "issue": "2026-12-13-supp-01",
+      "issue_date": "2026-12-13",
+      "issue_week": "科研专刊 (2026-12-13-supp-01)",
       "article_number": 4,
       "article_num": 4,
-      "title_zh": "大豆UMAMIT家族鉴定与GmUMAMIT118提高种子蛋白",
-      "title_en": "Genome-Wide Identification of the Soybean UMAMIT Family and Functional Analysis of GmUMAMIT118 in Improving Seed Protein Content",
-      "journal": "Int J Mol Sci",
-      "publication_date": "2026-08-07",
-      "pub_date": "2026-08-07",
+      "title_zh": "孤儿与未充分利用芸薹属作物的基因组学进展",
+      "title_en": "Genomic advances in orphan and underutilized Brassicaceae crops and their wild relatives",
+      "journal": "Frontiers in plant science",
+      "publication_date": "2026-06-18",
+      "pub_date": "2026-06-18",
       "research_direction": [
         "pangenome"
       ],
       "keywords": [],
       "category": "研究文章",
-      "summary": "全基因组鉴定大豆UMAMIT家族，GmUMAMIT118被证实可提高种子蛋白含量。 GmUMAMIT118在大豆中过表达后种子蛋白含量提升，家族成员数量与表达模式已系统注释。",
-      "abstract": "Genome-Wide Identification of the Soybean UMAMIT Family and Functional Analysis of GmUMAMIT118 in Improving Seed Protein Content",
+      "summary": "综述染色体级组装、泛基因组和多组学在孤儿芸薹属作物中的资源与育种应用。 染色体级组装和泛基因组揭示亚基因组优势、基因家族扩张及适应性调控网络；多组学整合鉴定候选基因和调控通路，利用近缘种进化关系实现有益等位基因向栽培 Brassica 物种的转移与渐渗。",
+      "abstract": "Orphan Brassicaceae crops, alongside other underutilized species and their wild relatives, represent an important but underexploited reservoir of genetic diversity with potential to enhance crop resilience, nutritional quality, and sustainable agriculture. These taxa include emerging oilseed, leafy vegetable, industrial, medicinal and stress-adapted species that harbor valuable traits such as tolerance to abiotic stresses, resistance to pests and diseases, improved seed and oil quality, and specialized bioactive compounds. Despite their potential, many of these species have received limited investment in breeding and genetic improvement compared to major Brassica crops. Recent advances in genomics and high-throughput sequencing have accelerated the development of genomic resources across Brassicaceae species, including chromosome-level genome assemblies, pan-genomes, and transcriptomic atlases. These resources have provided insights into genome evolution, gene family expansions, sub-genome dominance, and regulatory networks underlying key adaptive and agronomic traits. The increasing availability of genomic datasets has enabled molecular breeding approaches such as marker-assisted selection, genome-wide association studies, genomic selection, and genome editing. The close evolutionary relationships among Brassicaceae species further facilitate the transfer of knowledge and introgression of beneficial alleles from orphan and underutilized crops, as well as wild relatives, into cultivated Brassica species. Integration of genomic, transcriptomic, and multi-omics datasets enables the identification of candidate genes and regulatory pathways, guiding targeted breeding and accelerating the development of climate-resilient, nutrient-dense crops. This review highlights recent progress, challenges, and prospects for genomics-enabled breeding in orphan and underutilized Brassicaceae crops and their wild relatives.",
       "impact_factor": null,
-      "doi": "10.3390/ijms27167079",
-      "pmid": "42653086",
-      "article_url": "personal-supplement/2026-12-06-supp-01/index.html?article=4",
-      "url": "personal-supplement/2026-12-06-supp-01/index.html?article=4",
+      "doi": "10.3389/fpls.2026.1878836",
+      "pmid": "42394671",
+      "article_url": "personal-supplement/2026-12-13-supp-01/index.html?article=4",
+      "url": "personal-supplement/2026-12-13-supp-01/index.html?article=4",
       "primary_topic": "pangenome",
       "secondary_topics": [],
       "subtopics": [],
@@ -15058,8 +16184,8 @@
       "research_methods": [],
       "research_methods_evidence": [],
       "academic_quality": {
-        "overall_score": 0.82,
-        "content_score": 0.82,
+        "overall_score": 0.8749,
+        "content_score": 0.8749,
         "dimensions": {
           "scientific_importance": 85.0,
           "methodological_innovation": 85.0,
@@ -15070,7 +16196,7 @@
         },
         "rationale": "基于学术数据库与 DeepSeek 模型评估入选",
         "auxiliary_metrics": {
-          "journal": "Int J Mol Sci",
+          "journal": "Frontiers in plant science",
           "impact_factor": 0.0,
           "quartile": "Q1",
           "is_cover_highlight": false
@@ -15079,32 +16205,32 @@
       "genes": [],
       "source_type": "personal_supplement",
       "source_label": "个人科研专刊",
-      "takeaway": "全基因组鉴定大豆UMAMIT家族，GmUMAMIT118被证实可提高种子蛋白含量。"
+      "takeaway": "综述染色体级组装、泛基因组和多组学在孤儿芸薹属作物中的资源与育种应用。"
     },
     {
-      "id": "2026-12-06-supp-01:42448753",
-      "issue": "2026-12-06-supp-01",
-      "issue_date": "2026-12-06",
-      "issue_week": "科研专刊 (2026-12-06-supp-01)",
+      "id": "2026-12-13-supp-01:42555475",
+      "issue": "2026-12-13-supp-01",
+      "issue_date": "2026-12-13",
+      "issue_week": "科研专刊 (2026-12-13-supp-01)",
       "article_number": 5,
       "article_num": 5,
-      "title_zh": "全基因组关联定位并验证调控旱胁迫下超早熟橙玉米产量与农艺性状的基因组区域",
-      "title_en": "Genome-wide association identifies and validates genomic region controlling grain yield and agronomic traits in extra-early orange maize inbred lines under drought",
-      "journal": "Sci Rep",
-      "publication_date": "2026-07-14",
-      "pub_date": "2026-07-14",
+      "title_zh": "MAGIC群体：解析复杂数量性状与加速分子育种的新一代框架",
+      "title_en": "MAGIC populations: a next-generation framework for dissecting complex quantitative traits and accelerating molecular breeding in crops",
+      "journal": "Frontiers in plant science",
+      "publication_date": "2026-06-30",
+      "pub_date": "2026-06-30",
       "research_direction": [
         "pangenome"
       ],
       "keywords": [],
       "category": "研究文章",
-      "summary": "对超早熟橙玉米自交系进行全基因组关联分析，定位并验证了同时控制干旱下产量和多个农艺性状的基因组区域。 鉴定到同时与籽粒产量和多个农艺性状显著关联的基因组区域，该区域在干旱条件下对产量及相关性状具有稳定控制作用，并经过独立验证。",
-      "abstract": "Genome-wide association identifies and validates genomic region controlling grain yield and agronomic traits in extra-early orange maize inbred lines under drought",
+      "summary": "MAGIC群体通过多亲本互交与自交，结合高分辨率与广遗传多样性，可检测微效QTL与上位效应。 MAGIC群体通过多代互交打破连锁不平衡，产生广泛重组与平衡等位基因频率，克服双亲群体遗传多样性不足和GWAS群体结构混杂的局限；可检测小效应QTL、上位互作及基因型×环境效应，已在多种作物中成功部署，但亲本选择策略、单倍型重建计算效率及与现有育种流程的无缝整合仍是关键瓶颈。",
+      "abstract": "Dissecting complex quantitative traits is constrained by limited genetic diversity in biparental populations and population structure confounding in genome-wide association studies. Multi-parent Advanced Generation Inter-Cross (MAGIC) populations address these limitations by intercrossing multiple diverse founders followed by selfing to generate immortalized recombinant inbred lines exhibiting extensive recombination and balanced allele frequencies. MAGIC populations synergistically combine high mapping resolution with broad genetic diversity, enabling detection of small-effect QTLs, epistatic interactions, and genotype-by-environment effects. Despite their immense potential and successful deployment across diverse crops, several critical challenges remain regarding founder selection strategies, computational efficiency of haplotype reconstruction, and seamless integration into existing breeding pipeline. In this review, we synthesize current knowledge of MAGIC construction principles, crossing designs, and inbreeding strategies, and critically evaluate genotyping technologies and statistical frameworks including hidden Markov models, identity-by-descent mapping, and multi-locus mixed models. Furthermore, we explored how integrating with high-throughput phenotyping enhances multi-environment trait characterization, with applications across diverse crops revealing common bottlenecks and successful strategies. We also outlined transformative opportunities through joint linkage-association analysis for causal variant identification, integrating MAGIC Populations with AI-driven genomic selection for accelerated genetic gain, and multi-omics approaches for mechanistic trait dissection. This synthesis provides actionable frameworks for optimizing MAGIC population development and exploitation, advancing precision crop improvement in the face of climate change and resource constraints.",
       "impact_factor": null,
-      "doi": "10.1038/s41598-026-62540-0",
-      "pmid": "42448753",
-      "article_url": "personal-supplement/2026-12-06-supp-01/index.html?article=5",
-      "url": "personal-supplement/2026-12-06-supp-01/index.html?article=5",
+      "doi": "10.3389/fpls.2026.1867756",
+      "pmid": "42555475",
+      "article_url": "personal-supplement/2026-12-13-supp-01/index.html?article=5",
+      "url": "personal-supplement/2026-12-13-supp-01/index.html?article=5",
       "primary_topic": "pangenome",
       "secondary_topics": [],
       "subtopics": [],
@@ -15115,8 +16241,8 @@
       "research_methods": [],
       "research_methods_evidence": [],
       "academic_quality": {
-        "overall_score": 0.8,
-        "content_score": 0.8,
+        "overall_score": 0.8749,
+        "content_score": 0.8749,
         "dimensions": {
           "scientific_importance": 85.0,
           "methodological_innovation": 85.0,
@@ -15127,7 +16253,7 @@
         },
         "rationale": "基于学术数据库与 DeepSeek 模型评估入选",
         "auxiliary_metrics": {
-          "journal": "Sci Rep",
+          "journal": "Frontiers in plant science",
           "impact_factor": 0.0,
           "quartile": "Q1",
           "is_cover_highlight": false
@@ -15136,11 +16262,11 @@
       "genes": [],
       "source_type": "personal_supplement",
       "source_label": "个人科研专刊",
-      "takeaway": "对超早熟橙玉米自交系进行全基因组关联分析，定位并验证了同时控制干旱下产量和多个农艺性状的基因组区域。"
+      "takeaway": "MAGIC群体通过多亲本互交与自交，结合高分辨率与广遗传多样性，可检测微效QTL与上位效应。"
     }
   ],
   "supplement_article_count": 20,
-  "total_articles": 220,
+  "total_articles": 240,
   "retired_articles": [
     {
       "id": "2026-11-22:43039959",
