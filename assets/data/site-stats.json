@@ -1,14 +1,15 @@
 {
-  "regular_issue_count": 10,
-  "regular_article_count": 200,
-  "supplement_issue_count": 3,
-  "supplement_article_count": 15,
-  "total_article_records": 215,
-  "deduplicated_article_count": 213,
+  "regular_issue_count": 11,
+  "regular_article_count": 220,
+  "supplement_issue_count": 5,
+  "supplement_article_count": 25,
+  "total_article_records": 245,
+  "deduplicated_article_count": 243,
+  "unique_doi_count": 243,
   "primary_topic_count": 9,
   "secondary_topic_count": 61,
-  "journal_count": 25,
-  "species_count": 63,
-  "latest_issue_date": "2026-12-06",
-  "updated_at": "2026-12-07"
+  "journal_count": 32,
+  "species_count": 64,
+  "latest_issue_date": "2026-12-13",
+  "updated_at": "2026-12-15"
 }
