@@ -6,6 +6,7 @@
 import datetime
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEARCH_INDEX_PATH = os.path.join(ROOT, "assets", "search-index.json")
@@ -56,20 +57,44 @@ def main():
     stats = {
         "regular_issue_count": len(issues) if issues else si.get("issue_count", 0),
         "regular_article_count": len(regular_articles),
-        "supplement_issue_count": sup.get("total_supplements", len(sup.get("supplements", []))),
+        "supplement_issue_count": len(sup.get("supplements", [])),
         "supplement_article_count": len(supplement_articles),
         "total_article_records": len(articles),
         "deduplicated_article_count": len(unique_dois) + no_doi_count,
+        "unique_doi_count": len(unique_dois),
         "primary_topic_count": primary_topic_count,
         "secondary_topic_count": secondary_topic_count,
         "journal_count": len(journals),
         "species_count": len(species),
         "latest_issue_date": latest_issue_date,
-        "updated_at": datetime.date.today().isoformat(),
+        "updated_at": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat(),
     }
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
+
+    # README 的动态统计区复用同一份真实统计。
+    readme_path = os.path.join(ROOT, "README.md")
+    with open(readme_path, encoding="utf-8") as f:
+        readme = f.read()
+    begin = readme.index("<!-- DYNAMIC_STATS_START -->")
+    end = readme.index("<!-- DYNAMIC_STATS_END -->")
+    block = readme[begin:end]
+    block = re.sub(r"最后更新：`[^`]+`", f"最后更新：`{stats['updated_at']}`", block)
+    for label, value, unit in [("文献总数", len(articles), "篇"), ("周报期数", stats['regular_issue_count'], "期"), ("历史专刊", stats['supplement_issue_count'], "期")]:
+        block = re.sub(label + r"-\d+" + unit, f"{label}-{value}{unit}", block)
+    block = re.sub(r"研究专题-\d+大类%20%2F%20\d+细分", f"研究专题-{primary_topic_count}大类%20%2F%20{secondary_topic_count}细分", block)
+    rows = {
+        "全站收录学术文献": f"**{len(articles)} 条记录** | {len(regular_articles)} 篇常规周报文献 + {len(supplement_articles)} 篇专刊文献；{len(unique_dois)} 个不同 DOI",
+        "常规周报期数": f"**{stats['regular_issue_count']} 期** | 最新期次 `{latest_issue_date}`",
+        "多级学术分类体系": f"**{primary_topic_count} 大一级 / {secondary_topic_count} 个二级** | 依据 topics-taxonomy.json 自动计算",
+        "个人科研专刊记录": f"**{stats['supplement_issue_count']} 期** | 依据 supplement-index.json 的实际归档列表计算",
+        "学术文献检索接口": f"**PubMed + Europe PMC** | 最终搜索索引包含 {len(unique_dois)} 个不同 DOI",
+    }
+    for label, value in rows.items():
+        block = re.sub(r"\| \*\*" + label + r"\*\* \|[^\n]+", f"| **{label}** | {value} |", block)
+    with open(readme_path, "w", encoding="utf-8") as f:
+        f.write(readme[:begin] + block + readme[end:])
 
     print("[OK] 生成 assets/data/site-stats.json:")
     print(json.dumps(stats, ensure_ascii=False, indent=2))

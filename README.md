@@ -18,17 +18,17 @@
 </p>
 
 <!-- DYNAMIC_STATS_START -->
-> **项目动态统计**（数据驱动实时自动同步，最后更新：`2026-12-14`）
+> **项目动态统计**（数据驱动实时自动同步，最后更新：`2026-12-15`）
 >
-> [![Total Articles](https://img.shields.io/badge/文献总数-240篇-2d6a4f?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/search.html) [![Weekly Issues](https://img.shields.io/badge/周报期数-11期-1b4332?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/) [![Topics](https://img.shields.io/badge/研究专题-9大类%20%2F%2061细分-40916c?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/topics.html) [![Personal Supplements](https://img.shields.io/badge/历史专刊-4期-52b788?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/my-radar.html) [![DeepSeek Powered](https://img.shields.io/badge/DeepSeek-V4.1%20Flash-0284c7?style=flat-square)](https://api.deepseek.com) [![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
+> [![Total Articles](https://img.shields.io/badge/文献总数-245篇-2d6a4f?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/search.html) [![Weekly Issues](https://img.shields.io/badge/周报期数-11期-1b4332?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/) [![Topics](https://img.shields.io/badge/研究专题-9大类%20%2F%2061细分-40916c?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/topics.html) [![Personal Supplements](https://img.shields.io/badge/历史专刊-5期-52b788?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/my-radar.html) [![DeepSeek Powered](https://img.shields.io/badge/DeepSeek-V4.1%20Flash-0284c7?style=flat-square)](https://api.deepseek.com) [![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
 
 | 核心统计指标 | 当前数据值 | 数据统计来源与说明 |
 | :--- | :--- | :--- |
-| **全站收录学术文献** | **240 篇** | 包含 160 篇每周精选最新研究 + 20 篇个性化发现专刊文献 |
-| **常规周报期数** | **11 期** | 首期归档自 2026-10-04 至最新期次 `2026-12-13`（每期 20 篇） |
-| **多级学术分类体系** | **9 大一级 / 61 个二级** | 覆盖基因组学全链条，严格多标签交叉归档与证据链核验 |
-| **个人科研专刊记录** | **4 期** | 依据四维科研画像动态检索 Europe PMC / PubMed 与 DeepSeek 研判生成 |
-| **学术文献检索接口** | **PubMed + Europe PMC** | 实时调用真实官方 API，严格通过 DOI / PMID 全局去重（已收录 170+ 去重记录） |
+| **全站收录学术文献** | **245 条记录** | 220 篇常规周报文献 + 25 篇专刊文献；243 个不同 DOI |
+| **常规周报期数** | **11 期** | 最新期次 `2026-12-13` |
+| **多级学术分类体系** | **9 大一级 / 61 个二级** | 依据 topics-taxonomy.json 自动计算 |
+| **个人科研专刊记录** | **5 期** | 依据 supplement-index.json 的实际归档列表计算 |
+| **学术文献检索接口** | **PubMed + Europe PMC** | 最终搜索索引包含 243 个不同 DOI |
 | **模型调用与真实开销** | **累计调用 51 次 / $0.020528** | 实际折合约 ¥0.1468，提示词缓存命中享折价，本地磁盘缓存零费用 |
 <!-- DYNAMIC_STATS_END -->
 

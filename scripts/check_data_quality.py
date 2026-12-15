@@ -16,6 +16,7 @@ import os
 import re
 import sys
 from collections import Counter
+from check_supplement_retention import check_retention
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEARCH_INDEX_PATH = os.path.join(ROOT, "assets", "search-index.json")
@@ -44,6 +45,8 @@ def main():
         si = json.load(f)
 
     articles = si.get("articles", [])
+    with open(os.path.join(ROOT, 'assets/data/supplement-index.json'), encoding='utf-8') as f:
+        errors.extend(check_retention(ROOT, si, json.load(f)))
     print(f"[INFO] search-index.json 共收录 {len(articles)} 篇文献")
 
     # 1. 必填字段与日期检查
