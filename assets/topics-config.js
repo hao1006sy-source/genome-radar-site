@@ -614,7 +614,9 @@
       }
     });
 
-    var allIssues = safeArticles.map(function (a) { return a.issue || ''; }).filter(Boolean).sort().reverse();
+    var allIssues = safeArticles.map(function (a) { return a.issue || ''; }).filter(function (issue) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(issue);
+    }).sort().reverse();
     var globalLatest = allIssues.length > 0 ? allIssues[0] : '';
     topicMap.topics = topicMap;
     topicMap.latestIssue = globalLatest;

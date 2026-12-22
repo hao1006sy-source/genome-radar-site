@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
       GenomeRadarTopics.DEFINITIONS.forEach(function (topic) {
         var group = agg.topics[topic.id];
         var totalCount = group ? group.articles.length : 0;
-        var newCount = group ? group.latestNewCount : 0;
+        var newCount = group ? group.articles.filter(function (a) { return a.issue === agg.latestIssue; }).length : 0;
         var subCount = topic.subtopics ? topic.subtopics.length : 0;
 
         var card = document.createElement('a');
