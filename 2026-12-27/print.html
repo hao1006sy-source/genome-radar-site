@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>植物基因组学文献简报 · 2026年第52周</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#292d28;--forest:#173e2d;--green:#375f42;--sage:#e9eddc;--line:#d8ddcf;--muted:#757b72}
+*{box-sizing:border-box}
+html{background:#e8e6df;color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;-webkit-font-smoothing:antialiased}
+body{margin:0}
+a{color:inherit}
+.print-toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #d7d9cf;background:rgba(251,250,245,.94);backdrop-filter:blur(8px);font:13px/1.4 "Microsoft YaHei",sans-serif}
+.print-toolbar .toolbar-title{margin-right:auto;color:var(--forest);font-weight:700}
+.print-toolbar button,.print-toolbar a{padding:7px 13px;border:1px solid #d3dacb;border-radius:999px;background:#fffef9;color:var(--forest);text-decoration:none;cursor:pointer}
+.print-toolbar button.primary{border-color:var(--forest);background:var(--forest);color:white}
+.print-stack{width:min(100%,1000px);margin:24px auto 70px}
+.print-page{position:relative;width:210mm;min-height:297mm;margin:0 auto 22px;padding:15mm;background:var(--paper);box-shadow:0 8px 28px rgba(30,42,32,.13)}
+.print-cover{display:flex;flex-direction:column;justify-content:space-between;border:1px solid #e0e1d6}
+.brandline{display:flex;align-items:center;gap:12px;padding-bottom:8mm;border-bottom:1px solid #bfc8b7;color:var(--forest)}
+.brand-mark{width:13mm;height:13mm;flex:none;color:#315e3c}
+.brand-name{font-size:15pt;font-weight:700;letter-spacing:.09em}
+.brand-en{margin-left:2px;color:#66735d;font:9pt Georgia,serif;letter-spacing:.22em}
+.cover-top{position:relative;z-index:1}
+.cover-kicker{margin:17mm 0 4mm;color:#79856f;font:600 9pt Georgia,serif;letter-spacing:.23em}
+.cover-title{max-width:145mm;margin:0;color:var(--forest);font-size:37pt;line-height:1.28;letter-spacing:.07em}
+.cover-title span{display:block}
+.cover-subtitle{margin:5mm 0 0;color:#687260;font:11pt Georgia,serif;letter-spacing:.19em}
+.cover-rule{width:18mm;height:1.3mm;margin:8mm 0;background:#28543a}
+.cover-issue{margin:0;color:var(--forest);font-size:20pt;font-weight:700}
+.cover-window{margin:2mm 0 0;color:#626d60;font-size:10pt;letter-spacing:.04em}
+.cover-summary{display:flex;margin-top:8mm;padding:5mm 0;border-top:1px solid #d8ddcf;border-bottom:1px solid #d8ddcf}
+.cover-stat{flex:1;text-align:center}
+.cover-stat+.cover-stat{border-left:1px solid #d3d9ca}
+.cover-stat strong{display:block;color:var(--forest);font-size:21pt;line-height:1.2}
+.cover-stat span{display:block;margin-top:1.5mm;color:#66715e;font-size:9pt}
+.cover-art-wrap{position:relative;min-height:82mm;margin:4mm -3mm 0;overflow:hidden;border-radius:3mm}
+.cover-field{display:block;width:100%;height:84mm;object-fit:cover;object-position:center 55%;opacity:.96}
+.cover-dna{position:absolute;top:-5mm;right:-5mm;width:55mm;height:95mm;object-fit:cover;object-position:right center;opacity:.24;mix-blend-mode:multiply}
+.cover-caption{position:absolute;left:5mm;bottom:4mm;padding:2.4mm 4mm;border:1px solid rgba(203,211,190,.72);border-radius:2mm;background:rgba(251,250,245,.84);color:#496346;font-size:8pt;letter-spacing:.07em}
+.cover-bottom{display:flex;justify-content:space-between;align-items:end;gap:6mm;margin-top:3mm;color:#77806e;font-size:8pt;letter-spacing:.1em}
+.cover-bottom{font-size:7.4pt;letter-spacing:.06em}.cover-bottom span:first-child{min-width:48mm;white-space:nowrap}.cover-bottom span:last-child{text-align:right}
+.print-toc{padding-top:13mm}
+.section-kicker{margin:0 0 2mm;color:#78856f;font:600 8pt Georgia,serif;letter-spacing:.22em}
+.page-heading{display:flex;align-items:end;justify-content:space-between;gap:12mm;margin-bottom:7mm;padding-bottom:4mm;border-bottom:1px solid #abb8a6}
+.page-heading h1{margin:0;color:var(--forest);font-size:25pt;line-height:1.25}
+.page-heading .toc-total{color:#586653;font-size:10pt;white-space:nowrap}
+.toc-groups{display:grid;gap:7mm}
+.toc-group-title{display:flex;align-items:baseline;gap:3mm;margin:0 0 2mm;padding-bottom:2mm;border-bottom:1px solid #d5ddcf;color:var(--forest);font-size:14pt}
+.toc-group-title small{color:#768071;font:600 7pt Georgia,serif;letter-spacing:.16em}
+.toc-group-title em{margin-left:auto;color:#6b7565;font-size:8pt;font-style:normal}
+.toc-row{display:grid;grid-template-columns:10mm minmax(0,1fr) 29mm 10mm;align-items:baseline;gap:2mm;min-height:7.4mm;padding:1.25mm 0;border-bottom:1px solid #e3e4db;text-decoration:none}
+.toc-row:hover{background:#f1f2e8}
+.toc-num{color:#74805f;font:600 9pt Georgia,serif}
+.toc-title{overflow-wrap:anywhere;color:#2f342f;font-size:8.2pt;line-height:1.45}
+.toc-journal{overflow:hidden;color:#687365;font-size:7pt;text-align:right;text-overflow:ellipsis;white-space:nowrap}
+.toc-page{color:var(--forest);font:8pt Georgia,serif;text-align:right}
+.toc-page::before{content:"· "}
+.print-article{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:267mm;padding:0 1mm;break-before:page;page-break-before:always;break-inside:auto}
+.article-inner{position:relative;z-index:1;display:flex;flex:1;flex-direction:column;min-height:267mm}
+.article-ornament{position:absolute;z-index:0;top:16mm;right:-5mm;width:45mm;height:128mm;object-fit:cover;object-position:right center;opacity:.14;pointer-events:none}
+.article-brandbar{display:flex;justify-content:space-between;align-items:center;padding:0 0 3mm;border-bottom:1px solid #c8d1c1;color:var(--forest);font-size:8pt}
+.article-brandbar .brand-left{font-weight:700;letter-spacing:.08em}
+.article-brandbar .brand-left small{margin-left:2mm;color:#75816c;font:6.5pt Georgia,serif;letter-spacing:.18em}
+.article-brandbar .brand-right{color:#63705e;font-size:7.2pt}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:2.5mm;margin:6mm 0 4mm;color:#586151;font-size:8pt}
+.meta-journal{color:var(--forest);font-size:12pt;font-weight:700;font-style:italic}
+.meta-pill{padding:.8mm 2.2mm;border-radius:2mm;background:#edf0e5;color:#355840;font-size:7.5pt}
+.meta-sep{color:#adb6a8}
+.meta-tags{margin-left:1mm;color:#6f786a}
+.meta-date{margin-left:auto;color:#6a7267}
+.article-title-zh{margin:0;color:var(--forest);font-size:24pt;line-height:1.36;letter-spacing:.015em;overflow-wrap:anywhere}
+.article-title-en{margin:2.5mm 0 0;color:#6c756d;font:9pt/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.article-rule{width:16mm;height:1mm;margin:4mm 0 5mm;background:#315f40}
+.finding-bar{display:grid;grid-template-columns:25mm minmax(0,1fr);gap:4mm;align-items:start;margin:0;padding:3mm 4mm;border-left:1.1mm solid #315e3c;border-radius:1mm;background:#f0f1e6}
+.finding-label{padding-right:3mm;border-right:1px solid #c6cfbd;color:var(--forest);font-size:10pt;font-weight:700}
+.finding-text{color:#30352f;font-size:9pt;line-height:1.6}
+.article-grid{display:grid;flex:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"what finding" "why next";align-content:start;gap:7mm 11mm;margin:8mm 1mm 6mm}
+.module{min-width:0;break-inside:avoid;page-break-inside:avoid}
+.module h2{margin:0 0 2.4mm;padding-bottom:2mm;border-bottom:1px solid #abb9a6;color:var(--forest);font-size:13pt;line-height:1.35}
+.module p{margin:0;color:#303530;font-size:9pt;line-height:1.74;overflow-wrap:anywhere}
+.module-what{grid-area:what}.module-finding{grid-area:finding}.module-why{grid-area:why}.module-next{grid-area:next}
+.article-stage{margin:5mm 1mm 4mm;padding-top:3mm;border-top:1px solid #e0e3d9;color:#66715f;font-size:7.5pt;line-height:1.5}
+.article-stage b{margin-right:2mm;color:#44553f}
+.article-foot{display:flex;align-items:center;flex-wrap:wrap;gap:2mm;padding-top:3mm;border-top:1px solid #bfc9b9;color:#606a5f;font-size:7.2pt}
+.article-foot .affil{flex:1;min-width:34mm;text-align:center}
+.article-foot a{color:var(--forest);text-decoration-color:#9ba995;text-underline-offset:2px}
+.article-foot .doi,.article-foot .pmid{white-space:nowrap}
+.article-foot .source-link{margin-left:auto;font-weight:700;white-space:nowrap}
+.article-foot>*+*{padding-left:3mm;border-left:1px solid #c8d1c1}
+.print-article .module,.print-article .article-foot{break-inside:avoid;page-break-inside:avoid}
+[data-mode="article"] .print-cover,[data-mode="article"] .print-toc{display:none}
+[data-mode="article"] .print-article:not(.selected-article){display:none}
+@media(max-width:800px){
+  .print-toolbar{justify-content:flex-start;overflow:auto}
+  .print-toolbar .toolbar-title{min-width:max-content}
+  .print-stack{width:100%;margin:12px auto 40px;overflow:auto}
+  .print-page{margin:0 10px 15px;transform-origin:top left}
+}
+@media print{
+  @page{size:A4 portrait;margin:15mm;
+    @top-left{content:"";font-family:"Noto Serif SC","Songti SC",serif;font-size:7pt;color:#466047}
+    @top-right{content:"";font-family:"Noto Serif SC","Songti SC",serif;font-size:7pt;color:#6e786b}
+    @bottom-left{content:"PLANT GENOMICS WEEKLY DIGEST";font-family:Georgia,serif;font-size:6.5pt;letter-spacing:1pt;color:#899181}
+    @bottom-right{content:"2026年第52周 · " counter(page) " / " counter(pages);font-family:Georgia,"Songti SC",serif;font-size:7pt;color:#53624f}
+  }
+  @page:first{@top-left{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-right{content:""}}
+  html,body{width:auto;height:auto;background:white}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-toolbar{display:none!important}
+  .print-stack{display:block;width:auto;margin:0;overflow:visible}
+  .print-page{width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;overflow:visible;box-shadow:none}
+  .print-cover{min-height:267mm;padding:8mm 7mm 4mm;break-after:page;page-break-after:always}
+  .print-cover .brandline{padding-bottom:5mm}
+  .cover-kicker{margin-top:13mm}
+  .cover-title{font-size:34pt}
+  .cover-art-wrap{min-height:71mm}
+  .cover-field{height:73mm}
+  .print-toc{padding-top:1mm}
+  .page-heading{margin-bottom:6mm}
+  .print-article{min-height:267mm}
+  .article-inner{min-height:267mm}
+  [data-mode="article"] .print-article{break-before:auto;page-break-before:auto}
+  .print-article:first-of-type{break-before:page;page-break-before:always}
+  [data-mode="article"] .print-article:first-of-type{break-before:auto;page-break-before:auto}
+}
+</style>
+</head>
+<body data-mode="issue">
+<div class="print-toolbar">
+  <strong class="toolbar-title">基因组雷达　·　2026年第52周</strong>
+  <span class="toolbar-mode" id="toolbarMode">整期 PDF 预览</span>
+  <button type="button" onclick="window.print()" class="primary">打印 / 保存 PDF</button>
+  <a href="index.html">返回本期网页</a>
+</div>
+<main class="print-stack">
+
+<section class="print-page print-cover" aria-label="简报封面">
+  <div class="cover-top">
+    <div class="brandline">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 43V10" stroke="currentColor" stroke-width="2"/><path d="M23 27C12 26 7 19 7 9c10 1 16 7 16 18Z" fill="#e9eddc" stroke="currentColor" stroke-width="1.7"/><path d="M25 31c1-11 7-17 17-18-1 10-7 16-17 18Z" fill="#e9eddc" stroke="currentColor" stroke-width="1.7"/><path d="m11 12 12 13m15-8L26 29M16 43h17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="brand-name">基因组雷达</span><span class="brand-en">GENOME RADAR</span>
+    </div>
+    <p class="cover-kicker">PLANT GENOMICS · WEEKLY READING</p>
+    <h1 class="cover-title"><span>植物基因组学</span><span>文献简报</span></h1>
+    <p class="cover-subtitle">PLANT GENOMICS WEEKLY DIGEST</p>
+    <div class="cover-rule"></div>
+    <p class="cover-issue">2026年第52周</p>
+    <p class="cover-window">检索窗口　2026-12-17 ~ 2026-12-27</p>
+    <div class="cover-summary"><div class="cover-stat"><strong>20</strong><span>篇精选文献</span></div><div class="cover-stat"><strong>13</strong><span>研究文章</span></div><div class="cover-stat"><strong>7</strong><span>方法工具</span></div></div>
+  </div>
+  <div class="cover-art-wrap">
+    <img class="cover-field" src="../assets/search-maize-banner.webp" alt="玉米田与植株学术插画">
+    <img class="cover-dna" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+    <span class="cover-caption">PLANT GENOMICS · WEEKLY ARCHIVE</span>
+  </div>
+  <div class="cover-bottom"><span>基因组雷达　·　GENOME RADAR</span><span>New Phytol 5　·　Plant Physiol 4　·　Plant J 3　·　Plant Cell 3　·　J Integr Plant Biol 2</span></div>
+</section>
+
+<section class="print-page print-toc" aria-label="本期目录">
+  <p class="section-kicker">CONTENTS OF THIS ISSUE</p>
+  <div class="page-heading"><h1>本期目录</h1><span class="toc-total">20 篇　·　2026年第52周</span></div>
+  <div class="toc-groups"><section class="toc-group"><h2 class="toc-group-title">研究文章<small>RESEARCH ARTICLES</small><em>共 13 篇</em></h2><a class="toc-row" href="#article-07" data-toc-number="7"><span class="toc-num">07</span><span class="toc-title">揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="7">9</span></a><a class="toc-row" href="#article-08" data-toc-number="8"><span class="toc-num">08</span><span class="toc-title">锁定MaWRKY72模块协调香蕉株高与枯萎病抗性</span><span class="toc-journal">Plant Biotechnol J</span><span class="toc-page" data-for="8">10</span></a><a class="toc-row" href="#article-09" data-toc-number="9"><span class="toc-num">09</span><span class="toc-title">锁定核糖体肽出口隧道与P柄区冷耐受变异</span><span class="toc-journal">New Phytol</span><span class="toc-page" data-for="9">11</span></a><a class="toc-row" href="#article-10" data-toc-number="10"><span class="toc-num">10</span><span class="toc-title">揭示河网拓扑塑造河岸植物遗传分化与下游多样性</span><span class="toc-journal">New Phytol</span><span class="toc-page" data-for="10">12</span></a><a class="toc-row" href="#article-11" data-toc-number="11"><span class="toc-num">11</span><span class="toc-title">揭示拟南芥秋冬季渐进降温下的两套转录程序</span><span class="toc-journal">Genome Biol</span><span class="toc-page" data-for="11">13</span></a><a class="toc-row" href="#article-12" data-toc-number="12"><span class="toc-num">12</span><span class="toc-title">揭示组蛋白乙酰化调控甘蓝型油菜小孢子胚胎形态建成</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="12">14</span></a><a class="toc-row" href="#article-14" data-toc-number="14"><span class="toc-num">14</span><span class="toc-title">揭示海岛水玉簪谱系宿主多样且谱系特异的丛枝菌根真菌组合</span><span class="toc-journal">New Phytol</span><span class="toc-page" data-for="14">16</span></a><a class="toc-row" href="#article-15" data-toc-number="15"><span class="toc-num">15</span><span class="toc-title">揭示兰科菌根真菌谱系特异的营养策略</span><span class="toc-journal">New Phytol</span><span class="toc-page" data-for="15">17</span></a><a class="toc-row" href="#article-16" data-toc-number="16"><span class="toc-num">16</span><span class="toc-title">单个外显子可变剪接决定 CLU 蛋白的线粒体与质体分工</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="16">18</span></a><a class="toc-row" href="#article-17" data-toc-number="17"><span class="toc-num">17</span><span class="toc-title">染色质重塑因子 ZmASI3 缩短开花间隔以稳定干旱下玉米产量</span><span class="toc-journal">Plant Cell</span><span class="toc-page" data-for="17">19</span></a><a class="toc-row" href="#article-18" data-toc-number="18"><span class="toc-num">18</span><span class="toc-title">揭示盐胁迫经ABA-GmABI5-GmLSH3-GmNIN模块抑制大豆共生固氮</span><span class="toc-journal">Plant Cell</span><span class="toc-page" data-for="18">20</span></a><a class="toc-row" href="#article-19" data-toc-number="19"><span class="toc-num">19</span><span class="toc-title">揭示 AtMYBL3-GLK1-ORE1 三联体耦联叶绿体功能与叶片衰老</span><span class="toc-journal">Plant Cell</span><span class="toc-page" data-for="19">21</span></a><a class="toc-row" href="#article-20" data-toc-number="20"><span class="toc-num">20</span><span class="toc-title">鉴定GmNFYA-GmMYB521模块促进大豆光周期开花</span><span class="toc-journal">J Integr Plant Biol</span><span class="toc-page" data-for="20">22</span></a></section><section class="toc-group"><h2 class="toc-group-title">方法工具<small>METHODS & TOOLS</small><em>共 7 篇</em></h2><a class="toc-row" href="#article-01" data-toc-number="1"><span class="toc-num">01</span><span class="toc-title">以单细胞分辨率重构植物组织图谱</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="1">3</span></a><a class="toc-row" href="#article-02" data-toc-number="2"><span class="toc-num">02</span><span class="toc-title">联合 La 与 RDR6 抑制提升拟南芥先导编辑效率</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="2">4</span></a><a class="toc-row" href="#article-03" data-toc-number="3"><span class="toc-num">03</span><span class="toc-title">优化先导编辑器实现禾本科靶向DNA插入</span><span class="toc-journal">Plant Physiol</span><span class="toc-page" data-for="3">5</span></a><a class="toc-row" href="#article-04" data-toc-number="4"><span class="toc-num">04</span><span class="toc-title">用先导编辑改造甘蔗多拷贝基因获得咪唑啉酮类除草剂抗性</span><span class="toc-journal">J Integr Plant Biol</span><span class="toc-page" data-for="4">6</span></a><a class="toc-row" href="#article-05" data-toc-number="5"><span class="toc-num">05</span><span class="toc-title">用质谱肽段证据自动校验基因预测</span><span class="toc-journal">Brief Bioinform</span><span class="toc-page" data-for="5">7</span></a><a class="toc-row" href="#article-06" data-toc-number="6"><span class="toc-num">06</span><span class="toc-title">用植物芯片平台实现小立碗藓单细胞化学处理</span><span class="toc-journal">New Phytol</span><span class="toc-page" data-for="6">8</span></a><a class="toc-row" href="#article-13" data-toc-number="13"><span class="toc-num">13</span><span class="toc-title">建立灰藻 CRISPR-Cas9 基因编辑与抗性筛选体系</span><span class="toc-journal">Plant J</span><span class="toc-page" data-for="13">15</span></a></section></div>
+</section>
+
+<article class="print-article" id="article-01" data-article-number="1" aria-label="文章 01">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 01</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">单细胞与空间 / 方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date">2026-12-26</span></div>
+    <h1 class="article-title-zh">以单细胞分辨率重构植物组织图谱</h1>
+    <p class="article-title-en">From Bulk to Single-Cell: A Retrospective on the High-Resolution Revolution in Plant Sciences.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">单细胞与单核测序把植物研究从组织平均响应推进到细胞类型分辨的谱系刻画。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>综述梳理植物单细胞与单核测序的技术演进：刚性细胞壁等植物细胞特有障碍曾抬高门槛，近年技术突破使跨细胞类型与状态、发育阶段和环境背景的高通量谱系刻画成为可能，并整合转录组、染色质与空间数据。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>整合转录组、染色质与空间数据后，稀有细胞群、组织内功能异质性以及细胞身份与响应背后的复杂调控架构得以解析；植物单细胞技术正把该领域从描述性图谱推向机制层面。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>组织平均化会掩盖决定发育与环境适应的细胞类型特异机制，这一判断被改写；做细胞图谱、空间组学与调控网络的研究者可据此重新评估取样分辨率与数据整合策略。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺跨物种可比对的细胞类型注释标准，以及从图谱关联走向因果验证的实验闭环，否则植物界统一细胞图谱仍停留在描述层面。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>综述：植物单细胞技术演进与图谱整合</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag953">DOI 10.1093/plphys/kiag953</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43242762/">PMID 43242762</a> <span class="affil">斯坦福大学生物系</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag953">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-02" data-article-number="2" aria-label="文章 02">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 02</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date">2026-12-23</span></div>
+    <h1 class="article-title-zh">联合 La 与 RDR6 抑制提升拟南芥先导编辑效率</h1>
+    <p class="article-title-en">Development and application of prime editors assisted by the small RNA-binding protein La in Arabidopsis.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">引入小 RNA 结合蛋白 La 并抑制 RDR6，使拟南芥稳定株系编辑频率提升 2 至 58 倍。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>在拟南芥原生质体中构建一系列 PE-At 系统，引入小 RNA 结合蛋白 La 并同时抑制内源 RNA 依赖的 RNA 聚合酶 6（RDR6），以原生质体瞬时平台快速评估编辑效率，随后在稳定转基因株系中检验七个靶点的编辑表现。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>优化后的 PE-At 系统在七个测试靶点上使稳定株系编辑频率提高 2 至 58 倍；以识别 NG PAM 的 SpCas9-NG 替换 SpCas9 后，在一个 NGC 和两个 NGT PAM 靶点上获得可观编辑效率；借助 GRAND 与模板跳跃策略，成功引入 34 bp 插入与 51 bp 替换。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>拟南芥先导编辑长期受限于效率偏低，2 至 58 倍的提升与 NG PAM 靶点的可用性，改变了「拟南芥 PE 只能做少数位点」的判断；做拟南芥定点编辑与体内标签插入的实验室可直接搬用这套系统。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场跨实验室、跨靶点的重复验证，以确认 2 至 58 倍提升在不同遗传背景与载体递送方式下是否稳定；同时需检验 NGC、NGT 靶点的效率能否推广到更多位点。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>算法 + 7 个靶点稳定株系验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag954">DOI 10.1093/plphys/kiag954</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43231644/">PMID 43231644</a> <span class="affil">北京师范大学文理学院</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag954">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-03" data-article-number="3" aria-label="文章 03">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 03</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">优化先导编辑器实现禾本科靶向DNA插入</h1>
+    <p class="article-title-en">Optimized prime editors enable efficient targeted DNA insertion in grasses.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">evoTf1型先导编辑器在狗尾草原生质体中实现125 bp插入9.76%的编辑效率，约为ePPEplus的10倍。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以狗尾草原生质体和水稻再生植株为材料，评估逆转录酶种类与朝向以及非特异性DNA结合结构域对先导编辑的影响，重点测试源自粟酒裂殖酵母Tf1逆转录转座子的evoTf1逆转录酶，构建PE6c等编辑器，靶向插入最长125 bp的DNA序列。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>狗尾草原生质体中PE6c对125 bp插入的编辑效率达9.76%，约为MMLV型ePPEplus的10倍；水稻再生植株中，evoTf1型编辑器在内源位点装入39 bp表位标签及36、81 bp顺式调控元件，PE6c在OsDREB1c启动子处精确编辑等位基因比例最高42.3%，evoTf1-nCas9-HMG-D在多个靶点活性更稳定；插入36 bp增强子使该启动子转录本丰度提高约14倍。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>插入片段越长效率越低，是植物先导编辑的瓶颈；125 bp插入效率提升约10倍、36 bp增强子使转录本丰度提高约14倍，说明无需外源供体DNA即可改写编码区与顺式调控序列，禾本科作物基因编辑与调控元件工程可直接采用这套编辑器架构。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>现有效率数据来自原生质体与少数内源位点，还需在更多禾本科作物和更多位点上验证可遗传的稳定插入，并确认长片段插入的脱靶水平。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>算法优化 + 狗尾草与水稻双物种验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag894">DOI 10.1093/plphys/kiag894</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43226700/">PMID 43226700</a> <span class="affil">明尼苏达大学植物与微生物生物学研究生项目</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag894">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-04" data-article-number="4" aria-label="文章 04">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 04</span></div>
+    <div class="article-meta"><span class="meta-journal">J Integr Plant Biol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 9.3</span><span class="meta-sep">│</span><span class="meta-tags">方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date">2026-12-17</span></div>
+    <h1 class="article-title-zh">用先导编辑改造甘蔗多拷贝基因获得咪唑啉酮类除草剂抗性</h1>
+    <p class="article-title-en">Engineering imazapyr resistance in sugarcane with prime editing.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">先导编辑同时改造甘蔗一个基因的多个拷贝，获得对咪唑啉酮类除草剂咪唑烟酸抗性的植株。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以甘蔗为材料，用先导编辑（prime editing）对同一基因的多个拷贝进行高效修饰，获得抗咪唑烟酸（imazapyr）的植株。摘要未给出编辑效率、拷贝数、靶点数量或转化株数等具体数据，也未说明编辑策略与检测方法。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>先导编辑能够同时修饰甘蔗基因的多个拷贝，所得植株对咪唑烟酸产生抗性。摘要未报告编辑效率、拷贝数、抗性水平或田间表现的具体数字，因此无法判断多拷贝修饰的完整程度与抗性强度。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>甘蔗基因组多倍化、同源拷贝多，单拷贝编辑往往难以改变表型；若多拷贝同步修饰可行，抗除草剂等性状的工程化路径需要重新评估，做多倍体作物基因编辑的团队可直接借鉴这一思路。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺多拷贝修饰完整度与抗性水平的定量验证，以及田间条件下的除草剂耐受性和农艺性状评估；摘要未涉及这些数据，无法判断该策略的稳定性与适用范围。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>先导编辑 + 甘蔗多拷贝基因修饰</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/jipb.70490">DOI 10.1111/jipb.70490</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43202621/">PMID 43202621</a> <span class="affil">坎皮纳斯州立大学生物研究所</span> <a class="source-link" href="https://doi.org/10.1111/jipb.70490">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-05" data-article-number="5" aria-label="文章 05">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 05</span></div>
+    <div class="article-meta"><span class="meta-journal">Brief Bioinform</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.8</span><span class="meta-sep">│</span><span class="meta-tags">组装与注释 / 方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">用质谱肽段证据自动校验基因预测</h1>
+    <p class="article-title-en">GAP-MS: automated validation of gene predictions using integrated mass spectrometry evidence.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">GAP-MS 在九种主要作物中一致提升四款基因预测工具的精度，并检出数百个未被注释的候选编码位点。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>GAP-MS 把质谱肽段证据接入基因模型评估流程，对预测的蛋白编码序列逐一给出蛋白层面支持度。流程在九种主要作物上运行，覆盖四款常用基因预测工具的输出，并进一步用转录证据、功能注释与编码潜力评分复核肽段支持的位点。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>九种作物中，GAP-MS 对四款常用预测工具的精度均有一致提升；每种作物还检出数百个当前标准参考注释中缺失的候选蛋白编码位点，这些位点同时具备转录证据、较充分的功能注释与较高的编码潜力评分。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>植物基因组注释里预测假象与真实编码序列长期难以区分，人工校对在成本上不可行。质谱证据把判断标准从序列特征移到蛋白层面，做作物参考注释与蛋白组构建的团队可直接把这一层过滤加进现有流程。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>九种作物之外的基因组、以及肽段覆盖度低的基因模型尚未验证，低丰度蛋白能否被稳定检出仍缺系统评估；候选位点也需要独立实验确认其编码能力。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>算法 + 九种作物基因组基准</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/bib/bbag695">DOI 10.1093/bib/bbag695</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43217787/">PMID 43217787</a> <span class="affil">慕尼黑工业大学生命科学学院</span> <a class="source-link" href="https://doi.org/10.1093/bib/bbag695">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-06" data-article-number="6" aria-label="文章 06">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 06</span></div>
+    <div class="article-meta"><span class="meta-journal">New Phytol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 8.3</span><span class="meta-sep">│</span><span class="meta-tags">单细胞与空间 / 方法与工具</span><span class="meta-pill">方法工具</span><span class="meta-date">2026-12-21</span></div>
+    <h1 class="article-title-zh">用植物芯片平台实现小立碗藓单细胞化学处理</h1>
+    <p class="article-title-en">The PhyscoTron: a Plant-on-Chip platform for single-cell studies in Physcomitrium patens.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">PhyscoTron 以芯片微通道约束丝状体，借细胞膨压封闭处理通道，实现单细胞侧向或顶端给药并追踪响应。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>PhyscoTron 把植物细胞置于芯片微通道中，以 Physcomitrium patens 原丝体的细胞尺寸为参照设计轻度收缩结构，利用细胞膨压把处理通道与生长通道隔开，替代琼脂块与显微注射的局部给药方式；同时确定最佳处理培养时间，并以细胞长度稳定性和生长速率表征组织活力。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>三种染料与一种激素分别靶向细胞壁、细胞膜和胞质，或诱导核报告基因响应，验证了平台功能；给药可在细胞侧面或顶端进行，并随时间追踪响应。摘要未给出定量性能数字，仅以细胞长度稳定性和生长速率两项指标说明组织活力。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>琼脂块与显微注射在单细胞给药上的时空精度和操作复杂度长期受限，该平台把给药位置与时间响应同时纳入可控范围；做植物细胞生物学与丝状体单细胞实验的团队可直接借用其通道设计与膨压封口思路。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场验证：该平台能否推广到其他丝状生物或生活史阶段，以及长时间培养下膨压封口与组织活力能否维持。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>芯片平台 + 小立碗藓原丝体单细胞给药验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/nph.71827">DOI 10.1111/nph.71827</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43223699/">PMID 43223699</a> <span class="affil">瓦赫宁根大学植物发育生物学集群细胞与发育生物学组</span> <a class="source-link" href="https://doi.org/10.1111/nph.71827">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-07" data-article-number="7" aria-label="文章 07">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 07</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联</span><span class="meta-pill">原创研究</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性</h1>
+    <p class="article-title-en">Natural variation in GhHD1 linked increased trichome density to whitefly susceptibility in upland cotton.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">383份陆地棉全基因组关联定位到A06染色体，毛状体密度与烟粉虱易感性正相关，GhHD1是关键因子。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>对383份陆地棉种质进行全基因组关联定位，烟粉虱侵染主信号落在A06染色体并与已鉴定的叶表毛状体位点LPA1共定位；结合群体相关性分析与GhHD1过表达、功能缺失验证，并用Y型管嗅觉仪测定烟粉虱对毛状体密度差异基因型的选择行为。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>毛状体密度与烟粉虱易感性呈正相关；GhHD1自然变异关联更高的毛状体密度与更重的烟粉虱为害。过表达GhHD1提高毛状体密度并促进烟粉虱定殖与产卵，功能缺失降低密度并增强抗性。Y型管中烟粉虱对毛状体密度不同的基因型无偏好，却优先在毛状体下产卵；番茄与黄瓜中亦见类似关系。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>毛状体通常被视为抗虫性状，此处却与烟粉虱易感性正相关，抗虫育种中「多毛即抗虫」的默认判断需要按害虫种类重新检验；GhHD1可作为棉花毛状体密度与烟粉虱抗性协同改良的候选位点。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还需在田间多环境、多烟粉虱生物型下验证GhHD1等位变异对产量与纤维品质的效应，并厘清毛状体表面特征如何被烟粉虱识别以触发产卵。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>关联定位 + 转基因验证 + 行为学测定</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71307">DOI 10.1111/tpj.71307</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43224965/">PMID 43224965</a> <span class="affil">河南大学生命科学学院</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71307">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-08" data-article-number="8" aria-label="文章 08">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 08</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Biotechnol J</span><span class="meta-pill">1区</span><span class="meta-pill">IF 10.1</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-18</span></div>
+    <h1 class="article-title-zh">锁定MaWRKY72模块协调香蕉株高与枯萎病抗性</h1>
+    <p class="article-title-en">A MaWRKY72-Centred Regulatory Module Coordinates Plant Height and Fusarium Wilt Resistance in Banana.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">全基因组关联与转录组联合锁定MaWRKY72，过表达同时导致矮化并降低根系真菌侵染。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以香蕉为材料，将全基因组关联分析与转录组谱结合，定位到调控株高与枯萎病抗性的WRKY转录因子MaWRKY72；通过过表达、转录组分析、启动子结合与互作验证，追踪其下游靶基因MaGH3.8及互作蛋白MabHLH93，并用外源生长素处理检验表型可逆性。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>过表达MaWRKY72通过限制假茎细胞纵向伸长造成矮化，伴随细胞骨架与微管相关基因下调；根系真菌侵染减少，防御相关基因组成型上调且根皮层结构重塑。MaWRKY72直接结合生长素结合基因MaGH3.8启动子并激活其转录，降低游离IAA水平，外源生长素可部分恢复矮化表型；MabHLH93与MaWRKY72互作并抑制其对MaGH3.8的激活。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>生长与抗病常被视为权衡，该模块把两者收束到同一转录因子上，使矮化与抗枯萎病可同时获得；做香蕉及块茎类作物抗病育种、或研究生长素稳态与免疫交叉的人，可直接以MaGH3.8为标记检验这一权衡是否成立。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场田间验证：过表达株系的矮化与抗病能否在枯萎病自然发病条件下稳定共存，以及MabHLH93对MaWRKY72的抑制在病原侵染时是否被解除。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>关联定位 + 过表达与互作验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/pbi.70810">DOI 10.1111/pbi.70810</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43212377/">PMID 43212377</a> <span class="affil">中国热带农业科学院热带生物技术研究所</span> <a class="source-link" href="https://doi.org/10.1111/pbi.70810">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-09" data-article-number="9" aria-label="文章 09">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 09</span></div>
+    <div class="article-meta"><span class="meta-journal">New Phytol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 8.3</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联 / 进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-25</span></div>
+    <h1 class="article-title-zh">锁定核糖体肽出口隧道与P柄区冷耐受变异</h1>
+    <p class="article-title-en">Natural variation in peptide exit tunnel and P-stalk ribosomal proteins suggests a role for protein-protein interactions in plant cold tolerance.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">玉米、拟南芥、水稻的核糖体蛋白冷耐受相关变异富集于肽出口隧道与P柄区，而非降低蛋白稳定性。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>对玉米、拟南芥、水稻各材料的核糖体蛋白做序列比对，筛选与冷耐受相关的变异，并用FoldX预测这些变异对蛋白稳定性的影响，再定位变异在核糖体结构上的分布。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>冷耐受相关变异在三个物种中均富集于肽出口隧道与P柄区；FoldX预测这些变异未显著降低核糖体蛋白稳定性，变异位于或邻近潜在互作域，如P蛋白的GTP酶激活中心、肽出口隧道内部及周边表面。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>冷耐受变异不落在稳定性上而落在互作界面，提示植物冷适应可经由蛋白互作而非酶结构刚性实现；做核糖体蛋白自然变异筛选与冷响应候选位点定位的人，可把肽出口隧道与P柄区作为优先区间。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺一场验证：这些变异是否真的改变核糖体蛋白与互作伙伴的结合，以及是否在冷处理下对应可测的表型差异。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>序列比对 + FoldX 稳定性预测</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/nph.71853">DOI 10.1111/nph.71853</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43242122/">PMID 43242122</a> <span class="affil">康奈尔大学综合植物科学学院植物生物学系</span> <a class="source-link" href="https://doi.org/10.1111/nph.71853">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-10" data-article-number="10" aria-label="文章 10">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 10</span></div>
+    <div class="article-meta"><span class="meta-journal">New Phytol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 8.3</span><span class="meta-sep">│</span><span class="meta-tags">变异与关联 / 进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-17</span></div>
+    <h1 class="article-title-zh">揭示河网拓扑塑造河岸植物遗传分化与下游多样性</h1>
+    <p class="article-title-en">Does river topology shape genetic diversity? Insights from a comparative study of riparian plants in a free-flowing river network.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">九种河岸植物逾千个体的全基因组SNP显示，遗传分化多由水文距离解释，多样性沿下游递增。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>在中欧一条自由流动的近自然河网中，对九种常见本土河岸森林植物采样，基因分型逾千个体，获得全基因组单核苷酸多态性数据；比较欧氏距离、水文距离与海拔距离对遗传分化的解释力，并考察群体遗传多样性的空间格局。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>遗传分化因物种而异，分别以欧氏距离、水文距离或海拔距离解释最佳，其中水文距离最常为最佳预测因子；尽管连通性格局具物种特异性，群体遗传多样性沿下游递增的格局在物种间一致；不同物种的分化格局无法由其性状预测。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>河岸植物的遗传连通性不能只按直线距离推断，水文距离在多数物种中更优，说明沿河网的水流路径应进入采样与保护单元划分；下游多样性更高的格局提示下游种群对物种存续价值更高，这一判断可直接用于河岸植被的保护优先级排序。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺在受调控或退化河网中重复同一比较，检验水文距离主导与下游多样性递增是否随水流连通性改变而消失；九种物种的性状未能预测分化格局，需更多物种与更细的性状数据来确认。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>比较景观遗传学 + 九种河岸植物逾千个体</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/nph.71821">DOI 10.1111/nph.71821</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43206344/">PMID 43206344</a> <span class="affil">雅盖隆大学生物学院植物研究所</span> <a class="source-link" href="https://doi.org/10.1111/nph.71821">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-11" data-article-number="11" aria-label="文章 11">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 11</span></div>
+    <div class="article-meta"><span class="meta-journal">Genome Biol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 10.1</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-10-01</span></div>
+    <h1 class="article-title-zh">揭示拟南芥秋冬季渐进降温下的两套转录程序</h1>
+    <p class="article-title-en">Autumn-winter progression triggers distinct transcriptional programs in Arabidopsis thaliana.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">拟南芥在渐进降温中分出两套转录程序：中度冷与低于10 °C分别激活COOLING与CHILLING基因。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以拟南芥为材料，在数周内逐步降低温度并保留每日温度波动，模拟秋季至初冬的自然冷条件，采集转录组动态；同时做全基因组染色质可及性分析，比较冷响应基因启动子可及性的升降，并考察CBF与CCA1在两类低温区间的作用。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>中度冷激活COOLING基因，低于10 °C激活CHILLING基因，两套程序彼此区分；CBF的瞬时诱导位于两者激活的边界，核心生物钟组分CCA1对中度冷与低温的转录响应均必需。冷响应基因上调伴随启动子可及性升高，下调基因的启动子可及性不降低，回到温暖条件后可迅速重新激活转录。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把冷响应从单一阈值拆成中度冷与低于10 °C两段，并给出启动子可及性只升不降的证据，意味着低温驯化研究不能再把降温当作一个开关；做冷信号转录调控与表观遗传分析的人可直接按温度区间重新划分基因集。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺在田间自然降温条件下验证COOLING与CHILLING两套程序的边界是否稳定，以及CCA1在不同低温区间如何分配其对启动子可及性的作用。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>转录组 + 染色质可及性动态分析</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1186/s13059-026-04289-3">DOI 10.1186/s13059-026-04289-3</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43224449/">PMID 43224449</a> <span class="affil">Centre for Research in Agr</span> <a class="source-link" href="https://doi.org/10.1186/s13059-026-04289-3">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-12" data-article-number="12" aria-label="文章 12">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 12</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Physiol</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.5</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-22</span></div>
+    <h1 class="article-title-zh">揭示组蛋白乙酰化调控甘蓝型油菜小孢子胚胎形态建成</h1>
+    <p class="article-title-en">Histone Acetylation Regulates Brassica napus Auxin-dependent Microspore-Derived Embryo Morphogenesis.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">花粉发育阶段越晚，甘蓝型油菜小孢子胚胎的顶—基轴与径向轴越退化，抑制 HDAC 可部分挽回。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以甘蓝型油菜不同发育阶段的花粉为材料，经离体小孢子胚胎发生培养，比较各阶段来源胚胎的形态，并结合转录组、组蛋白 H3 乙酰化检测与化学扰动，检验组蛋白去乙酰化酶（HDAC）活性对胚胎形态的影响。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>来自发育更晚阶段花粉的胚胎，顶—基轴与径向轴均逐步缩小，形态逐级恶化；化学抑制 HDAC 活性可部分挽救这些缺陷。转录组、H3 乙酰化与化学扰动结果指向一个模型：发育较晚的花粉中，HDAC 依赖的转录抑制压低了生长素合成基因的表达，这一状态被维持并在胚胎中成为限制因素。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把离体胚胎形态的差异追溯到花粉形成期已建立的表观状态，而非培养条件本身；做小孢子培养与单倍体育种的人可据此判断取材花粉的发育阶段，并考虑用 HDAC 抑制作为部分补救手段。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还需在更晚阶段花粉来源的胚胎中直接验证生长素合成基因的表达与生长素水平是否同步下降，并检验抑制 HDAC 后生长素合成基因是否恢复表达。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>转录组 + H3 乙酰化 + 化学扰动</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plphys/kiag938">DOI 10.1093/plphys/kiag938</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43227101/">PMID 43227101</a> <span class="affil">瓦赫宁根大学与研究中心生物科学部</span> <a class="source-link" href="https://doi.org/10.1093/plphys/kiag938">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-13" data-article-number="13" aria-label="文章 13">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 13</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">方法与工具 / 进化与比较</span><span class="meta-pill">方法工具</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">建立灰藻 CRISPR-Cas9 基因编辑与抗性筛选体系</h1>
+    <p class="article-title-en">Unlocking glaucophytes&#x27; functional genomics: a gene editing protocol for Cyanophora paradoxa.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">以核糖核蛋白电转敲除 APT 位点，借 2-氟腺嘌呤筛选获得两株稳定突变体。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>针对灰藻 Cyanophora paradoxa 缺乏高效 DNA 转染与基因组工程手段的问题，构建基于 CRISPR-Cas9 的编辑平台：以核糖核蛋白电转递送，靶向 ADENINE PHOSPHORIBOSYL TRANSFERASE 位点，并以 2-氟腺嘌呤作为化学抗性筛选分子，在 AF6 培养基中长期维持稳定突变体。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>获得两株独立突变系：一株携带移码插入，另一株携带 10 个氨基酸的插入，预测会破坏蛋白结构；两株均对 2-氟腺嘌呤不敏感，生长与野生型相当，并可在 AF6 培养基中长期稳定维持。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>灰藻被视为绿藻与陆生植物的姐妹群，其质体保留细菌性状与祖先特征；此前缺少编辑工具，质体起源与早期真核演化的实验检验只能依赖非灰藻系统。该平台把灰藻纳入可做敲除验证的对象，做质体演化比较的团队可直接改用这一筛选路线。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺两场验证：一是该筛选策略能否推广到其他靶位点与其他灰藻物种，二是突变体的长期遗传稳定性与脱靶情况是否经测序确认。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>编辑平台 + 两株稳定突变系</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71289">DOI 10.1111/tpj.71289</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43200543/">PMID 43200543</a> <span class="affil">东京大学新领域创成科学研究科</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71289">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-14" data-article-number="14" aria-label="文章 14">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 14</span></div>
+    <div class="article-meta"><span class="meta-journal">New Phytol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 8.3</span><span class="meta-sep">│</span><span class="meta-tags">进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-21</span></div>
+    <h1 class="article-title-zh">揭示海岛水玉簪谱系宿主多样且谱系特异的丛枝菌根真菌组合</h1>
+    <p class="article-title-en">Oceanic-island lineages of mycoheterotrophic Sciaphila host diverse and lineage-specific arbuscular mycorrhizal fungal assemblages.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">全菌异养水玉簪的两个海岛谱系并未出现伙伴贫化，其丛枝菌根真菌多样性与大陆姐妹谱系相当。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以日本全菌异养的水玉簪属 Sciaphila secundiflora 复合群为材料，整合全基因组单核苷酸多态性、花部形态、遗传连通性与丛枝菌根真菌宏条形码，界定植物谱系，并比较海岛谱系与最近大陆姐妹谱系的真菌组合。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>全基因组 SNPs 解析出五个谱系，含两对海岛—大陆姐妹谱系：小笠原群岛的 S. boninensis 与以大陆为主的 S. tosaensis，神津岛的 S. kozushimensis 与大陆的 S. aff. kozushimensis。两个海岛谱系的真菌多样性均未显著低于其大陆姐妹，二者共享优势丛枝菌根真菌但相对丰度不同；扣除地理与气候后，丰度加权真菌组成仍与植物谱系相关，真菌关联呈现植物系统发育信号。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>海岛谱系并未因定殖而丢失共生伙伴，而是改变了广布真菌的使用比例，这修正了「专性共生植物跨海定殖须以伙伴贫化为代价」的默认判断；做海岛植物区系与菌根宏条形码的研究者，可将谱系—真菌组成的对应关系作为对照基线。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺对两对姐妹谱系共生真菌的定量功能验证，以及跨更多海岛谱系的重复取样，以判断丰度偏移是否稳定。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>基因组 SNPs + 菌根真菌宏条形码，5 个谱系</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/nph.71829">DOI 10.1111/nph.71829</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43224548/">PMID 43224548</a> <span class="affil">神户大学理学研究科</span> <a class="source-link" href="https://doi.org/10.1111/nph.71829">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-15" data-article-number="15" aria-label="文章 15">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 15</span></div>
+    <div class="article-meta"><span class="meta-journal">New Phytol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 8.3</span><span class="meta-sep">│</span><span class="meta-tags">进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-17</span></div>
+    <h1 class="article-title-zh">揭示兰科菌根真菌谱系特异的营养策略</h1>
+    <p class="article-title-en">Comparative genomics of orchid mycorrhizal fungi reveals lineage-specific trophic strategies.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">65 个真菌基因组比较显示，兰科菌根真菌保留并扩张了植物细胞壁降解酶家族，与菌根真菌的收缩趋势相反。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>联合比较基因组学、转录组学与系统发育基因组学，分析 65 个真菌基因组，其中 24 个为 Sebacinales 与 Cantharellales 新测序的兰科菌根真菌分离株，并以菌根、腐生和病原真菌为参照，比较碳水化合物活性酶家族的组成差异。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>菌根真菌的植物细胞壁降解酶家族呈趋同收缩，兰科菌根真菌则保留或扩张这些家族，包括多糖裂解酶与 AA9 裂解性多糖单加氧酶。Serendipita 的属特异基因集最广，Tulasnella 富集 CBM1 纤维素结合域与 AA9 LPMO，Ceratobasidium 的蛋白酶与扩张蛋白升高；已发表转录组比较识别出一组共生期上调的共有碳水化合物活性酶家族。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>兰科菌根真菌保留细胞壁降解酶，说明其共生营养策略偏向动员土壤有机质，而非穿透宿主细胞壁；这改变了把菌根真菌一律视为细胞壁降解酶收缩的判断，也为兰科保护中筛选候选分离株提供基因组参照。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺共生条件下这些扩张酶家族的原位表达与功能验证，以及跨谱系分离株在兰科种子萌发中的共生表现测定。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>比较基因组学 + 65 个真菌基因组</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/nph.71816">DOI 10.1111/nph.71816</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43206343/">PMID 43206343</a> <span class="affil">冲绳科学技术大学院大学进化与合成生物学单元</span> <a class="source-link" href="https://doi.org/10.1111/nph.71816">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-16" data-article-number="16" aria-label="文章 16">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 16</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant J</span><span class="meta-pill">2区</span><span class="meta-pill">IF 6.2</span><span class="meta-sep">│</span><span class="meta-tags">进化与比较</span><span class="meta-pill">原创研究</span><span class="meta-date"></span></div>
+    <h1 class="article-title-zh">单个外显子可变剪接决定 CLU 蛋白的线粒体与质体分工</h1>
+    <p class="article-title-en">Alternative splicing of a TPR domain region affects mitochondrial versus plastid function of the only CLU family protein in Marchantia polymorpha.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">地钱唯一的 CLU 蛋白靠第 22 号外显子的可变剪接，分别承担线粒体与质体功能。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>地钱（Marchantia polymorpha）基因组只编码一个 CLU 家族蛋白，其转录本存在含与不含第 22 号外显子两种形式，后者改变 C 端四肽重复（TPR）结构域的构型。敲除 MpCLU 同时影响线粒体与质体；分别用含第 22 号外显子的 MpCLU22 与缺失该外显子的 MpCLUspl22 回补，检验各自对应的细胞器。单独表达 CLU-C 结构域，观察其亚细胞定位、光合表现与转录组变化。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>敲除 MpCLU 后线粒体与质体均受累；独立回补显示 MpCLU22 服务线粒体生物学，MpCLUspl22 服务质体生物学。单独表达的 CLU-C 结构域定位到细胞核，其光合表现与转录组变化不同于 MpCLU 敲除。C 端区域（含一个 TPR 基序）被确定为植物中细胞器特异性的决定区，并给出基因组重排与基因丢失可由单个外显子的可变剪接补偿的实例。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>此前 CLU 超家族中 FRIENDLY 与 REC 分别指向线粒体与质体，细胞器特异性如何产生并不清楚。这里把特异性落到 C 端 TPR 区域与单个外显子上，做细胞器蛋白定位与剪接变异体功能分工的人可据此重新设计回补与敲除实验。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺 CLU-C 单独表达时核内定位与光合、转录组表型之间的因果验证；TPR 区域与翻译相关蛋白、tRNA 合成酶或 mRNA 的相互作用也尚未在剪接变异体层面直接测定。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>基因敲除 + 剪接变异体回补 + 结构域定位</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/tpj.71291">DOI 10.1111/tpj.71291</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43224957/">PMID 43224957</a> <span class="affil">海因里希·海涅大学杜塞尔多夫分校分子进化研究所</span> <a class="source-link" href="https://doi.org/10.1111/tpj.71291">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-17" data-article-number="17" aria-label="文章 17">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 17</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Cell</span><span class="meta-pill">1区 Top</span><span class="meta-pill">IF 10.0</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-23</span></div>
+    <h1 class="article-title-zh">染色质重塑因子 ZmASI3 缩短开花间隔以稳定干旱下玉米产量</h1>
+    <p class="article-title-en">Chromatin Remodeler ZmASI3 Sustains Maize Yield Stability under Drought Stress.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">ZmASI3 通过缩短干旱下的开花吐丝间隔维持玉米产量，敲除 ZmHSP18C 或 ZmERF112 同样缩短间隔并提高田间干旱产量。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以玉米雌雄同株、授粉依赖雌雄花序同步发育为切入点，聚焦干旱拉长的开花吐丝间隔（ASI）。鉴定出编码 SHPRH 亚家族染色质重塑因子的 ZmASI3 功能转录本，并结合染色质可及性图谱与体内重塑活性分析，追踪其下游靶标 ZmHSP18C 与 ZmERF112。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>干旱下 ZmASI3 降低多个 ERF 与 HSP 位点的染色质可及性并抑制其表达，避免穗发育受抑，维持开花与吐丝同步。ZmHSP18C 与 ZmERF112 此前在玉米中未被表征；田间干旱条件下敲除二者均缩短 ASI 并提高籽粒产量。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>玉米干旱减产常被归因于开花期敏感，这里把产量稳定性落到可测量的 ASI 与染色质可及性上，并给出两个经田间敲除验证的靶标，育种者可直接把 ASI 作为筛选指标，用 ZmHSP18C、ZmERF112 的敲除等位变异改良干旱下的产量稳定性。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺两场验证：一是 ZmASI3 功能转录本与 SHPRH 亚家族重塑活性在多种干旱强度与遗传背景下的剂量效应；二是 ZmHSP18C、ZmERF112 敲除在非干旱条件下的产量与农艺性状代价。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>染色质可及性图谱 + 田间干旱敲除验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plcell/koag398">DOI 10.1093/plcell/koag398</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43231645/">PMID 43231645</a> <span class="affil">中国农业大学植物保护学院</span> <a class="source-link" href="https://doi.org/10.1093/plcell/koag398">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-18" data-article-number="18" aria-label="文章 18">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 18</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Cell</span><span class="meta-pill">1区 Top</span><span class="meta-pill">IF 10.0</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-17</span></div>
+    <h1 class="article-title-zh">揭示盐胁迫经ABA-GmABI5-GmLSH3-GmNIN模块抑制大豆共生固氮</h1>
+    <p class="article-title-en">A NIN-LSH3 transcriptional module couples salt stress signaling with symbiotic nitrogen fixation in soybean.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">盐胁迫下ABA-GmABI5直接抑制GmLSH3转录，削弱GmLSH3-GmNIN复合体活性，从而压低大豆共生固氮。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>对盐处理的大豆（Glycine max）根系与根瘤做比较转录组分析，锁定LSH3类转录因子为整合盐胁迫信号与共生发育程序的关键节点；随后通过功能缺失、蛋白互作与转录调控实验，检验GmLSH3与核心共生转录因子GmNINs的协同关系及ABA-GmABI5对GmLSH3的抑制。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>LSH3功能缺失在正常条件下即严重损害共生固氮，表现为根瘤变小、功能下降、豆血红蛋白含量降低、固氮酶活性减弱与黄化表型；GmLSH3缺陷还使共生固氮对盐抑制呈超敏。GmLSH3s与GmNINs物理互作并协同激活下游共生相关基因；盐胁迫下ABA-GmABI5级联直接抑制GmLSH3转录，削弱GmLSH3-GmNIN复合体活性。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把盐抑制共生固氮的落点从生理层面的根瘤功能，收窄到ABA-GmABI5-GmLSH3-GmNIN这一条转录模块，使耐盐与高效结瘤不再被当作两个独立性状分别改良；做豆科结瘤信号与盐胁迫交叉调控的研究者，可据此重排候选基因的优先级。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺田间盐梯度下该模块对固氮量的实际贡献验证，以及GmLSH3-GmNIN复合体在盐胁迫下是否被其他因子补偿；仅凭转录组与实验室表型尚不能判定其在生产条件下的效应量。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>转录组筛选 + 遗传与互作验证</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plcell/koag392">DOI 10.1093/plcell/koag392</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43213311/">PMID 43213311</a> <span class="affil">山东大学生命科学学院</span> <a class="source-link" href="https://doi.org/10.1093/plcell/koag392">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-19" data-article-number="19" aria-label="文章 19">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 19</span></div>
+    <div class="article-meta"><span class="meta-journal">Plant Cell</span><span class="meta-pill">1区 Top</span><span class="meta-pill">IF 10.0</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-17</span></div>
+    <h1 class="article-title-zh">揭示 AtMYBL3-GLK1-ORE1 三联体耦联叶绿体功能与叶片衰老</h1>
+    <p class="article-title-en">A regulatory triad of AtMYBL3, GLK1, and ORE1 integrates chloroplast function with transcriptional control of leaf senescence.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">AtMYBL3 与 GLK1 结合并激活 ORE1，构成三联体，把叶绿体完整性与衰老转录重编程连成一条通路。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以拟南芥 MYB 类转录因子 AtMYBL3 为切入点，结合遗传、生理与转录组分析，鉴定其在叶片衰老中的调控作用。AtMYBL3 调控叶绿体生物发生与退化相关基因的表达，影响叶绿体完整性；同时与 GOLDEN2-LIKE 1（GLK1）发生物理互作，并直接激活 ORESARA 1（ORE1）。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>AtMYBL3 与 GLK1 结合，削弱 GLK1 对光合相关核基因的激活；同时直接激活 ORE1，促进叶绿素降解并加速衰老进程。AtMYBL3 对 GLK1 的抑制限制了叶绿体相关活性氧的过度积累，维持叶绿体稳态，支撑开花与生殖发育的正常推进。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>把叶绿体完整性与衰老转录重编程从两条平行线索并为一条由 AtMYBL3 门控的通路，使衰老调控的解读从单个转录因子转向三联体平衡；做叶绿体—衰老耦联与活性氧稳态的课题组可据此重排候选基因优先级。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>三联体在发育年龄与环境信号下的动态组装方式尚未测定，AtMYBL3 对 GLK1 的抑制如何随衰老进程解除也缺少时间分辨证据。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>遗传学 + 生理学 + 转录组分析</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1093/plcell/koag393">DOI 10.1093/plcell/koag393</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43213297/">PMID 43213297</a> <span class="affil">大邱庆北科学技术院新生物学系</span> <a class="source-link" href="https://doi.org/10.1093/plcell/koag393">原始论文 ↗</a></footer>
+  </div>
+</article>
+<article class="print-article" id="article-20" data-article-number="20" aria-label="文章 20">
+  <img class="article-ornament" src="../assets/weekly-detail-ornament.webp" alt="" aria-hidden="true">
+  <div class="article-inner">
+    <div class="article-brandbar"><span class="brand-left">基因组雷达<small>GENOME RADAR</small></span><span class="brand-right">2026年第52周　·　文章 20</span></div>
+    <div class="article-meta"><span class="meta-journal">J Integr Plant Biol</span><span class="meta-pill">1区</span><span class="meta-pill">IF 9.3</span><span class="meta-sep">│</span><span class="meta-tags">表观与调控</span><span class="meta-pill">原创研究</span><span class="meta-date">2026-12-17</span></div>
+    <h1 class="article-title-zh">鉴定GmNFYA-GmMYB521模块促进大豆光周期开花</h1>
+    <p class="article-title-en">A GmNFYA-GmMYB521 transcriptional module promotes photoperiodic flowering in soybean.</p>
+    <div class="article-rule"></div>
+    <div class="finding-bar"><span class="finding-label">核心发现</span><span class="finding-text">GmNFYA与GmMYB521直接结合GmFT2a和GmFT5a启动子并形成复合体，增强其转录以加速大豆开花。</span></div>
+    <div class="article-grid">
+      <section class="module module-what"><h2>做了什么</h2><p>以大豆为材料，鉴定NF-YA亚基GmNFYA及其互作蛋白GmMYB521为光周期开花调控因子。两者均作为转录激活因子直接结合GmFT2a与GmFT5a启动子激活表达，并形成转录复合体进一步提高这两个成花素基因的转录水平。同时对自然群体中GmNFYA启动子做单倍型分析。</p></section>
+      <section class="module module-finding"><h2>结论</h2><p>GmNFYA与GmMYB521结合GmFT2a、GmFT5a启动子并激活表达，二者形成的复合体进一步增强转录，介导成花转变。GmNFYA启动子单倍型呈现与驯化、改良和地理扩散相关的分化：晚花单倍型Hap6在野生大豆中占优，地方品种和改良品种主要携带早花单倍型Hap1、Hap2、Hap3；早花单倍型富集于高纬度地区，晚花单倍型多见于低纬度地区。</p></section>
+      <section class="module module-why"><h2>为什么值得关注</h2><p>光周期开花网络此前缺少对GmFT2a、GmFT5a上游转录调控的完整刻画，该模块补上了这一层。做大豆花期与适应性育种的人可直接把GmNFYA启动子单倍型作为跨纬度选配的标记，并据此判断早花与晚花等位在群体中的分布。</p></section>
+      <section class="module module-next"><h2>未来展望</h2><p>还缺在自然群体中验证GmNFYA启动子单倍型与开花期表型的对应关系，以及GmNFYA-GmMYB521复合体在光周期信号下如何被调控的遗传证据。</p></section>
+    </div>
+    <p class="article-stage"><b>研究阶段</b>转录调控鉴定 + 自然群体单倍型分析</p>
+    <footer class="article-foot"><a class="doi" href="https://doi.org/10.1111/jipb.70485">DOI 10.1111/jipb.70485</a> <a class="pmid" href="https://pubmed.ncbi.nlm.nih.gov/43202631/">PMID 43202631</a> <span class="affil">中国科学院遗传与发育生物学研究所</span> <a class="source-link" href="https://doi.org/10.1111/jipb.70485">原始论文 ↗</a></footer>
+  </div>
+</article>
+</main>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var mode=params.get('mode')==='article'?'article':'issue';
+  document.body.dataset.mode=mode;
+  if(mode==='article'){
+    var issueLabel=(document.querySelector('.brand-right')||{textContent:''}).textContent.split('　·　')[0].replace(/["\\]/g,'');
+    var firstPageFooter=document.createElement('style');
+    firstPageFooter.textContent='@media print{@page:first{@bottom-left{content:"PLANT GENOMICS WEEKLY DIGEST";font-family:Georgia,serif;font-size:6.5pt;letter-spacing:1pt;color:#899181}@bottom-right{content:"'+issueLabel+' · " counter(page) " / " counter(pages);font-family:Georgia,"Songti SC",serif;font-size:7pt;color:#53624f}}}';
+    document.head.appendChild(firstPageFooter);
+  }
+  var articles=[].slice.call(document.querySelectorAll('.print-article'));
+  var selected=Math.max(1,parseInt(params.get('article')||'1',10)||1);
+  articles.forEach(function(article){
+    if(Number(article.dataset.articleNumber)===selected) article.classList.add('selected-article');
+  });
+  document.getElementById('toolbarMode').textContent=mode==='article'?'单篇文章 PDF 预览':'整期 PDF 预览';
+  function updatePageNumbers(){
+    var page=3, pageBodyMm=267;
+    articles.forEach(function(article){
+      var height=article.getBoundingClientRect().height;
+      var pageCount=Math.max(1,Math.ceil((height-1)/(pageBodyMm*3.779527559)));
+      article.dataset.pageCount=String(pageCount);
+      var row=document.querySelector('.toc-page[data-for="'+article.dataset.articleNumber+'"]');
+      if(row) row.textContent=String(page);
+      page+=pageCount;
+    });
+  }
+  function refresh(){updatePageNumbers();requestAnimationFrame(updatePageNumbers)}
+  window.addEventListener('load',refresh);
+  window.addEventListener('beforeprint',refresh);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(refresh);
+  window.addEventListener('resize',refresh);
+  document.querySelectorAll('img').forEach(function(img){img.addEventListener('load',refresh,{once:true})});
+  if(params.get('autoprint')==='1'){
+    var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+    ready.then(function(){setTimeout(function(){
+      Promise.all([].slice.call(document.images).map(function(img){
+        return img.complete?Promise.resolve():new Promise(function(resolve){img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})})
+      })).then(function(){refresh();setTimeout(function(){window.print()},500)})
+    },350)});
+  }
+})();
+</script>
+</body>
+</html>

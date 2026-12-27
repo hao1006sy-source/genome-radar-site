@@ -1,23 +1,23 @@
 {
   "total_runs": 4,
-  "last_updated": "2026-12-20T17:57:51.015211+00:00",
-  "total_cost_usd": 0.020418,
-  "total_cost_cny": 0.146,
-  "total_api_calls": 51,
+  "last_updated": "2026-12-27T18:37:53.842009+00:00",
+  "total_cost_usd": 0.020096,
+  "total_cost_cny": 0.1437,
+  "total_api_calls": 49,
   "total_local_cache_hits": 1,
-  "total_tokens": 58007,
-  "total_prompt_tokens": 41052,
-  "total_completion_tokens": 16955,
-  "total_api_cache_hit_tokens": 12800,
+  "total_tokens": 56566,
+  "total_prompt_tokens": 39888,
+  "total_completion_tokens": 16678,
+  "total_api_cache_hit_tokens": 12672,
   "current_run_metrics": {
-    "api_calls": 34,
+    "api_calls": 32,
     "local_cache_hits": 0,
-    "prompt_tokens": 32215,
-    "completion_tokens": 12168,
-    "api_cache_hit_tokens": 10368,
-    "api_cache_miss_tokens": 21847,
-    "cost_usd": 0.010609,
-    "cost_cny": 0.0759
+    "prompt_tokens": 31051,
+    "completion_tokens": 11891,
+    "api_cache_hit_tokens": 10240,
+    "api_cache_miss_tokens": 20811,
+    "cost_usd": 0.010287,
+    "cost_cny": 0.0736
   },
   "model": "deepseek-flash"
 }

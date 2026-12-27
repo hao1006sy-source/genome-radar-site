@@ -1,0 +1,2018 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>基因组雷达 · 2026年第52周</title>
+<meta name="description" content="2026年第52周 植物与基因组学论文扫读，20 篇，一篇一页。">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ui:"Noto Sans SC","思源黑体","Source Han Sans SC","Microsoft YaHei","微软雅黑",sans-serif;
+  --desk:#e7e4dc; --sheet:#fffdf8; --ink:#1b1f22; --body:#282d31; --muted:#71767c;
+  --faint:#9aa0a6; --line:#ddd7c8; --accent:#2f6b4f; --amber:#8a6d1f; --blue:#2b5d86;
+  --z:1;                     /* 页面缩放：整张纸等比放大，横向仍占满一屏 */
+}
+html,body{height:100%}
+body{
+  margin:0; background:var(--desk); color:var(--ink);
+  font-family:var(--ui);
+  font-size:19px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column; height:100dvh; overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:var(--ui)}
+a{color:inherit}
+button{font:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{
+  flex:none; display:flex; align-items:center; gap:14px; padding:0 20px; height:50px;
+  background:rgba(255,253,248,.94); border-bottom:1px solid var(--line); z-index:20;
+}
+.brand{display:flex; align-items:baseline; gap:9px; min-width:0}
+.brand b{font-size:18px; letter-spacing:.06em; font-weight:800; color:#14181b; white-space:nowrap}
+.brand .en{font-size:9.5px; letter-spacing:.18em; color:var(--faint); text-transform:uppercase; white-space:nowrap}
+.issue-tag{font-size:12.5px; color:var(--accent); font-weight:600; letter-spacing:.04em; white-space:nowrap}
+.tools{margin-left:auto; display:flex; align-items:center; gap:2px}
+.tools button{
+  background:none; border:1px solid transparent; color:var(--muted); cursor:pointer;
+  font-size:13px; padding:5px 10px; border-radius:5px; transition:.15s;
+}
+.tools button:hover{border-color:var(--line); color:var(--ink); background:var(--sheet)}
+.tools .back{text-decoration:none; border:1px solid transparent; border-radius:5px;
+  color:var(--muted); font-size:13px; padding:5px 10px; transition:.15s}
+.tools .back:hover{border-color:var(--line); color:var(--ink); background:var(--sheet)}
+.zoom{display:flex; align-items:center; gap:1px; margin-left:6px;
+  border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--sheet)}
+.zoom button{border:0; border-radius:0; padding:4px 9px; font-size:14px; line-height:1; color:var(--muted)}
+.zoom button:hover{background:#f0ebdd; color:var(--ink); border:0}
+.zoom .zlab{min-width:52px; text-align:center; font-size:12.5px; color:var(--muted);
+  font-variant-numeric:tabular-nums; cursor:pointer; user-select:none; padding:0 2px}
+.zoom .zlab:hover{color:var(--ink)}
+
+/* ---------- deck ---------- */
+.deck{
+  flex:1; min-height:0; display:flex; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scrollbar-width:none;
+}
+.deck::-webkit-scrollbar{display:none}
+.page{
+  flex:0 0 100%; width:100%; height:100%; overflow-y:auto; overflow-x:hidden;
+  scroll-snap-align:start; display:flex; padding:12px 14px;
+}
+.sheet{
+  position:relative; zoom:var(--z);
+  width:100%; min-height:100%; margin:auto;
+  display:flex; flex-direction:column;
+  background:var(--sheet); border:1px solid #e2dccd; border-radius:2px;
+  box-shadow:0 1px 1px rgba(60,50,30,.05), 0 14px 34px -22px rgba(60,50,30,.45);
+  padding:30px 46px 22px;
+}
+
+/* ---------- head ---------- */
+.head{position:relative; display:flex; align-items:baseline; gap:12px; font-size:15px;
+  color:var(--muted); padding:0 60px 8px 0; border-bottom:1px solid #d3ccb9}
+.head .jn{font-weight:800; color:#1b2018; font-size:16.5px; letter-spacing:.02em}
+.head .sep{color:#cfc9ba}
+.head .met{display:inline-flex; align-items:baseline; gap:7px; margin-left:3px}
+.head .met b{font-size:12.5px; font-weight:800; padding:2px 7px; border-radius:3px; background:#e9efe4; color:#2c5a44; letter-spacing:.02em}
+.head .met b.weak{background:#f1efe6; color:#7b7668}
+.head .met i{font-style:normal; font-size:12.5px; font-weight:700; color:#6d6a5e}
+.head .crumb{color:var(--muted)}
+.head .rt{margin-left:auto; display:flex; align-items:baseline; gap:12px; color:var(--muted)}
+.head .kind{letter-spacing:.06em}
+.head .lv{font-size:12.5px; padding:1px 7px; border-radius:2px; letter-spacing:.04em}
+.lv.abstract{background:#f4f0e2; color:var(--amber)}
+.lv.fulltext{background:#e7f0e9; color:var(--accent)}
+.lv.oa_url{background:#eef0e6; color:#6b7a3c}
+.lv.preprint{background:#e8eef5; color:var(--blue)}
+.head .no{position:absolute; right:-6px; top:-20px; font-family:var(--ui); font-size:46px;
+  line-height:1; font-weight:800; color:#ece6d5; letter-spacing:.01em}
+
+h2.t-zh{margin:16px 0 0; font-size:46px; line-height:1.28; font-weight:800; color:#14181b; letter-spacing:-.005em}
+.t-en{margin:10px 0 0; font-size:15.5px; color:#a2a8ae; line-height:1.45; letter-spacing:.005em}
+
+.lead{
+  margin:14px 0 0; padding:12px 16px 12px 15px; background:#f5f0e2; border-left:3px solid #2f6b4f;
+  font-size:21px; line-height:1.72; color:#2e332c; letter-spacing:.005em;
+}
+
+/* ---------- 2x2 blocks ---------- */
+.art-body{flex:1 0 auto; display:flex; flex-direction:column}
+.grid{margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:20px 56px}
+.blk h3{
+  margin:0 0 10px; padding-bottom:7px; border-bottom:1px solid #cfc9b8;
+  font-size:21px; font-weight:800; letter-spacing:.02em; color:#24503a;
+}
+.blk p{margin:0; font-size:19px; line-height:1.70; color:#2b3136; letter-spacing:.005em}
+
+.stage{
+  margin-top:auto; padding-top:8px; border-top:1px solid var(--line);
+  font-size:14.5px; color:var(--muted);
+}
+.stage b{color:#24503a; font-weight:800; letter-spacing:.03em; margin-right:11px}
+
+.foot{margin-top:9px; display:flex; align-items:center; gap:18px; font-size:14px; color:var(--muted)}
+.foot .doi{font-family:var(--ui); font-size:14px; color:#1b2018; letter-spacing:.01em; font-weight:600}
+.foot .doi i{font-style:normal; color:var(--faint); margin-right:7px; font-family:inherit;
+  letter-spacing:.14em; font-size:11.5px; font-weight:700}
+.foot a{text-decoration:none; border-bottom:1px solid #e0dacb; color:var(--muted); padding-bottom:1px}
+.foot a:hover{color:var(--accent); border-color:var(--accent)}
+.foot .src{margin-left:auto}
+.foot .affil{margin-left:auto; margin-right:22px; font-size:13.5px; color:#4a5049; max-width:64ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.star{background:none; border:none; cursor:pointer; font-size:15px; color:#d3cdbd; padding:0 2px; line-height:1}
+.star[data-on="1"]{color:#d29b2c}
+
+/* ---------- pager ---------- */
+.dots{
+  flex:none; display:flex; align-items:center; justify-content:center; gap:5px;
+  height:32px; background:rgba(255,253,248,.94); border-top:1px solid var(--line);
+}
+.dots i{width:4.5px; height:4.5px; border-radius:50%; background:#d2ccbd; cursor:pointer; transition:.18s}
+.dots i.on{background:var(--accent); transform:scale(1.5)}
+.pgnum{font-size:10.5px; color:var(--muted); letter-spacing:.1em; margin-left:10px; min-width:50px}
+
+/* ---------- toc ---------- */
+.toc{
+  position:fixed; inset:0; z-index:40; display:none; align-items:stretch; justify-content:flex-start;
+  padding:0; background:rgba(28,34,29,.52); backdrop-filter:blur(2px) saturate(.7);
+  overscroll-behavior:contain;
+}
+.toc.open{display:flex}
+.toc-inner{
+  position:relative; isolation:isolate; display:flex; flex-direction:column; gap:0;
+  width:clamp(420px,53vw,900px); height:100%; max-height:100dvh; min-height:0;
+  padding:22px 28px 18px; overflow:hidden; color:#29352d; background:#fbfaf5;
+  box-shadow:12px 0 30px rgba(20,31,23,.16);
+}
+.toc-header{
+  position:relative; display:flex; flex:none; align-items:flex-start; justify-content:space-between;
+  min-height:68px; gap:14px; padding:0 48px 12px 0; overflow:hidden;
+  border-bottom:1px solid #cfd5c8;
+}
+.toc-heading{position:relative; z-index:1; display:grid; grid-template-columns:34px auto minmax(0,1fr); grid-template-rows:auto auto; align-items:center; column-gap:10px; row-gap:4px; max-width:100%}
+.toc-brand-mark{grid-column:1; grid-row:1 / span 2; width:32px; height:32px; color:#315e43}
+.toc-title{grid-column:2; grid-row:1; margin:0; color:#173e2d; font-size:30px; line-height:1.2; letter-spacing:.09em; font-weight:800}
+.toc-en{grid-column:3; grid-row:1; color:#5f695a; font-family:Georgia,serif; font-size:10.5px; letter-spacing:.22em; font-style:italic; white-space:nowrap}
+.toc-meta{grid-column:2 / span 2; grid-row:2; margin:0; color:#355b43; font-family:Georgia,var(--ui); font-size:15px; line-height:1.35; letter-spacing:.035em}
+.toc-header-art{position:absolute; z-index:0; top:-35px; right:5px; width:190px; height:130px; object-fit:cover; object-position:50% 36%; opacity:.34; pointer-events:none}
+.toc-close{
+  position:absolute; z-index:2; top:0; right:0; display:grid; place-items:center; width:38px; height:38px;
+  border:1px solid #dce1d1; border-radius:50%; background:#eef0e4; color:#173e2d;
+  font-size:22px; line-height:1; cursor:pointer; transition:background .16s,transform .16s;
+}
+.toc-close:hover{background:#e2e8d5; transform:rotate(4deg)}
+.toc-search{display:flex; flex:none; align-items:center; gap:12px; min-height:42px; margin:14px 0 10px; padding:0 12px;
+  border:1px solid #6c856f; border-radius:6px; background:#fffdf8; color:#244934}
+.toc-search:focus-within{border-color:#315f42; box-shadow:0 0 0 2px rgba(49,95,66,.12)}
+.toc-search-icon{flex:none; width:18px; height:18px; color:#3e6445}
+.toc-search input{flex:1; min-width:0; border:0; outline:0; padding:8px 0; background:transparent; color:#29352d; font:inherit; font-size:14px}
+.toc-search input::placeholder{color:#646c60; opacity:1}
+.toc-count{flex:none; color:#5e685a; font-size:12px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.toc-groups{flex:1; min-height:0; overflow-y:auto; padding-right:3px; overscroll-behavior:contain; scrollbar-color:#c6cdbb transparent; scrollbar-width:thin}
+.toc-group{margin:0 0 10px}
+.toc-group[hidden],.toc-item[hidden]{display:none!important}
+.toc-group-head{display:flex; align-items:baseline; gap:12px; padding:8px 2px 7px; border-bottom:1px solid #bfcbb8}
+.toc-group-head h3{display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:0; color:#173e2d; font-size:18px; line-height:1.25; font-weight:800}
+.toc-group-icon{flex:none; width:28px; height:28px; color:#4d704c}
+.toc-group-en{color:#606b5b; font-family:Georgia,serif; font-size:10px; font-style:italic; letter-spacing:.2em; font-weight:500}
+.toc-group-count{margin-left:auto; color:#5f6859; font-size:12px; white-space:nowrap}
+.toc-group ol{list-style:none; margin:0; padding:0}
+.toc-item{border-bottom:1px dotted #ddd9ce}
+.toc-row{display:grid; grid-template-columns:30px minmax(0,1fr) minmax(86px,auto); gap:10px; align-items:center;
+  width:100%; min-height:30px; border:0; border-left:3px solid transparent; padding:5px 8px; text-align:left;
+  background:transparent; color:#30352f; font:inherit; font-size:13.5px; line-height:1.4; cursor:pointer;
+  transition:background .14s,color .14s,border-color .14s}
+.toc-row:hover,.toc-row.is-current{border-left-color:#4c7352; background:#edf0e3; color:#173e2d}
+.toc-row .i{color:#5f6b46; font-family:Georgia,serif; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums}
+.toc-row .t{font-weight:650}
+.toc-row .j{color:#5f655c; font-family:Georgia,var(--ui); font-size:11.5px; text-align:right; white-space:nowrap}
+.toc-row:focus-visible,.toc-preview:focus-visible,.toc-close:focus-visible{outline:2px solid #315f42; outline-offset:2px}
+.toc-empty{flex:none; margin:0; padding:12px 3px; color:#5e685a; font-size:13px}
+.toc-preview{display:grid; flex:none; grid-template-columns:116px minmax(0,1fr) 38px; align-items:center; gap:14px;
+  width:100%; margin-top:12px; padding:11px; border:1px solid #d8dec9; border-radius:9px;
+  background:#f3f3e8; color:inherit; text-align:left; cursor:pointer; transition:border-color .16s,background .16s}
+.toc-preview:hover{border-color:#aab99d; background:#eff1e4}
+.toc-preview:disabled{cursor:default; opacity:.64}
+.toc-preview img{display:block; width:116px; height:96px; border-radius:6px; object-fit:cover; object-position:50% 39%; background:#e5e9d9}
+.toc-preview-copy{display:grid; min-width:0; gap:3px}
+.toc-preview-top{display:flex; align-items:baseline; gap:9px; color:#596647; font-family:Georgia,serif}
+.toc-preview-number{font-size:17px; font-style:italic; font-weight:700; font-variant-numeric:tabular-nums}
+.toc-preview-title{display:-webkit-box; overflow:hidden; margin:0; color:#173e2d; font-size:16px; line-height:1.38; font-weight:800; -webkit-box-orient:vertical; -webkit-line-clamp:2}
+.toc-preview-meta{display:flex; align-items:center; gap:9px; color:#5e6755; font-size:11.5px}
+.toc-preview-summary{display:-webkit-box; overflow:hidden; margin:0; color:#5f665b; font-size:12px; line-height:1.48; -webkit-box-orient:vertical; -webkit-line-clamp:2}
+.toc-preview-arrow{display:grid; place-items:center; width:36px; height:36px; justify-self:end; border-radius:50%; background:#e5ead7; color:#214a33; transition:transform .16s,background .16s}
+.toc-preview-arrow svg{width:18px; height:18px}
+.toc-preview:hover .toc-preview-arrow{transform:translateX(2px); background:#dce5cb}
+.toc-sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+@media (max-width:980px) and (min-width:681px){
+  .toc-inner{width:min(660px,78vw); padding:20px 22px 16px}
+  .toc-group{margin-bottom:6px}
+  .toc-group-head{padding:5px 2px 4px}
+  .toc-row{grid-template-columns:28px minmax(0,1fr) minmax(72px,auto); gap:8px; min-height:26px; padding:4px 6px; font-size:12px; line-height:1.32}
+  .toc-preview{grid-template-columns:96px minmax(0,1fr) 36px; gap:11px}
+  .toc-preview img{width:96px; height:88px}
+  .toc-preview-title{font-size:14.5px}
+}
+@media (max-width:680px){
+  .toc-inner{width:100%; padding:16px 14px 14px}
+  .toc-header{min-height:62px; padding-right:46px}
+  .toc-brand-mark{width:28px; height:28px}
+  .toc-title{font-size:24px}
+  .toc-en{font-size:9px; letter-spacing:.16em}
+  .toc-meta{font-size:13px}
+  .toc-header-art{display:none}
+  .toc-search{gap:8px; min-height:40px; margin:11px 0 8px; padding:0 9px}
+  .toc-search input{font-size:13px}
+  .toc-count{font-size:10.5px}
+  .toc-group{margin-bottom:8px}
+  .toc-group-head{padding:7px 1px 6px}
+  .toc-group-head h3{font-size:16px; gap:7px}
+  .toc-group-en{font-size:8.5px; letter-spacing:.14em}
+  .toc-group-count{font-size:10.5px}
+  .toc-row{grid-template-columns:25px minmax(0,1fr) minmax(70px,auto); gap:7px; min-height:31px; padding:5px 5px; font-size:12px}
+  .toc-row .i{font-size:11.5px}
+  .toc-row .j{font-size:10px}
+  .toc-preview{grid-template-columns:74px minmax(0,1fr) 32px; gap:9px; margin-top:8px; padding:8px}
+  .toc-preview img{width:74px; height:76px}
+  .toc-preview-title{font-size:13.5px}
+  .toc-preview-meta{font-size:10px; gap:6px}
+  .toc-preview-summary{font-size:10.5px; line-height:1.4}
+  .toc-preview-arrow{width:30px; height:30px; font-size:19px}
+}
+/* ---------- 封面 ---------- */
+.cover .sheet{padding:48px 56px 40px}
+.cv-kicker{font-size:12px; letter-spacing:.3em; color:#a8aea9; text-transform:uppercase; font-weight:700}
+.cv-title{margin:9px 0 0; font-size:58px; letter-spacing:.08em; font-weight:800; color:#14181b; line-height:1.15}
+.cv-week{margin-top:13px; font-size:17px; color:var(--accent); letter-spacing:.05em; font-weight:600}
+.cv-rule{height:5px; background:#14181b; margin:18px 0 22px; border-radius:1px}
+.cv-hl{margin:0; font-size:23px; line-height:1.78; color:#2b3136; max-width:1400px}
+.cv-body{flex:1 0 auto; display:flex; flex-direction:column}
+.cv-intro{margin:22px 0 0; font-size:15.5px; line-height:1.85; color:#4a5149; max-width:1400px}
+.cv-pts{margin:26px 0 0; padding:0; list-style:none; max-width:1400px}
+.cv-pts li{display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line);
+  font-size:16.5px; line-height:1.58; color:#2b3136}
+.cv-pts li:last-child{border-bottom:1px solid var(--line)}
+.cv-pts .n{flex:none; font-size:12.5px; font-weight:800; color:#b3ac99; letter-spacing:.1em;
+  padding-top:4px; min-width:22px}
+.cv-src{margin-top:20px; font-size:14px; color:var(--muted); line-height:1.8}
+.cv-hint{margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:14px; color:var(--muted)}
+
+/* ---------- 连读模式 ---------- */
+html.flow body{height:auto; overflow:auto; display:block}
+html.flow .deck{display:block; overflow:visible; height:auto}
+html.flow .page{display:block; height:auto; width:auto; overflow:visible; padding:14px 14px 0}
+html.flow .page:last-child{padding-bottom:44px}
+html.flow .sheet{max-width:1600px; box-shadow:none; border:none; border-bottom:1px dotted #cbc5b6; border-radius:0; padding:24px 36px 20px}
+html.flow .dots{display:none}
+html.flow .topbar{position:sticky; top:0}
+
+@media (max-width:680px){
+  .brand .en{display:none}
+  .topbar{padding:0 12px; gap:6px}
+  .issue-tag{display:none}
+  .tools{gap:0}
+  .tools button{padding:5px 6px; font-size:11.5px; white-space:nowrap}
+  .tools .back{padding:5px 6px; font-size:11.5px}
+  .zoom{display:none}          /* 手机上用手指缩放，顶栏这组省掉 */
+  .page{padding:12px 10px}
+  .sheet{padding:22px 18px 18px}
+  h2.t-zh{font-size:30px; line-height:1.34}
+  .t-en{font-size:13px}
+  .lead{font-size:17px; padding:11px 13px; margin-top:13px}
+  .grid{grid-template-columns:1fr; gap:13px; margin-top:14px}
+  .blk p{font-size:16.5px; line-height:1.76}
+  .blk h3{font-size:18.5px; padding-bottom:6px}
+  .head{gap:7px; font-size:12px; flex-wrap:wrap; padding-right:0}
+  .head .no{display:none}
+  .stage{font-size:12px}
+  .foot{gap:10px; flex-wrap:wrap}
+  .foot .doi{font-size:11.5px}
+  .foot .affil{margin:0; max-width:100%; flex-basis:100%}
+  .cv-title{font-size:38px}
+  .cv-hl{font-size:18px; line-height:1.76}
+  .cv-intro{font-size:14px; line-height:1.8; margin-top:16px}
+  .cv-pts{margin-top:18px}
+  .cv-pts li{font-size:14.5px; padding:9px 0}
+  .toc-inner{width:100%;padding:16px 14px 14px}
+}
+
+@media (max-height:720px) and (min-width:681px){
+  .sheet{padding:22px 34px 16px}
+  h2.t-zh{font-size:34px}
+  .lead{margin-top:12px; padding:9px 13px; font-size:18px; line-height:1.7}
+  .grid{margin-top:14px; gap:14px 36px}
+  .blk p{font-size:16px; line-height:1.68}
+  .stage{margin-top:11px; padding-top:7px}
+  .cv-title{font-size:40px}
+  .cv-hl{font-size:19px; line-height:1.7}
+  .cv-intro{font-size:14px; line-height:1.75; margin-top:14px}
+  .cv-pts{margin-top:16px}
+  .cv-pts li{font-size:14.5px; padding:8px 0}
+}
+
+@media print{
+  @page{size:A4 landscape; margin:11mm}
+  html,body{height:auto; overflow:visible; background:#fff; display:block}
+  .topbar,.dots,.toc,.star{display:none !important}
+.sheet{zoom:1 !important; width:100% !important; min-height:0 !important}
+  .deck{display:block; overflow:visible; height:auto}
+  .page{display:block; height:auto; width:auto; overflow:visible; padding:0;
+    break-after:page; page-break-after:always}
+  .page:last-child{break-after:auto; page-break-after:auto}
+  .sheet{min-height:0; display:block; border:none; box-shadow:none; border-radius:0; padding:0;
+    break-inside:avoid; page-break-inside:avoid}
+  h2.t-zh{font-size:20pt}
+  .lead{font-size:11pt; line-height:1.6}
+  .blk p{font-size:10pt; line-height:1.6}
+  .blk h3{font-size:10pt}
+  .head,.stage,.foot{font-size:8pt}
+}
+
+:root{
+  --cover-paper:#f8f6f0; --cover-forest:#173e2d; --cover-ink:#292d28;
+  --cover-leaf:#657a53; --cover-line:#d9dccf; --cover-mist:#e7ebd9;
+  --editorial:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+}
+body{background:#f0eee7;color:var(--cover-ink)}
+.serif,.cv-title,.cv-week,.cv-pts .n,.section-heading h2{font-family:var(--editorial)}
+.topbar{
+  height:56px;padding:0 clamp(16px,3.2vw,54px);gap:14px;
+  background:rgba(251,250,245,.97);border-bottom:1px solid #cfd3c7;
+}
+.brand{align-items:baseline;gap:11px}
+.brand b{color:var(--cover-forest);font-size:19px;letter-spacing:.08em}
+.brand .en{color:#687866;font-size:10px;letter-spacing:.22em}
+.issue-tag{padding-left:17px;border-left:1px solid #c9cdbf;color:var(--cover-forest);
+  font-family:var(--editorial);font-size:15px;letter-spacing:.04em}
+.tools{gap:0}
+.tools button,.tools .back{padding:5px 12px;color:#51594f;font-size:13px;border-radius:0}
+.tools button:hover,.tools .back:hover{background:#f0f1e8;border-color:transparent;color:var(--cover-forest)}
+.zoom{border:1px solid #d7dacb;border-radius:999px;background:#fbfaf5}
+.zoom .zlab{color:var(--cover-forest)}
+.page.cover{padding:10px clamp(12px,1.4vw,24px) 10px}
+.cover .sheet{
+  flex:none;width:100%;max-width:none;min-height:100%;margin:0 auto;
+  padding:clamp(20px,2.4vh,34px) clamp(26px,2.4vw,46px) clamp(14px,1.6vh,22px);
+  display:flex;flex-direction:column;
+  border:1px solid #e0dfd4;border-radius:2px;
+  background:linear-gradient(118deg,#fdfcf7 0%,#f8f6f0 66%,#fbfaf5 100%);
+  box-shadow:0 9px 34px rgba(40,53,37,.055);
+}
+.cover-hero{
+  flex:none;position:relative;display:block;min-height:0;
+  padding:0 0 clamp(14px,1.8vh,22px);
+  border-bottom:1px solid var(--cover-line);
+}
+.cover-copy{position:relative;z-index:2;max-width:none;padding:0}
+.cv-kicker{font-size:clamp(11px,0.8vw,13px);letter-spacing:.25em;color:#78836d;text-transform:uppercase;font-weight:700}
+.cv-title{margin:6px 0 0;font-size:clamp(58px,min(4.8vw,8.4vh),86px);letter-spacing:.08em;
+  font-weight:800;color:var(--cover-forest);line-height:1.08}
+.cv-week{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-top:clamp(8px,1.1vh,14px);color:var(--cover-forest);
+  font-size:clamp(22px,min(1.55vw,2.8vh),29px);letter-spacing:.025em;font-weight:650}
+.cv-week time{font-family:var(--ui);font-size:clamp(15px,1vw,18px);color:#757d6e;font-weight:500;letter-spacing:.04em}
+.cv-week .cv-sep{color:#909984;font-size:clamp(16px,1.1vw,20px)}
+.cv-rule{width:64px;height:3px;background:var(--cover-forest);margin:clamp(10px,1.4vh,16px) 0;border-radius:2px}
+.cv-hl{max-width:none;margin:0;color:#262c27;font-family:var(--editorial);
+  font-size:clamp(20px,min(1.32vw,2.5vh),25.5px);line-height:1.56;text-wrap:pretty}
+.cv-intro{max-width:none;margin:clamp(8px,1vh,13px) 0 0;color:#52594e;font-family:var(--editorial);
+  font-size:clamp(16px,min(1.02vw,1.95vh),19.5px);line-height:1.6}
+.cover-window{margin:clamp(6px,0.9vh,11px) 0 0;color:#7a8670;font-size:clamp(13px,0.85vw,15px);letter-spacing:.04em}
+.cover-bottom{display:flex;flex-direction:column;gap:clamp(12px,1.6vh,20px);flex:1 0 auto;margin-top:clamp(12px,1.6vh,20px)}
+.cover-highlights{flex:none;margin:0;min-width:0}
+.section-heading{display:flex;align-items:baseline;gap:13px;margin:0 0 6px}
+.section-heading h2{margin:0;color:var(--cover-forest);font-size:clamp(24px,min(1.6vw,3vh),31px);line-height:1.3;font-weight:800}
+.section-heading span{color:#8b907f;font-size:clamp(10px,0.72vw,12px);font-weight:700;letter-spacing:.26em}
+.cv-pts{display:block;max-width:none;margin:4px 0 0;padding:0;list-style:none}
+.cv-pts li{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start;gap:14px;
+  padding:clamp(6px,0.85vh,10px) 4px;border-top:1px solid #e0dfd4;color:#2b312a;font-family:var(--editorial);
+  font-size:clamp(17.5px,min(1.08vw,2.15vh),21px);line-height:1.52}
+.cv-pts li:last-child{border-bottom:1px solid #e0dfd4}
+.cv-pts .n{display:grid;place-items:center;width:40px;height:26px;min-width:0;margin-top:2px;
+  padding:0;border-radius:8px;background:#e8ecd9;color:var(--cover-forest);font-size:16px;
+  font-weight:700;font-style:italic;letter-spacing:0}
+.cover-journals{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;
+  margin-top:auto;padding:clamp(10px,1.2vh,14px) 0 4px;border-top:1px solid #cbd1bf;border-bottom:0;border-left:0}
+.cover-journals .section-heading{margin:0;padding:0;border:0;white-space:nowrap}
+.cover-journals .section-heading h2{font-size:clamp(18px,1.15vw,22px)}
+.cv-journals{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0;padding:0;list-style:none}
+.journal-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border:1px solid #dfe3d3;
+  border-radius:999px;background:rgba(237,240,226,.72);color:#354b3b;font-size:clamp(13.5px,0.85vw,15.5px);line-height:1.4;white-space:nowrap}
+.journal-chip b{font-size:clamp(13px,0.8vw,14.5px);color:var(--cover-forest);font-weight:700}
+.journal-more{margin-left:3px;padding-left:12px;border-left:1px solid #c9cdbf;color:#73796e;
+  font-family:var(--editorial);font-size:clamp(13px,0.82vw,14.5px);white-space:nowrap}
+.cover .cv-hint{flex:none;margin-top:clamp(8px,1vh,12px);padding:8px 0 0;border-top:1px solid var(--cover-line);color:#8a8f84;font-size:clamp(12px,0.8vw,13.5px);line-height:1.5;text-align:center}
+
+.cover .sheet[data-fit="1"]{padding-top:12px;padding-bottom:10px}
+.cover .sheet[data-fit="1"] .cover-hero{padding-bottom:10px}
+.cover .sheet[data-fit="1"] .cv-rule{margin:7px 0}
+.cover .sheet[data-fit="1"] .cover-bottom{gap:8px;margin-top:8px}
+.cover .sheet[data-fit="1"] .cv-pts li{padding:4px 4px;line-height:1.42}
+.cover .sheet[data-fit="1"] .cover-journals{padding:7px 0 2px}
+.cover .sheet[data-fit="1"] .cv-hint{margin-top:6px;padding-top:6px}
+.cover .sheet[data-fit="2"]{padding-top:10px;padding-bottom:8px}
+.cover .sheet[data-fit="2"] .cover-hero{padding-bottom:8px}
+.cover .sheet[data-fit="2"] .cv-kicker{display:none}
+.cover .sheet[data-fit="2"] .cv-title{font-size:clamp(46px,3.8vw,68px);margin-top:0}
+.cover .sheet[data-fit="2"] .cv-week{margin-top:4px;font-size:clamp(18px,1.3vw,24px)}
+.cover .sheet[data-fit="2"] .cv-rule{margin:6px 0}
+.cover .sheet[data-fit="2"] .cv-hl{font-size:clamp(17px,1.1vw,21px);line-height:1.42}
+.cover .sheet[data-fit="2"] .cv-intro{margin-top:4px;font-size:clamp(14px,0.9vw,17px);line-height:1.42}
+.cover .sheet[data-fit="2"] .cover-window{margin-top:4px}
+.cover .sheet[data-fit="2"] .cover-bottom{gap:6px;margin-top:6px}
+.cover .sheet[data-fit="2"] .section-heading{margin-bottom:2px}
+.cover .sheet[data-fit="2"] .section-heading h2{font-size:clamp(20px,1.35vw,26px)}
+.cover .sheet[data-fit="2"] .cv-pts li{font-size:clamp(15.5px,0.95vw,18.5px);padding:3px 4px;line-height:1.36}
+.cover .sheet[data-fit="2"] .cover-journals{padding:6px 0 2px}
+.cover .sheet[data-fit="2"] .journal-chip{padding:2px 9px;font-size:12.5px}
+.cover .sheet[data-fit="2"] .cv-hint{margin-top:4px;padding-top:4px;font-size:11.5px}
+
+@media(max-width:960px){
+  .topbar{padding:0 16px;gap:8px}
+  .tools button,.tools .back{padding:5px 8px;font-size:12px}
+  .cover .sheet{padding:18px 22px 14px}
+  .cv-title{font-size:clamp(46px,6.3vw,62px)}
+  .cv-week{font-size:19px}
+  .cv-hl{font-size:17px;line-height:1.6}
+  .cv-intro{font-size:14.5px}
+  .cv-pts li{font-size:15.5px;gap:10px;padding:7px 4px}
+}
+@media(max-width:680px){
+  .topbar{height:48px;padding:0 10px;gap:5px}
+  .brand{gap:5px}
+  .brand b{font-size:15px;letter-spacing:.04em}
+  .tools button,.tools .back{padding:5px 5px;font-size:10.5px}
+  .page.cover{padding:0 8px 10px}
+  .cover .sheet{height:auto;min-height:0;padding:18px 16px 12px}
+  .cover-hero{padding:0 0 14px}
+  .cv-kicker{font-size:10px;letter-spacing:.17em}
+  .cv-title{font-size:clamp(40px,10.5vw,50px);letter-spacing:.06em}
+  .cv-week{gap:8px;margin-top:10px;font-size:17px}
+  .cv-week time{font-size:12px}
+  .cv-rule{width:44px;margin:12px 0}
+  .cv-hl{font-size:16px;line-height:1.68}
+  .cv-intro{font-size:13.5px;line-height:1.65;margin-top:8px}
+  .cover-window{font-size:11px;margin-top:7px}
+  .cover-bottom{gap:14px;margin-top:14px}
+  .section-heading{gap:8px;margin-bottom:4px}
+  .section-heading h2{font-size:20px}
+  .section-heading span{font-size:9px;letter-spacing:.2em}
+  .cv-pts li{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:7px 1px;font-size:14px;line-height:1.52}
+  .cv-pts .n{width:30px;height:21px;font-size:14px;border-radius:7px}
+  .cover-journals{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 0 6px}
+  .cover-journals .section-heading h2{font-size:18px}
+  .cv-journals{gap:6px}
+  .journal-chip{padding:3px 9px;font-size:12px;gap:5px}
+  .journal-chip b{font-size:11.5px}
+  .journal-more{padding-left:8px;font-size:12px}
+  .cover .cv-hint{font-size:10.5px}
+}
+@media print{
+  .cover .sheet{min-height:0!important;padding:7mm 9mm 4mm!important;background:#fff!important;box-shadow:none}
+  .cover-hero{min-height:0;padding-bottom:4mm}
+  .cv-title{font-size:34pt}
+  .cv-week{font-size:14pt}
+  .cv-hl{font-size:11pt;line-height:1.55}
+  .cv-intro{font-size:8.5pt;line-height:1.5}
+  .cover-window{font-size:7.5pt}
+  .cover-bottom{gap:4mm;margin-top:4mm}
+  .section-heading h2{font-size:14pt}
+  .cv-pts li{font-size:9pt;line-height:1.4;padding:1.8mm 2mm;grid-template-columns:11mm 1fr;gap:3mm}
+  .cv-pts .n{width:9mm;height:6mm;font-size:9pt}
+  .cover-journals{padding:2.5mm 0;gap:3mm 6mm}
+  .cover-journals .section-heading h2{font-size:11pt}
+  .journal-chip{font-size:7.5pt;padding:1mm 2.5mm}
+  .cover .cv-hint{font-size:6.5pt}
+}
+
+.article-page{
+  --art-h2:clamp(38px,min(2.75vw,5vh),52px);
+  --art-ten:clamp(18.5px,min(1.2vw,2.25vh),22.5px);
+  --art-lead:clamp(20px,min(1.28vw,2.4vh),23.5px);
+  --art-h3:clamp(24px,min(1.55vw,2.9vh),29.5px);
+  --art-p:clamp(19.5px,min(1.22vw,2.35vh),23px);
+  --art-lh:1.60;
+  --art-meta:clamp(15px,0.9vw,16.5px);
+  --art-foot:clamp(14.5px,0.88vw,16px);
+  --art-gap-row:clamp(14px,1.7vh,24px);
+  --art-gap-col:clamp(36px,2.8vw,54px);
+  padding:8px clamp(10px,1.1vw,20px);
+  background:#f0eee7;
+}
+.article-page .sheet{
+  flex:none;width:100%;max-width:none;min-height:100%;margin:0 auto;
+  padding:clamp(16px,2vh,26px) clamp(24px,2.1vw,40px) clamp(14px,1.6vh,22px);
+  overflow:visible;align-self:flex-start;isolation:isolate;
+  border:1px solid #e0dfd4;border-radius:2px;background:#fbfaf5;
+  box-shadow:0 9px 30px rgba(40,53,37,.05);
+}
+.article-page .detail-ornament{display:none!important}
+.article-page .sheet>*:not(.detail-ornament){position:relative;z-index:1}
+.article-page .head{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;
+  padding:0 0 clamp(8px,1vh,12px);border-bottom:1px solid #cbd1c3;
+  color:#687067;font-size:var(--art-meta);line-height:1.45;
+}
+.article-page .head .jn{
+  color:#173e2d;font-family:var(--editorial);font-size:clamp(20px,1.3vw,24px);font-style:italic;font-weight:700;
+}
+.article-page .head .sep{color:#b9c0b3}
+.article-page .head .met{display:inline-flex;align-items:center;gap:8px;margin-left:2px}
+.article-page .head .met b{padding:3px 10px;border-radius:8px;background:#e7ebd9;color:#24503a;font-size:clamp(12.5px,0.8vw,14px);font-weight:750}
+.article-page .head .met b.weak{background:#f0eee5;color:#625e52}
+.article-page .head .met i{color:#555d53;font-size:clamp(13px,0.82vw,14.5px);font-style:normal;font-weight:500}
+.article-page .head .crumb{color:#697068}
+.article-page .head .rt{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-left:auto;color:#697068}
+.article-page .head .kind{letter-spacing:.02em}
+.article-page .head .lv{padding:2px 9px;border-radius:6px;background:#f0eee5;color:#625e52;font-size:clamp(12px,0.78vw,13.5px);letter-spacing:.02em}
+.article-page .head .lv.fulltext{background:#e7ebd9;color:#24503a}
+.article-page .head .lv.oa_url{background:#eef0e6;color:#4f6343}
+.article-page .head .lv.preprint{background:#eeefe9;color:#687067}
+.article-page .head .no{
+  position:static;top:auto;right:auto;padding:3px 11px;border-radius:6px;
+  background:#eeebdc;color:#62552e;font-family:var(--editorial);font-size:clamp(13px,0.84vw,14.5px);
+  font-weight:650;line-height:1.4;letter-spacing:.03em;white-space:nowrap;
+}
+.article-page h2.t-zh{
+  max-width:none;margin:clamp(14px,1.8vh,24px) 0 0;color:#173e2d;font-family:var(--editorial);
+  font-size:var(--art-h2);font-weight:760;line-height:1.25;letter-spacing:-.03em;
+  text-wrap:pretty;
+}
+.article-page .t-en{
+  max-width:none;margin:clamp(6px,0.8vh,10px) 0 0;color:#5f685f;font-family:Georgia,"Times New Roman",serif;
+  font-size:var(--art-ten);line-height:1.45;letter-spacing:.005em;
+}
+.article-page .title-rule{
+  width:60px;height:3px;margin:clamp(10px,1.3vh,16px) 0;border:0;background:#24503a;
+}
+.article-page .lead{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;
+  margin:0;padding:clamp(10px,1.2vh,14px) 20px;border-left:4px solid #24503a;border-radius:3px;
+  background:#f0f0e5;color:#2b312a;font-family:var(--editorial);font-size:var(--art-lead);line-height:1.58;
+}
+.article-page .lead-label{
+  padding-right:16px;border-right:1px solid #b8c1ad;color:#173e2d;
+  font-size:var(--art-lead);font-weight:750;white-space:nowrap;
+}
+.article-page .lead-copy{min-width:0}
+.article-page .art-body{flex:1 0 auto;display:flex;flex-direction:column}
+.article-page .grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:var(--art-gap-row) var(--art-gap-col);margin:clamp(14px,1.8vh,22px) 0 clamp(14px,1.6vh,20px);
+}
+.article-page .blk h3{
+  margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid #aeb9aa;
+  color:#173e2d;font-family:var(--editorial);font-size:var(--art-h3);font-weight:750;letter-spacing:.015em;
+}
+.article-page .blk p{
+  margin:0;color:#2b302b;font-size:var(--art-p);line-height:var(--art-lh);letter-spacing:.005em;
+}
+.article-page .stage{
+  margin-top:auto;padding:10px 2px 0;border-top:1px solid #d6d9ce;
+  color:#586158;font-size:var(--art-foot);line-height:1.55;
+}
+.article-page .stage b{margin-right:10px;color:#41563c;font-size:clamp(13px,0.82vw,14.5px);font-weight:750;letter-spacing:.06em}
+.article-page .foot{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;
+  margin-top:clamp(10px,1.2vh,15px);padding:clamp(10px,1.2vh,14px) 2px 0;border-top:1px solid #cbd1c3;
+  color:#586158;font-size:var(--art-foot);line-height:1.5;
+}
+.article-page .foot .doi{color:#262c27;font-size:var(--art-foot);font-weight:650;overflow-wrap:anywhere}
+.article-page .foot .doi i{margin-right:8px;color:#626b62;font-size:clamp(12px,0.78vw,13.5px);letter-spacing:.12em}
+.article-page .foot a{border-bottom:1px solid #c7cec0;color:#4f5a4e;text-decoration:none}
+.article-page .foot a:hover{border-color:#24503a;color:#173e2d}
+.article-page .foot .affil{flex:1 1 220px;min-width:140px;max-width:none;margin:0;color:#434a42;white-space:normal;overflow-wrap:anywhere}
+.article-page .foot .src{margin-left:auto;color:#24503a;white-space:nowrap}
+.article-page .star{flex:none;color:#aaa58f;font-size:17px}
+.article-page .star[data-on="1"]{color:#a88d43}
+
+/* 非缩放两级紧凑适配（绝不缩小 zoom，保证字号清晰可读） */
+.article-page .sheet[data-fit="1"]{
+  padding-top:14px;padding-bottom:12px;
+  --art-lh:1.56;--art-gap-row:12px;
+}
+.article-page .sheet[data-fit="1"] h2.t-zh{margin-top:10px}
+.article-page .sheet[data-fit="1"] .title-rule{margin:9px 0}
+.article-page .sheet[data-fit="1"] .lead{padding:9px 16px;line-height:1.52}
+.article-page .sheet[data-fit="1"] .grid{margin:12px 0 10px}
+.article-page .sheet[data-fit="1"] .blk h3{margin-bottom:5px;padding-bottom:5px}
+.article-page .sheet[data-fit="1"] .foot{margin-top:8px;padding-top:9px}
+
+.article-page .sheet[data-fit="2"]{
+  padding-top:12px;padding-bottom:10px;
+  --art-h2:clamp(33px,2.25vw,44px);
+  --art-ten:clamp(16px,1.02vw,20px);
+  --art-lead:clamp(18px,1.08vw,21px);
+  --art-h3:clamp(21px,1.32vw,26px);
+  --art-p:clamp(18px,1.05vw,20px);
+  --art-lh:1.55;
+  --art-gap-row:10px;
+}
+.article-page .sheet[data-fit="2"] h2.t-zh{margin-top:8px}
+.article-page .sheet[data-fit="2"] .title-rule{margin:8px 0}
+.article-page .sheet[data-fit="2"] .lead{padding:8px 15px;line-height:1.5}
+.article-page .sheet[data-fit="2"] .grid{margin:10px 0 8px}
+.article-page .sheet[data-fit="2"] .blk h3{margin-bottom:4px;padding-bottom:4px}
+.article-page .sheet[data-fit="2"] .stage{padding-top:7px}
+.article-page .sheet[data-fit="2"] .foot{margin-top:7px;padding-top:8px}
+
+html.flow .page.article-page{padding:0 16px 16px}
+html.flow .page.article-page:last-child{padding-bottom:44px}
+html.flow .page.article-page .sheet{
+  max-width:1600px;min-height:0;padding:30px 40px 26px;border:0;
+  border-bottom:1px solid #d6d9ce;background:#fbfaf5;box-shadow:none;
+}
+@media(max-width:960px){
+  .article-page{padding:8px 10px}
+  .article-page .sheet{padding:20px 22px 18px}
+  .article-page h2.t-zh{font-size:clamp(30px,4.2vw,42px)}
+  .article-page .grid{column-gap:28px}
+  .article-page .blk p{font-size:17px;line-height:1.65}
+}
+@media(max-width:820px){
+  .article-page .grid{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:680px){
+  .article-page{padding:0}
+  .article-page .sheet{min-height:100%;padding:20px 18px 18px;border:0;box-shadow:none}
+  .article-page .head{align-items:flex-start;gap:6px 9px;padding-bottom:10px;font-size:12px}
+  .article-page .head .jn{font-size:17px}
+  .article-page .head .met{gap:5px}
+  .article-page .head .met b{padding:2px 7px;font-size:11px}
+  .article-page .head .met i{font-size:11.5px}
+  .article-page .head .rt{flex-basis:100%;margin-left:0;gap:7px 11px}
+  .article-page .head .no{display:inline-flex;font-size:11px}
+  .article-page h2.t-zh{margin-top:18px;font-size:28px;line-height:1.36;letter-spacing:-.02em}
+  .article-page .t-en{margin-top:7px;font-size:14.5px;line-height:1.55}
+  .article-page .title-rule{width:46px;height:2px;margin:13px 0}
+  .article-page .lead{grid-template-columns:1fr;gap:5px;margin:0;padding:11px 13px;font-size:16px;line-height:1.65}
+  .article-page .lead-label{padding:0;border:0;font-size:14.5px}
+  .article-page .grid{grid-template-columns:1fr;gap:18px;margin:18px 0}
+  .article-page .blk h3{margin-bottom:6px;padding-bottom:5px;font-size:19px}
+  .article-page .blk p{font-size:16px;line-height:1.75}
+  .article-page .stage{margin-top:10px;padding-top:9px;font-size:12.5px}
+  .article-page .foot{gap:9px 15px;margin-top:13px;padding:12px 0 0;font-size:12.5px}
+  .article-page .foot .doi{font-size:12.5px}
+  .article-page .foot .affil{flex-basis:100%;min-width:100%;order:3}
+  .article-page .foot .src{margin-left:auto}
+  html.flow .page.article-page{padding:0 8px 12px}
+  html.flow .page.article-page .sheet{padding:20px 16px 18px}
+}
+@media print{
+  .article-page{height:auto!important;min-height:0!important;padding:0!important;overflow:visible!important;break-after:page;page-break-after:always;background:#fff!important}
+  .article-page:last-child{break-after:auto;page-break-after:auto}
+  .article-page .sheet{width:100%!important;max-width:none!important;min-height:0!important;padding:6mm 8mm 5mm!important;
+    border:0!important;background:#fff!important;box-shadow:none!important;overflow:visible!important}
+  .article-page h2.t-zh{margin-top:7mm;font-size:23pt}
+  .article-page .t-en{font-size:9pt}
+  .article-page .lead{font-size:10pt;line-height:1.55}
+  .article-page .grid{gap:5mm 10mm;margin:7mm 1mm 5mm}
+  .article-page .blk h3{font-size:12pt}
+  .article-page .blk p{font-size:9.5pt;line-height:1.55}
+  .article-page .stage,.article-page .foot{font-size:8pt}
+}
+
+.export-dialog{width:min(520px,calc(100vw - 32px));padding:0;border:1px solid #d9ddce;border-radius:18px;background:#fbfaf5;color:#203b2c;box-shadow:0 24px 80px rgba(34,49,38,.24)}
+.export-dialog::backdrop{background:rgba(21,31,25,.40);backdrop-filter:blur(3px)}
+.export-dialog-inner{padding:25px 27px 28px}
+.export-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.export-kicker{margin:0 0 5px;color:#7e8b73;font:600 10px/1.4 Georgia,serif;letter-spacing:.2em}
+.export-dialog h2{margin:0;color:#173e2d;font:700 23px/1.35 "Noto Serif SC","Songti SC",serif}
+.export-close{width:34px;height:34px;border:1px solid #d9ddce;border-radius:50%;background:#f3f2e8;color:#456248;font-size:21px;line-height:1;cursor:pointer}
+.export-note{margin:15px 0 17px;color:#70786d;font-size:13px;line-height:1.7}
+.export-options{display:grid;gap:10px}
+.export-option{display:grid;grid-template-columns:38px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:13px 15px;border:1px solid #dfe2d5;border-radius:12px;background:#fffef9;text-align:left;color:#26382e;cursor:pointer}
+.export-option:hover:not(:disabled){border-color:#87a07a;background:#f4f5e9;transform:translateY(-1px)}
+.export-option:focus-visible,.export-close:focus-visible{outline:3px solid #aec39e;outline-offset:2px}
+.export-option:disabled{opacity:.58;cursor:not-allowed}
+.export-option-number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e9eddc;color:#27533b;font:600 14px Georgia,serif}
+.export-option b{display:block;font-size:14px}
+.export-option small{display:block;margin-top:3px;color:#778073;font-size:11px}
+.export-arrow{color:#315c40;font-size:17px}
+@media(max-width:640px){.export-dialog-inner{padding:20px 17px 21px}}
+</style>
+<link rel="stylesheet" href="../assets/library-issue.css">
+<link rel="stylesheet" href="../assets/site-nav.css">
+<link rel="stylesheet" href="../assets/radar-terms.css">
+<link rel="stylesheet" href="../assets/related-articles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><b class="serif">基因组雷达</b><span class="en">Genome Radar</span></div>
+  <span class="issue-tag">2026年第52周</span>
+  <div class="tools">
+    <a class="back" href="../index.html">首页</a>
+    <a class="back" href="../2026-12-20/index.html">← 往期</a>
+    <a class="library-nav" href="../library.html">我的文献库</a>
+    <button id="tocBtn" aria-controls="toc" aria-expanded="false">目录</button>
+    <button id="viewBtn">连读</button>
+    <button id="exportBtn" type="button" aria-haspopup="dialog" aria-controls="exportDialog">打印 / PDF</button>
+    <span class="zoom">
+      <button id="zoomOut" title="缩小">−</button>
+      <span class="zlab" id="zoomLab" title="点一下复位到 100%">100%</span>
+      <button id="zoomIn" title="放大">+</button>
+    </span>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+<section class="page cover" id="cover">
+  <article class="sheet">
+    <div class="cover-hero">
+      <div class="cover-copy">
+        <div class="cv-kicker">PLANT GENOMICS · WEEKLY READING</div>
+        <h1 class="cv-title serif">基因组雷达</h1>
+        <div class="cv-week">
+          <strong>2026年第52周</strong><span class="cv-sep">·</span><time class="cv-date" datetime="2026-12-27">2026-12-27</time><span class="cv-sep">·</span><span>20 篇精选</span>
+        </div>
+        <div class="cv-rule"></div>
+        <p class="cv-hl">本期主线是编辑工具从「能改」走向「改得准、改得多、改得稳」：先导编辑在拟南芥中借 La 与 RDR6 抑制把稳定株系效率提高 2 至 58 倍，在狗尾草与水稻中把 125 bp 插入效率推到 9.76%、并装入 39 bp 标签与 36、81 bp 顺式元件，在甘蔗中同时修饰多拷贝基因获得咪唑啉酮类抗性；灰藻 CRISPR-Cas9 体系补上非绿藻编辑空白。与之呼应，GAP-MS 用质谱肽段证据自动校验九种作物的基因预测，单细胞多组学把组织图谱推向机制解析。</p>
+        <p class="cv-intro">本期覆盖植物单细胞与空间组学、先导编辑与 CRISPR 体系、基因预测校验，以及冷响应、共生固氮、开花期与产量稳定性的调控机制，共 20 篇。建议先读封面要点，再按兴趣回查原文；摘要未给数字的条目已注明，判断以定性表述为准。</p>
+        <p class="cover-window">检索窗口　2026-12-17 ~ 2026-12-27</p>
+      </div>
+    </div>
+    <div class="cover-bottom">
+    <section class="cover-highlights" id="highlights" aria-labelledby="highlights-title">
+      <div class="section-heading">
+        <h2 id="highlights-title">本周精选</h2><span>HIGHLIGHTS</span>
+      </div>
+      <ol class="cv-pts"><li><span class="n">01</span><span>先导编辑的效率瓶颈在植物中可被表观遗传手段松动：联合抑制 La 与 RDR6 后，拟南芥七个靶点的稳定株系编辑频率提高 2 至 58 倍。</span></li><li><span class="n">02</span><span>禾本科的靶向插入已进入百碱基量级：狗尾草原生质体中 PE6c 对 125 bp 插入效率 9.76%，约为 MMLV 型 ePPEplus 的 10 倍。</span></li><li><span class="n">03</span><span>甘蔗多拷贝基因可被先导编辑同时修饰并获得咪唑烟酸抗性，但摘要未报告编辑效率、拷贝数与抗性水平，修饰完整程度尚无法判断。</span></li><li><span class="n">04</span><span>GAP-MS 在九种作物中对四款常用预测工具的精度均有一致提升，并检出数百个参考注释缺失、兼具转录证据与高编码潜力评分的候选位点。</span></li><li><span class="n">05</span><span>冷响应分两套程序：中度冷激活 COOLING 基因，低于 10 °C 激活 CHILLING 基因，CBF 瞬时诱导位于两者边界，核心生物钟组分 CCA1 对两者均必需。</span></li></ol>
+    </section>
+    <section class="cover-journals" aria-labelledby="journals-title">
+      <div class="section-heading">
+        <h2 id="journals-title">本期来源期刊</h2><span>JOURNALS</span>
+      </div>
+      <ul class="cv-journals"><li class="journal-chip"><span>New Phytol</span><b>5</b></li><li class="journal-chip"><span>Plant Physiol</span><b>4</b></li><li class="journal-chip"><span>Plant J</span><b>3</b></li><li class="journal-chip"><span>Plant Cell</span><b>3</b></li><li class="journal-chip"><span>J Integr Plant Biol</span><b>2</b></li><li class="journal-chip"><span>Brief Bioinform</span><b>1</b></li><li class="journal-chip"><span>Plant Biotechnol J</span><b>1</b></li><li class="journal-chip"><span>Genome Biol</span><b>1</b></li></ul>
+    </section>
+    </div>
+    <div class="cv-hint">滚轮 / 方向键 / 左右滑动翻页　·　「目录」跳转文章　·　「连读」纵向阅读　·　「打印 / PDF」导出 A4 横向</div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Physiol</span><span class="met"><b class="weak">2区</b><i>IF 6.5</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">单细胞与空间 / 方法与工具</span>
+      <span class="rt">
+        <span class="kind">方法</span>
+        <span>2026-12-26</span>
+        <span class="lv abstract">仅摘要</span>
+        <span class="no">文章 01</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">以单细胞分辨率重构植物组织图谱</h2>
+    <p class="t-en">From Bulk to Single-Cell: A Retrospective on the High-Resolution Revolution in Plant Sciences.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">单细胞与单核测序把植物研究从组织平均响应推进到细胞类型分辨的谱系刻画。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>综述梳理植物单细胞与单核测序的技术演进：刚性细胞壁等植物细胞特有障碍曾抬高门槛，近年技术突破使跨细胞类型与状态、发育阶段和环境背景的高通量谱系刻画成为可能，并整合转录组、染色质与空间数据。</p></section>
+      <section class="blk"><h3>结论</h3><p>整合转录组、染色质与空间数据后，稀有细胞群、组织内功能异质性以及细胞身份与响应背后的复杂调控架构得以解析；植物单细胞技术正把该领域从描述性图谱推向机制层面。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>组织平均化会掩盖决定发育与环境适应的细胞类型特异机制，这一判断被改写；做细胞图谱、空间组学与调控网络的研究者可据此重新评估取样分辨率与数据整合策略。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺跨物种可比对的细胞类型注释标准，以及从图谱关联走向因果验证的实验闭环，否则植物界统一细胞图谱仍停留在描述层面。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>综述：植物单细胞技术演进与图谱整合</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/plphys/kiag953</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43242762/" target="_blank" rel="noopener">PMID 43242762</a>
+      <span class="affil" title="斯坦福大学生物系">斯坦福大学生物系</span>
+      <a class="src" href="https://doi.org/10.1093/plphys/kiag953" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43242762" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Physiol</span><span class="met"><b class="weak">2区</b><i>IF 6.5</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">方法与工具</span>
+      <span class="rt">
+        <span class="kind">方法</span>
+        <span>2026-12-23</span>
+        <span class="lv abstract">仅摘要</span>
+        <span class="no">文章 02</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">联合 La 与 RDR6 抑制提升拟南芥先导编辑效率</h2>
+    <p class="t-en">Development and application of prime editors assisted by the small RNA-binding protein La in Arabidopsis.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">引入小 RNA 结合蛋白 La 并抑制 RDR6，使拟南芥稳定株系编辑频率提升 2 至 58 倍。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>在拟南芥原生质体中构建一系列 PE-At 系统，引入小 RNA 结合蛋白 La 并同时抑制内源 RNA 依赖的 RNA 聚合酶 6（RDR6），以原生质体瞬时平台快速评估编辑效率，随后在稳定转基因株系中检验七个靶点的编辑表现。</p></section>
+      <section class="blk"><h3>结论</h3><p>优化后的 PE-At 系统在七个测试靶点上使稳定株系编辑频率提高 2 至 58 倍；以识别 NG PAM 的 SpCas9-NG 替换 SpCas9 后，在一个 NGC 和两个 NGT PAM 靶点上获得可观编辑效率；借助 GRAND 与模板跳跃策略，成功引入 34 bp 插入与 51 bp 替换。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>拟南芥先导编辑长期受限于效率偏低，2 至 58 倍的提升与 NG PAM 靶点的可用性，改变了「拟南芥 PE 只能做少数位点」的判断；做拟南芥定点编辑与体内标签插入的实验室可直接搬用这套系统。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺一场跨实验室、跨靶点的重复验证，以确认 2 至 58 倍提升在不同遗传背景与载体递送方式下是否稳定；同时需检验 NGC、NGT 靶点的效率能否推广到更多位点。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>算法 + 7 个靶点稳定株系验证</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/plphys/kiag954</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43231644/" target="_blank" rel="noopener">PMID 43231644</a>
+      <span class="affil" title="北京师范大学文理学院">北京师范大学文理学院</span>
+      <a class="src" href="https://doi.org/10.1093/plphys/kiag954" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43231644" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Physiol</span><span class="met"><b class="weak">2区</b><i>IF 6.5</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">方法与工具</span>
+      <span class="rt">
+        <span class="kind">方法</span>
+        <span></span>
+        <span class="lv fulltext">全文</span>
+        <span class="no">文章 03</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">优化先导编辑器实现禾本科靶向DNA插入</h2>
+    <p class="t-en">Optimized prime editors enable efficient targeted DNA insertion in grasses.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">evoTf1型先导编辑器在狗尾草原生质体中实现125 bp插入9.76%的编辑效率，约为ePPEplus的10倍。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以狗尾草原生质体和水稻再生植株为材料，评估逆转录酶种类与朝向以及非特异性DNA结合结构域对先导编辑的影响，重点测试源自粟酒裂殖酵母Tf1逆转录转座子的evoTf1逆转录酶，构建PE6c等编辑器，靶向插入最长125 bp的DNA序列。</p></section>
+      <section class="blk"><h3>结论</h3><p>狗尾草原生质体中PE6c对125 bp插入的编辑效率达9.76%，约为MMLV型ePPEplus的10倍；水稻再生植株中，evoTf1型编辑器在内源位点装入39 bp表位标签及36、81 bp顺式调控元件，PE6c在OsDREB1c启动子处精确编辑等位基因比例最高42.3%，evoTf1-nCas9-HMG-D在多个靶点活性更稳定；插入36 bp增强子使该启动子转录本丰度提高约14倍。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>插入片段越长效率越低，是植物先导编辑的瓶颈；125 bp插入效率提升约10倍、36 bp增强子使转录本丰度提高约14倍，说明无需外源供体DNA即可改写编码区与顺式调控序列，禾本科作物基因编辑与调控元件工程可直接采用这套编辑器架构。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>现有效率数据来自原生质体与少数内源位点，还需在更多禾本科作物和更多位点上验证可遗传的稳定插入，并确认长片段插入的脱靶水平。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>算法优化 + 狗尾草与水稻双物种验证</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/plphys/kiag894</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43226700/" target="_blank" rel="noopener">PMID 43226700</a>
+      <span class="affil" title="明尼苏达大学植物与微生物生物学研究生项目">明尼苏达大学植物与微生物生物学研究生项目</span>
+      <a class="src" href="https://doi.org/10.1093/plphys/kiag894" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43226700" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">J Integr Plant Biol</span><span class="met"><b>1区</b><i>IF 9.3</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">方法与工具</span>
+      <span class="rt">
+        <span class="kind">方法</span>
+        <span>2026-12-17</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 04</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">用先导编辑改造甘蔗多拷贝基因获得咪唑啉酮类除草剂抗性</h2>
+    <p class="t-en">Engineering imazapyr resistance in sugarcane with prime editing.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">先导编辑同时改造甘蔗一个基因的多个拷贝，获得对咪唑啉酮类除草剂咪唑烟酸抗性的植株。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以甘蔗为材料，用先导编辑（prime editing）对同一基因的多个拷贝进行高效修饰，获得抗咪唑烟酸（imazapyr）的植株。摘要未给出编辑效率、拷贝数、靶点数量或转化株数等具体数据，也未说明编辑策略与检测方法。</p></section>
+      <section class="blk"><h3>结论</h3><p>先导编辑能够同时修饰甘蔗基因的多个拷贝，所得植株对咪唑烟酸产生抗性。摘要未报告编辑效率、拷贝数、抗性水平或田间表现的具体数字，因此无法判断多拷贝修饰的完整程度与抗性强度。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>甘蔗基因组多倍化、同源拷贝多，单拷贝编辑往往难以改变表型；若多拷贝同步修饰可行，抗除草剂等性状的工程化路径需要重新评估，做多倍体作物基因编辑的团队可直接借鉴这一思路。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺多拷贝修饰完整度与抗性水平的定量验证，以及田间条件下的除草剂耐受性和农艺性状评估；摘要未涉及这些数据，无法判断该策略的稳定性与适用范围。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>先导编辑 + 甘蔗多拷贝基因修饰</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/jipb.70490</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43202621/" target="_blank" rel="noopener">PMID 43202621</a>
+      <span class="affil" title="坎皮纳斯州立大学生物研究所">坎皮纳斯州立大学生物研究所</span>
+      <a class="src" href="https://doi.org/10.1111/jipb.70490" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43202621" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Brief Bioinform</span><span class="met"><b class="weak">2区</b><i>IF 6.8</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">组装与注释 / 方法与工具</span>
+      <span class="rt">
+        <span class="kind">方法</span>
+        <span></span>
+        <span class="lv fulltext">全文</span>
+        <span class="no">文章 05</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">用质谱肽段证据自动校验基因预测</h2>
+    <p class="t-en">GAP-MS: automated validation of gene predictions using integrated mass spectrometry evidence.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">GAP-MS 在九种主要作物中一致提升四款基因预测工具的精度，并检出数百个未被注释的候选编码位点。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>GAP-MS 把质谱肽段证据接入基因模型评估流程，对预测的蛋白编码序列逐一给出蛋白层面支持度。流程在九种主要作物上运行，覆盖四款常用基因预测工具的输出，并进一步用转录证据、功能注释与编码潜力评分复核肽段支持的位点。</p></section>
+      <section class="blk"><h3>结论</h3><p>九种作物中，GAP-MS 对四款常用预测工具的精度均有一致提升；每种作物还检出数百个当前标准参考注释中缺失的候选蛋白编码位点，这些位点同时具备转录证据、较充分的功能注释与较高的编码潜力评分。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>植物基因组注释里预测假象与真实编码序列长期难以区分，人工校对在成本上不可行。质谱证据把判断标准从序列特征移到蛋白层面，做作物参考注释与蛋白组构建的团队可直接把这一层过滤加进现有流程。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>九种作物之外的基因组、以及肽段覆盖度低的基因模型尚未验证，低丰度蛋白能否被稳定检出仍缺系统评估；候选位点也需要独立实验确认其编码能力。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>算法 + 九种作物基因组基准</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/bib/bbag695</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43217787/" target="_blank" rel="noopener">PMID 43217787</a>
+      <span class="affil" title="慕尼黑工业大学生命科学学院">慕尼黑工业大学生命科学学院</span>
+      <a class="src" href="https://doi.org/10.1093/bib/bbag695" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43217787" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">New Phytol</span><span class="met"><b>1区</b><i>IF 8.3</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">单细胞与空间 / 方法与工具</span>
+      <span class="rt">
+        <span class="kind">方法</span>
+        <span>2026-12-21</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 06</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">用植物芯片平台实现小立碗藓单细胞化学处理</h2>
+    <p class="t-en">The PhyscoTron: a Plant-on-Chip platform for single-cell studies in Physcomitrium patens.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">PhyscoTron 以芯片微通道约束丝状体，借细胞膨压封闭处理通道，实现单细胞侧向或顶端给药并追踪响应。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>PhyscoTron 把植物细胞置于芯片微通道中，以 Physcomitrium patens 原丝体的细胞尺寸为参照设计轻度收缩结构，利用细胞膨压把处理通道与生长通道隔开，替代琼脂块与显微注射的局部给药方式；同时确定最佳处理培养时间，并以细胞长度稳定性和生长速率表征组织活力。</p></section>
+      <section class="blk"><h3>结论</h3><p>三种染料与一种激素分别靶向细胞壁、细胞膜和胞质，或诱导核报告基因响应，验证了平台功能；给药可在细胞侧面或顶端进行，并随时间追踪响应。摘要未给出定量性能数字，仅以细胞长度稳定性和生长速率两项指标说明组织活力。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>琼脂块与显微注射在单细胞给药上的时空精度和操作复杂度长期受限，该平台把给药位置与时间响应同时纳入可控范围；做植物细胞生物学与丝状体单细胞实验的团队可直接借用其通道设计与膨压封口思路。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺一场验证：该平台能否推广到其他丝状生物或生活史阶段，以及长时间培养下膨压封口与组织活力能否维持。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>芯片平台 + 小立碗藓原丝体单细胞给药验证</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/nph.71827</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43223699/" target="_blank" rel="noopener">PMID 43223699</a>
+      <span class="affil" title="瓦赫宁根大学植物发育生物学集群细胞与发育生物学组">瓦赫宁根大学植物发育生物学集群细胞与发育生物学组</span>
+      <a class="src" href="https://doi.org/10.1111/nph.71827" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43223699" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant J</span><span class="met"><b class="weak">2区</b><i>IF 6.2</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">变异与关联</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span></span>
+        <span class="lv fulltext">全文</span>
+        <span class="no">文章 07</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性</h2>
+    <p class="t-en">Natural variation in GhHD1 linked increased trichome density to whitefly susceptibility in upland cotton.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">383份陆地棉全基因组关联定位到A06染色体，毛状体密度与烟粉虱易感性正相关，GhHD1是关键因子。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>对383份陆地棉种质进行全基因组关联定位，烟粉虱侵染主信号落在A06染色体并与已鉴定的叶表毛状体位点LPA1共定位；结合群体相关性分析与GhHD1过表达、功能缺失验证，并用Y型管嗅觉仪测定烟粉虱对毛状体密度差异基因型的选择行为。</p></section>
+      <section class="blk"><h3>结论</h3><p>毛状体密度与烟粉虱易感性呈正相关；GhHD1自然变异关联更高的毛状体密度与更重的烟粉虱为害。过表达GhHD1提高毛状体密度并促进烟粉虱定殖与产卵，功能缺失降低密度并增强抗性。Y型管中烟粉虱对毛状体密度不同的基因型无偏好，却优先在毛状体下产卵；番茄与黄瓜中亦见类似关系。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>毛状体通常被视为抗虫性状，此处却与烟粉虱易感性正相关，抗虫育种中「多毛即抗虫」的默认判断需要按害虫种类重新检验；GhHD1可作为棉花毛状体密度与烟粉虱抗性协同改良的候选位点。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还需在田间多环境、多烟粉虱生物型下验证GhHD1等位变异对产量与纤维品质的效应，并厘清毛状体表面特征如何被烟粉虱识别以触发产卵。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>关联定位 + 转基因验证 + 行为学测定</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/tpj.71307</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43224965/" target="_blank" rel="noopener">PMID 43224965</a>
+      <span class="affil" title="河南大学生命科学学院">河南大学生命科学学院</span>
+      <a class="src" href="https://doi.org/10.1111/tpj.71307" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43224965" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Biotechnol J</span><span class="met"><b>1区</b><i>IF 10.1</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">变异与关联</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-18</span>
+        <span class="lv fulltext">全文</span>
+        <span class="no">文章 08</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">锁定MaWRKY72模块协调香蕉株高与枯萎病抗性</h2>
+    <p class="t-en">A MaWRKY72-Centred Regulatory Module Coordinates Plant Height and Fusarium Wilt Resistance in Banana.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">全基因组关联与转录组联合锁定MaWRKY72，过表达同时导致矮化并降低根系真菌侵染。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以香蕉为材料，将全基因组关联分析与转录组谱结合，定位到调控株高与枯萎病抗性的WRKY转录因子MaWRKY72；通过过表达、转录组分析、启动子结合与互作验证，追踪其下游靶基因MaGH3.8及互作蛋白MabHLH93，并用外源生长素处理检验表型可逆性。</p></section>
+      <section class="blk"><h3>结论</h3><p>过表达MaWRKY72通过限制假茎细胞纵向伸长造成矮化，伴随细胞骨架与微管相关基因下调；根系真菌侵染减少，防御相关基因组成型上调且根皮层结构重塑。MaWRKY72直接结合生长素结合基因MaGH3.8启动子并激活其转录，降低游离IAA水平，外源生长素可部分恢复矮化表型；MabHLH93与MaWRKY72互作并抑制其对MaGH3.8的激活。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>生长与抗病常被视为权衡，该模块把两者收束到同一转录因子上，使矮化与抗枯萎病可同时获得；做香蕉及块茎类作物抗病育种、或研究生长素稳态与免疫交叉的人，可直接以MaGH3.8为标记检验这一权衡是否成立。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺一场田间验证：过表达株系的矮化与抗病能否在枯萎病自然发病条件下稳定共存，以及MabHLH93对MaWRKY72的抑制在病原侵染时是否被解除。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>关联定位 + 过表达与互作验证</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/pbi.70810</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43212377/" target="_blank" rel="noopener">PMID 43212377</a>
+      <span class="affil" title="中国热带农业科学院热带生物技术研究所">中国热带农业科学院热带生物技术研究所</span>
+      <a class="src" href="https://doi.org/10.1111/pbi.70810" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43212377" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">New Phytol</span><span class="met"><b>1区</b><i>IF 8.3</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">变异与关联 / 进化与比较</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-25</span>
+        <span class="lv abstract">仅摘要</span>
+        <span class="no">文章 09</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">锁定核糖体肽出口隧道与P柄区冷耐受变异</h2>
+    <p class="t-en">Natural variation in peptide exit tunnel and P-stalk ribosomal proteins suggests a role for protein-protein interactions in plant cold tolerance.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">玉米、拟南芥、水稻的核糖体蛋白冷耐受相关变异富集于肽出口隧道与P柄区，而非降低蛋白稳定性。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>对玉米、拟南芥、水稻各材料的核糖体蛋白做序列比对，筛选与冷耐受相关的变异，并用FoldX预测这些变异对蛋白稳定性的影响，再定位变异在核糖体结构上的分布。</p></section>
+      <section class="blk"><h3>结论</h3><p>冷耐受相关变异在三个物种中均富集于肽出口隧道与P柄区；FoldX预测这些变异未显著降低核糖体蛋白稳定性，变异位于或邻近潜在互作域，如P蛋白的GTP酶激活中心、肽出口隧道内部及周边表面。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>冷耐受变异不落在稳定性上而落在互作界面，提示植物冷适应可经由蛋白互作而非酶结构刚性实现；做核糖体蛋白自然变异筛选与冷响应候选位点定位的人，可把肽出口隧道与P柄区作为优先区间。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺一场验证：这些变异是否真的改变核糖体蛋白与互作伙伴的结合，以及是否在冷处理下对应可测的表型差异。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>序列比对 + FoldX 稳定性预测</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/nph.71853</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43242122/" target="_blank" rel="noopener">PMID 43242122</a>
+      <span class="affil" title="康奈尔大学综合植物科学学院植物生物学系">康奈尔大学综合植物科学学院植物生物学系</span>
+      <a class="src" href="https://doi.org/10.1111/nph.71853" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43242122" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">New Phytol</span><span class="met"><b>1区</b><i>IF 8.3</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">变异与关联 / 进化与比较</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-17</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 10</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示河网拓扑塑造河岸植物遗传分化与下游多样性</h2>
+    <p class="t-en">Does river topology shape genetic diversity? Insights from a comparative study of riparian plants in a free-flowing river network.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">九种河岸植物逾千个体的全基因组SNP显示，遗传分化多由水文距离解释，多样性沿下游递增。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>在中欧一条自由流动的近自然河网中，对九种常见本土河岸森林植物采样，基因分型逾千个体，获得全基因组单核苷酸多态性数据；比较欧氏距离、水文距离与海拔距离对遗传分化的解释力，并考察群体遗传多样性的空间格局。</p></section>
+      <section class="blk"><h3>结论</h3><p>遗传分化因物种而异，分别以欧氏距离、水文距离或海拔距离解释最佳，其中水文距离最常为最佳预测因子；尽管连通性格局具物种特异性，群体遗传多样性沿下游递增的格局在物种间一致；不同物种的分化格局无法由其性状预测。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>河岸植物的遗传连通性不能只按直线距离推断，水文距离在多数物种中更优，说明沿河网的水流路径应进入采样与保护单元划分；下游多样性更高的格局提示下游种群对物种存续价值更高，这一判断可直接用于河岸植被的保护优先级排序。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺在受调控或退化河网中重复同一比较，检验水文距离主导与下游多样性递增是否随水流连通性改变而消失；九种物种的性状未能预测分化格局，需更多物种与更细的性状数据来确认。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>比较景观遗传学 + 九种河岸植物逾千个体</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/nph.71821</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43206344/" target="_blank" rel="noopener">PMID 43206344</a>
+      <span class="affil" title="雅盖隆大学生物学院植物研究所">雅盖隆大学生物学院植物研究所</span>
+      <a class="src" href="https://doi.org/10.1111/nph.71821" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43206344" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Genome Biol</span><span class="met"><b>1区</b><i>IF 10.1</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">表观与调控</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-10-01</span>
+        <span class="lv fulltext">全文</span>
+        <span class="no">文章 11</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示拟南芥秋冬季渐进降温下的两套转录程序</h2>
+    <p class="t-en">Autumn-winter progression triggers distinct transcriptional programs in Arabidopsis thaliana.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">拟南芥在渐进降温中分出两套转录程序：中度冷与低于10 °C分别激活COOLING与CHILLING基因。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以拟南芥为材料，在数周内逐步降低温度并保留每日温度波动，模拟秋季至初冬的自然冷条件，采集转录组动态；同时做全基因组染色质可及性分析，比较冷响应基因启动子可及性的升降，并考察CBF与CCA1在两类低温区间的作用。</p></section>
+      <section class="blk"><h3>结论</h3><p>中度冷激活COOLING基因，低于10 °C激活CHILLING基因，两套程序彼此区分；CBF的瞬时诱导位于两者激活的边界，核心生物钟组分CCA1对中度冷与低温的转录响应均必需。冷响应基因上调伴随启动子可及性升高，下调基因的启动子可及性不降低，回到温暖条件后可迅速重新激活转录。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>把冷响应从单一阈值拆成中度冷与低于10 °C两段，并给出启动子可及性只升不降的证据，意味着低温驯化研究不能再把降温当作一个开关；做冷信号转录调控与表观遗传分析的人可直接按温度区间重新划分基因集。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺在田间自然降温条件下验证COOLING与CHILLING两套程序的边界是否稳定，以及CCA1在不同低温区间如何分配其对启动子可及性的作用。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>转录组 + 染色质可及性动态分析</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1186/s13059-026-04289-3</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43224449/" target="_blank" rel="noopener">PMID 43224449</a>
+      <span class="affil" title="Centre for Research in Agr">Centre for Research in Agr</span>
+      <a class="src" href="https://doi.org/10.1186/s13059-026-04289-3" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43224449" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Physiol</span><span class="met"><b class="weak">2区</b><i>IF 6.5</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">表观与调控</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-22</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 12</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示组蛋白乙酰化调控甘蓝型油菜小孢子胚胎形态建成</h2>
+    <p class="t-en">Histone Acetylation Regulates Brassica napus Auxin-dependent Microspore-Derived Embryo Morphogenesis.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">花粉发育阶段越晚，甘蓝型油菜小孢子胚胎的顶—基轴与径向轴越退化，抑制 HDAC 可部分挽回。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以甘蓝型油菜不同发育阶段的花粉为材料，经离体小孢子胚胎发生培养，比较各阶段来源胚胎的形态，并结合转录组、组蛋白 H3 乙酰化检测与化学扰动，检验组蛋白去乙酰化酶（HDAC）活性对胚胎形态的影响。</p></section>
+      <section class="blk"><h3>结论</h3><p>来自发育更晚阶段花粉的胚胎，顶—基轴与径向轴均逐步缩小，形态逐级恶化；化学抑制 HDAC 活性可部分挽救这些缺陷。转录组、H3 乙酰化与化学扰动结果指向一个模型：发育较晚的花粉中，HDAC 依赖的转录抑制压低了生长素合成基因的表达，这一状态被维持并在胚胎中成为限制因素。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>把离体胚胎形态的差异追溯到花粉形成期已建立的表观状态，而非培养条件本身；做小孢子培养与单倍体育种的人可据此判断取材花粉的发育阶段，并考虑用 HDAC 抑制作为部分补救手段。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还需在更晚阶段花粉来源的胚胎中直接验证生长素合成基因的表达与生长素水平是否同步下降，并检验抑制 HDAC 后生长素合成基因是否恢复表达。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>转录组 + H3 乙酰化 + 化学扰动</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/plphys/kiag938</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43227101/" target="_blank" rel="noopener">PMID 43227101</a>
+      <span class="affil" title="瓦赫宁根大学与研究中心生物科学部">瓦赫宁根大学与研究中心生物科学部</span>
+      <a class="src" href="https://doi.org/10.1093/plphys/kiag938" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43227101" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant J</span><span class="met"><b class="weak">2区</b><i>IF 6.2</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">方法与工具 / 进化与比较</span>
+      <span class="rt">
+        <span class="kind">方法</span>
+        <span></span>
+        <span class="lv fulltext">全文</span>
+        <span class="no">文章 13</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">建立灰藻 CRISPR-Cas9 基因编辑与抗性筛选体系</h2>
+    <p class="t-en">Unlocking glaucophytes&#x27; functional genomics: a gene editing protocol for Cyanophora paradoxa.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">以核糖核蛋白电转敲除 APT 位点，借 2-氟腺嘌呤筛选获得两株稳定突变体。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>针对灰藻 Cyanophora paradoxa 缺乏高效 DNA 转染与基因组工程手段的问题，构建基于 CRISPR-Cas9 的编辑平台：以核糖核蛋白电转递送，靶向 ADENINE PHOSPHORIBOSYL TRANSFERASE 位点，并以 2-氟腺嘌呤作为化学抗性筛选分子，在 AF6 培养基中长期维持稳定突变体。</p></section>
+      <section class="blk"><h3>结论</h3><p>获得两株独立突变系：一株携带移码插入，另一株携带 10 个氨基酸的插入，预测会破坏蛋白结构；两株均对 2-氟腺嘌呤不敏感，生长与野生型相当，并可在 AF6 培养基中长期稳定维持。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>灰藻被视为绿藻与陆生植物的姐妹群，其质体保留细菌性状与祖先特征；此前缺少编辑工具，质体起源与早期真核演化的实验检验只能依赖非灰藻系统。该平台把灰藻纳入可做敲除验证的对象，做质体演化比较的团队可直接改用这一筛选路线。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺两场验证：一是该筛选策略能否推广到其他靶位点与其他灰藻物种，二是突变体的长期遗传稳定性与脱靶情况是否经测序确认。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>编辑平台 + 两株稳定突变系</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/tpj.71289</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43200543/" target="_blank" rel="noopener">PMID 43200543</a>
+      <span class="affil" title="东京大学新领域创成科学研究科">东京大学新领域创成科学研究科</span>
+      <a class="src" href="https://doi.org/10.1111/tpj.71289" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43200543" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">New Phytol</span><span class="met"><b>1区</b><i>IF 8.3</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">进化与比较</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-21</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 14</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示海岛水玉簪谱系宿主多样且谱系特异的丛枝菌根真菌组合</h2>
+    <p class="t-en">Oceanic-island lineages of mycoheterotrophic Sciaphila host diverse and lineage-specific arbuscular mycorrhizal fungal assemblages.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">全菌异养水玉簪的两个海岛谱系并未出现伙伴贫化，其丛枝菌根真菌多样性与大陆姐妹谱系相当。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以日本全菌异养的水玉簪属 Sciaphila secundiflora 复合群为材料，整合全基因组单核苷酸多态性、花部形态、遗传连通性与丛枝菌根真菌宏条形码，界定植物谱系，并比较海岛谱系与最近大陆姐妹谱系的真菌组合。</p></section>
+      <section class="blk"><h3>结论</h3><p>全基因组 SNPs 解析出五个谱系，含两对海岛—大陆姐妹谱系：小笠原群岛的 S. boninensis 与以大陆为主的 S. tosaensis，神津岛的 S. kozushimensis 与大陆的 S. aff. kozushimensis。两个海岛谱系的真菌多样性均未显著低于其大陆姐妹，二者共享优势丛枝菌根真菌但相对丰度不同；扣除地理与气候后，丰度加权真菌组成仍与植物谱系相关，真菌关联呈现植物系统发育信号。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>海岛谱系并未因定殖而丢失共生伙伴，而是改变了广布真菌的使用比例，这修正了「专性共生植物跨海定殖须以伙伴贫化为代价」的默认判断；做海岛植物区系与菌根宏条形码的研究者，可将谱系—真菌组成的对应关系作为对照基线。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺对两对姐妹谱系共生真菌的定量功能验证，以及跨更多海岛谱系的重复取样，以判断丰度偏移是否稳定。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>基因组 SNPs + 菌根真菌宏条形码，5 个谱系</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/nph.71829</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43224548/" target="_blank" rel="noopener">PMID 43224548</a>
+      <span class="affil" title="神户大学理学研究科">神户大学理学研究科</span>
+      <a class="src" href="https://doi.org/10.1111/nph.71829" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43224548" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">New Phytol</span><span class="met"><b>1区</b><i>IF 8.3</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">进化与比较</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-17</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 15</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示兰科菌根真菌谱系特异的营养策略</h2>
+    <p class="t-en">Comparative genomics of orchid mycorrhizal fungi reveals lineage-specific trophic strategies.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">65 个真菌基因组比较显示，兰科菌根真菌保留并扩张了植物细胞壁降解酶家族，与菌根真菌的收缩趋势相反。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>联合比较基因组学、转录组学与系统发育基因组学，分析 65 个真菌基因组，其中 24 个为 Sebacinales 与 Cantharellales 新测序的兰科菌根真菌分离株，并以菌根、腐生和病原真菌为参照，比较碳水化合物活性酶家族的组成差异。</p></section>
+      <section class="blk"><h3>结论</h3><p>菌根真菌的植物细胞壁降解酶家族呈趋同收缩，兰科菌根真菌则保留或扩张这些家族，包括多糖裂解酶与 AA9 裂解性多糖单加氧酶。Serendipita 的属特异基因集最广，Tulasnella 富集 CBM1 纤维素结合域与 AA9 LPMO，Ceratobasidium 的蛋白酶与扩张蛋白升高；已发表转录组比较识别出一组共生期上调的共有碳水化合物活性酶家族。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>兰科菌根真菌保留细胞壁降解酶，说明其共生营养策略偏向动员土壤有机质，而非穿透宿主细胞壁；这改变了把菌根真菌一律视为细胞壁降解酶收缩的判断，也为兰科保护中筛选候选分离株提供基因组参照。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺共生条件下这些扩张酶家族的原位表达与功能验证，以及跨谱系分离株在兰科种子萌发中的共生表现测定。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>比较基因组学 + 65 个真菌基因组</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/nph.71816</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43206343/" target="_blank" rel="noopener">PMID 43206343</a>
+      <span class="affil" title="冲绳科学技术大学院大学进化与合成生物学单元">冲绳科学技术大学院大学进化与合成生物学单元</span>
+      <a class="src" href="https://doi.org/10.1111/nph.71816" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43206343" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant J</span><span class="met"><b class="weak">2区</b><i>IF 6.2</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">进化与比较</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span></span>
+        <span class="lv fulltext">全文</span>
+        <span class="no">文章 16</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">单个外显子可变剪接决定 CLU 蛋白的线粒体与质体分工</h2>
+    <p class="t-en">Alternative splicing of a TPR domain region affects mitochondrial versus plastid function of the only CLU family protein in Marchantia polymorpha.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">地钱唯一的 CLU 蛋白靠第 22 号外显子的可变剪接，分别承担线粒体与质体功能。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>地钱（Marchantia polymorpha）基因组只编码一个 CLU 家族蛋白，其转录本存在含与不含第 22 号外显子两种形式，后者改变 C 端四肽重复（TPR）结构域的构型。敲除 MpCLU 同时影响线粒体与质体；分别用含第 22 号外显子的 MpCLU22 与缺失该外显子的 MpCLUspl22 回补，检验各自对应的细胞器。单独表达 CLU-C 结构域，观察其亚细胞定位、光合表现与转录组变化。</p></section>
+      <section class="blk"><h3>结论</h3><p>敲除 MpCLU 后线粒体与质体均受累；独立回补显示 MpCLU22 服务线粒体生物学，MpCLUspl22 服务质体生物学。单独表达的 CLU-C 结构域定位到细胞核，其光合表现与转录组变化不同于 MpCLU 敲除。C 端区域（含一个 TPR 基序）被确定为植物中细胞器特异性的决定区，并给出基因组重排与基因丢失可由单个外显子的可变剪接补偿的实例。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>此前 CLU 超家族中 FRIENDLY 与 REC 分别指向线粒体与质体，细胞器特异性如何产生并不清楚。这里把特异性落到 C 端 TPR 区域与单个外显子上，做细胞器蛋白定位与剪接变异体功能分工的人可据此重新设计回补与敲除实验。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺 CLU-C 单独表达时核内定位与光合、转录组表型之间的因果验证；TPR 区域与翻译相关蛋白、tRNA 合成酶或 mRNA 的相互作用也尚未在剪接变异体层面直接测定。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>基因敲除 + 剪接变异体回补 + 结构域定位</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/tpj.71291</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43224957/" target="_blank" rel="noopener">PMID 43224957</a>
+      <span class="affil" title="海因里希·海涅大学杜塞尔多夫分校分子进化研究所">海因里希·海涅大学杜塞尔多夫分校分子进化研究所</span>
+      <a class="src" href="https://doi.org/10.1111/tpj.71291" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43224957" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Cell</span><span class="met"><b>1区 Top</b><i>IF 10.0</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">表观与调控</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-23</span>
+        <span class="lv abstract">仅摘要</span>
+        <span class="no">文章 17</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">染色质重塑因子 ZmASI3 缩短开花间隔以稳定干旱下玉米产量</h2>
+    <p class="t-en">Chromatin Remodeler ZmASI3 Sustains Maize Yield Stability under Drought Stress.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">ZmASI3 通过缩短干旱下的开花吐丝间隔维持玉米产量，敲除 ZmHSP18C 或 ZmERF112 同样缩短间隔并提高田间干旱产量。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以玉米雌雄同株、授粉依赖雌雄花序同步发育为切入点，聚焦干旱拉长的开花吐丝间隔（ASI）。鉴定出编码 SHPRH 亚家族染色质重塑因子的 ZmASI3 功能转录本，并结合染色质可及性图谱与体内重塑活性分析，追踪其下游靶标 ZmHSP18C 与 ZmERF112。</p></section>
+      <section class="blk"><h3>结论</h3><p>干旱下 ZmASI3 降低多个 ERF 与 HSP 位点的染色质可及性并抑制其表达，避免穗发育受抑，维持开花与吐丝同步。ZmHSP18C 与 ZmERF112 此前在玉米中未被表征；田间干旱条件下敲除二者均缩短 ASI 并提高籽粒产量。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>玉米干旱减产常被归因于开花期敏感，这里把产量稳定性落到可测量的 ASI 与染色质可及性上，并给出两个经田间敲除验证的靶标，育种者可直接把 ASI 作为筛选指标，用 ZmHSP18C、ZmERF112 的敲除等位变异改良干旱下的产量稳定性。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺两场验证：一是 ZmASI3 功能转录本与 SHPRH 亚家族重塑活性在多种干旱强度与遗传背景下的剂量效应；二是 ZmHSP18C、ZmERF112 敲除在非干旱条件下的产量与农艺性状代价。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>染色质可及性图谱 + 田间干旱敲除验证</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/plcell/koag398</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43231645/" target="_blank" rel="noopener">PMID 43231645</a>
+      <span class="affil" title="中国农业大学植物保护学院">中国农业大学植物保护学院</span>
+      <a class="src" href="https://doi.org/10.1093/plcell/koag398" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43231645" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Cell</span><span class="met"><b>1区 Top</b><i>IF 10.0</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">表观与调控</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-17</span>
+        <span class="lv abstract">仅摘要</span>
+        <span class="no">文章 18</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示盐胁迫经ABA-GmABI5-GmLSH3-GmNIN模块抑制大豆共生固氮</h2>
+    <p class="t-en">A NIN-LSH3 transcriptional module couples salt stress signaling with symbiotic nitrogen fixation in soybean.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">盐胁迫下ABA-GmABI5直接抑制GmLSH3转录，削弱GmLSH3-GmNIN复合体活性，从而压低大豆共生固氮。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>对盐处理的大豆（Glycine max）根系与根瘤做比较转录组分析，锁定LSH3类转录因子为整合盐胁迫信号与共生发育程序的关键节点；随后通过功能缺失、蛋白互作与转录调控实验，检验GmLSH3与核心共生转录因子GmNINs的协同关系及ABA-GmABI5对GmLSH3的抑制。</p></section>
+      <section class="blk"><h3>结论</h3><p>LSH3功能缺失在正常条件下即严重损害共生固氮，表现为根瘤变小、功能下降、豆血红蛋白含量降低、固氮酶活性减弱与黄化表型；GmLSH3缺陷还使共生固氮对盐抑制呈超敏。GmLSH3s与GmNINs物理互作并协同激活下游共生相关基因；盐胁迫下ABA-GmABI5级联直接抑制GmLSH3转录，削弱GmLSH3-GmNIN复合体活性。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>把盐抑制共生固氮的落点从生理层面的根瘤功能，收窄到ABA-GmABI5-GmLSH3-GmNIN这一条转录模块，使耐盐与高效结瘤不再被当作两个独立性状分别改良；做豆科结瘤信号与盐胁迫交叉调控的研究者，可据此重排候选基因的优先级。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺田间盐梯度下该模块对固氮量的实际贡献验证，以及GmLSH3-GmNIN复合体在盐胁迫下是否被其他因子补偿；仅凭转录组与实验室表型尚不能判定其在生产条件下的效应量。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>转录组筛选 + 遗传与互作验证</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/plcell/koag392</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43213311/" target="_blank" rel="noopener">PMID 43213311</a>
+      <span class="affil" title="山东大学生命科学学院">山东大学生命科学学院</span>
+      <a class="src" href="https://doi.org/10.1093/plcell/koag392" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43213311" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">Plant Cell</span><span class="met"><b>1区 Top</b><i>IF 10.0</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">表观与调控</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-17</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 19</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">揭示 AtMYBL3-GLK1-ORE1 三联体耦联叶绿体功能与叶片衰老</h2>
+    <p class="t-en">A regulatory triad of AtMYBL3, GLK1, and ORE1 integrates chloroplast function with transcriptional control of leaf senescence.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">AtMYBL3 与 GLK1 结合并激活 ORE1，构成三联体，把叶绿体完整性与衰老转录重编程连成一条通路。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以拟南芥 MYB 类转录因子 AtMYBL3 为切入点，结合遗传、生理与转录组分析，鉴定其在叶片衰老中的调控作用。AtMYBL3 调控叶绿体生物发生与退化相关基因的表达，影响叶绿体完整性；同时与 GOLDEN2-LIKE 1（GLK1）发生物理互作，并直接激活 ORESARA 1（ORE1）。</p></section>
+      <section class="blk"><h3>结论</h3><p>AtMYBL3 与 GLK1 结合，削弱 GLK1 对光合相关核基因的激活；同时直接激活 ORE1，促进叶绿素降解并加速衰老进程。AtMYBL3 对 GLK1 的抑制限制了叶绿体相关活性氧的过度积累，维持叶绿体稳态，支撑开花与生殖发育的正常推进。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>把叶绿体完整性与衰老转录重编程从两条平行线索并为一条由 AtMYBL3 门控的通路，使衰老调控的解读从单个转录因子转向三联体平衡；做叶绿体—衰老耦联与活性氧稳态的课题组可据此重排候选基因优先级。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>三联体在发育年龄与环境信号下的动态组装方式尚未测定，AtMYBL3 对 GLK1 的抑制如何随衰老进程解除也缺少时间分辨证据。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>遗传学 + 生理学 + 转录组分析</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1093/plcell/koag393</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43213297/" target="_blank" rel="noopener">PMID 43213297</a>
+      <span class="affil" title="大邱庆北科学技术院新生物学系">大邱庆北科学技术院新生物学系</span>
+      <a class="src" href="https://doi.org/10.1093/plcell/koag393" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43213297" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+<section class="page article-page">
+  <article class="sheet">
+    <div class="head">
+      <span class="jn">J Integr Plant Biol</span><span class="met"><b>1区</b><i>IF 9.3</i></span>
+      <span class="sep">|</span>
+      <span class="crumb">表观与调控</span>
+      <span class="rt">
+        <span class="kind">原创研究</span>
+        <span>2026-12-17</span>
+        <span class="lv oa_url">存开放获取</span>
+        <span class="no">文章 20</span>
+      </span>
+    </div>
+    <div class="art-body">
+    <h2 class="t-zh">鉴定GmNFYA-GmMYB521模块促进大豆光周期开花</h2>
+    <p class="t-en">A GmNFYA-GmMYB521 transcriptional module promotes photoperiodic flowering in soybean.</p>
+    <hr class="title-rule" aria-hidden="true">
+    <p class="lead"><span class="lead-label">核心发现</span><span class="lead-copy">GmNFYA与GmMYB521直接结合GmFT2a和GmFT5a启动子并形成复合体，增强其转录以加速大豆开花。</span></p>
+    <div class="grid">
+      <section class="blk"><h3>做了什么</h3><p>以大豆为材料，鉴定NF-YA亚基GmNFYA及其互作蛋白GmMYB521为光周期开花调控因子。两者均作为转录激活因子直接结合GmFT2a与GmFT5a启动子激活表达，并形成转录复合体进一步提高这两个成花素基因的转录水平。同时对自然群体中GmNFYA启动子做单倍型分析。</p></section>
+      <section class="blk"><h3>结论</h3><p>GmNFYA与GmMYB521结合GmFT2a、GmFT5a启动子并激活表达，二者形成的复合体进一步增强转录，介导成花转变。GmNFYA启动子单倍型呈现与驯化、改良和地理扩散相关的分化：晚花单倍型Hap6在野生大豆中占优，地方品种和改良品种主要携带早花单倍型Hap1、Hap2、Hap3；早花单倍型富集于高纬度地区，晚花单倍型多见于低纬度地区。</p></section>
+      <section class="blk"><h3>为什么值得关注</h3><p>光周期开花网络此前缺少对GmFT2a、GmFT5a上游转录调控的完整刻画，该模块补上了这一层。做大豆花期与适应性育种的人可直接把GmNFYA启动子单倍型作为跨纬度选配的标记，并据此判断早花与晚花等位在群体中的分布。</p></section>
+      <section class="blk"><h3>未来展望</h3><p>还缺在自然群体中验证GmNFYA启动子单倍型与开花期表型的对应关系，以及GmNFYA-GmMYB521复合体在光周期信号下如何被调控的遗传证据。</p></section>
+    </div>
+    
+    </div>
+    <div class="stage"><b>当前研究阶段</b>转录调控鉴定 + 自然群体单倍型分析</div>
+    <div class="foot">
+      <span class="doi"><i>DOI</i>10.1111/jipb.70485</span>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/43202631/" target="_blank" rel="noopener">PMID 43202631</a>
+      <span class="affil" title="中国科学院遗传与发育生物学研究所">中国科学院遗传与发育生物学研究所</span>
+      <a class="src" href="https://doi.org/10.1111/jipb.70485" target="_blank" rel="noopener">原始论文 ↗</a>
+      <button class="star" data-id="43202631" title="加入待精读" aria-label="加入待精读">★</button>
+    </div>
+  </article>
+</section>
+</main>
+
+<div class="dots" id="dots"></div>
+
+<div class="toc" id="toc" role="dialog" aria-modal="true" aria-labelledby="tocTitle" aria-describedby="tocMeta" aria-hidden="true">
+  <div class="toc-inner">
+    <div class="toc-header">
+      <div class="toc-heading">
+        <svg class="toc-brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M23.8 42C22.4 30.8 22.8 19.6 28 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M25.8 27.4C16.4 27.2 10.7 22 8.1 13.1c9.4.2 15.1 5.4 17.7 14.3Z" fill="#e7ebd9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M25.2 32.1c1.1-9.5 6.5-15.1 15.3-17.3-1 9.3-6.3 14.9-15.3 17.3Z" fill="#e7ebd9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m11 15 12 11m15-8L27 30" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M18 41h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <h2 class="toc-title" id="tocTitle">本期目录</h2>
+        <span class="toc-en">CONTENTS OF THIS ISSUE</span>
+        <p class="toc-meta" id="tocMeta">20 篇 · 2026-12-17 ~ 2026-12-27</p>
+      </div>
+      <img class="toc-header-art" src="../assets/weekly-cover-art.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <button class="toc-close" id="tocClose" type="button" aria-label="关闭目录">×</button>
+    </div>
+    <div class="toc-search" role="search">
+      <label class="toc-sr-only" for="tocSearch">搜索标题、期刊或主题</label>
+      <svg class="toc-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <input id="tocSearch" type="search" placeholder="搜索标题、期刊或主题" autocomplete="off" aria-controls="tocGroups">
+      <span class="toc-count" id="tocCount" aria-live="polite"></span>
+    </div>
+    <p class="toc-empty" id="tocEmpty" hidden>没有匹配的论文，试试标题、期刊或主题词。</p>
+    <div class="toc-groups" id="tocGroups"><section class="toc-group" data-toc-group="research"><div class="toc-group-head"><h3><svg class="toc-group-icon" viewBox="0 0 38 38" fill="none" aria-hidden="true"><path d="M4 8c6-2 11-.8 15 3v22c-4-3.8-9-5-15-3V8Zm30 0c-6-2-11-.8-15 3v22c4-3.8 9-5 15-3V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 13c2-.3 4 0 6 1m14-1c-2-.3-4 0-6 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span>研究文章</span><span class="toc-group-en">RESEARCH ARTICLES</span></h3><span class="toc-group-count" data-group-count>共 13 篇</span></div><ol><li class="toc-item"><button type="button" class="toc-row" data-i="7" data-search="揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性 Natural variation in GhHD1 linked increased trichome density to whitefly susceptibility in upland cotton. Plant J 变异与关联" data-title="揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性" data-journal="Plant J" data-date="" data-lead="383份陆地棉全基因组关联定位到A06染色体，毛状体密度与烟粉虱易感性正相关，GhHD1是关键因子。" aria-pressed="false"><span class="i">07</span><span class="t">揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性</span><span class="j">Plant J</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="8" data-search="锁定MaWRKY72模块协调香蕉株高与枯萎病抗性 A MaWRKY72-Centred Regulatory Module Coordinates Plant Height and Fusarium Wilt Resistance in Banana. Plant Biotechnol J 变异与关联" data-title="锁定MaWRKY72模块协调香蕉株高与枯萎病抗性" data-journal="Plant Biotechnol J" data-date="2026-12-18" data-lead="全基因组关联与转录组联合锁定MaWRKY72，过表达同时导致矮化并降低根系真菌侵染。" aria-pressed="false"><span class="i">08</span><span class="t">锁定MaWRKY72模块协调香蕉株高与枯萎病抗性</span><span class="j">Plant Biotechnol J</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="9" data-search="锁定核糖体肽出口隧道与P柄区冷耐受变异 Natural variation in peptide exit tunnel and P-stalk ribosomal proteins suggests a role for protein-protein interactions in plant cold tolerance. New Phytol 变异与关联 进化与比较" data-title="锁定核糖体肽出口隧道与P柄区冷耐受变异" data-journal="New Phytol" data-date="2026-12-25" data-lead="玉米、拟南芥、水稻的核糖体蛋白冷耐受相关变异富集于肽出口隧道与P柄区，而非降低蛋白稳定性。" aria-pressed="false"><span class="i">09</span><span class="t">锁定核糖体肽出口隧道与P柄区冷耐受变异</span><span class="j">New Phytol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="10" data-search="揭示河网拓扑塑造河岸植物遗传分化与下游多样性 Does river topology shape genetic diversity? Insights from a comparative study of riparian plants in a free-flowing river network. New Phytol 变异与关联 进化与比较" data-title="揭示河网拓扑塑造河岸植物遗传分化与下游多样性" data-journal="New Phytol" data-date="2026-12-17" data-lead="九种河岸植物逾千个体的全基因组SNP显示，遗传分化多由水文距离解释，多样性沿下游递增。" aria-pressed="false"><span class="i">10</span><span class="t">揭示河网拓扑塑造河岸植物遗传分化与下游多样性</span><span class="j">New Phytol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="11" data-search="揭示拟南芥秋冬季渐进降温下的两套转录程序 Autumn-winter progression triggers distinct transcriptional programs in Arabidopsis thaliana. Genome Biol 表观与调控" data-title="揭示拟南芥秋冬季渐进降温下的两套转录程序" data-journal="Genome Biol" data-date="2026-10-01" data-lead="拟南芥在渐进降温中分出两套转录程序：中度冷与低于10 °C分别激活COOLING与CHILLING基因。" aria-pressed="false"><span class="i">11</span><span class="t">揭示拟南芥秋冬季渐进降温下的两套转录程序</span><span class="j">Genome Biol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="12" data-search="揭示组蛋白乙酰化调控甘蓝型油菜小孢子胚胎形态建成 Histone Acetylation Regulates Brassica napus Auxin-dependent Microspore-Derived Embryo Morphogenesis. Plant Physiol 表观与调控" data-title="揭示组蛋白乙酰化调控甘蓝型油菜小孢子胚胎形态建成" data-journal="Plant Physiol" data-date="2026-12-22" data-lead="花粉发育阶段越晚，甘蓝型油菜小孢子胚胎的顶—基轴与径向轴越退化，抑制 HDAC 可部分挽回。" aria-pressed="false"><span class="i">12</span><span class="t">揭示组蛋白乙酰化调控甘蓝型油菜小孢子胚胎形态建成</span><span class="j">Plant Physiol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="14" data-search="揭示海岛水玉簪谱系宿主多样且谱系特异的丛枝菌根真菌组合 Oceanic-island lineages of mycoheterotrophic Sciaphila host diverse and lineage-specific arbuscular mycorrhizal fungal assemblages. New Phytol 进化与比较" data-title="揭示海岛水玉簪谱系宿主多样且谱系特异的丛枝菌根真菌组合" data-journal="New Phytol" data-date="2026-12-21" data-lead="全菌异养水玉簪的两个海岛谱系并未出现伙伴贫化，其丛枝菌根真菌多样性与大陆姐妹谱系相当。" aria-pressed="false"><span class="i">14</span><span class="t">揭示海岛水玉簪谱系宿主多样且谱系特异的丛枝菌根真菌组合</span><span class="j">New Phytol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="15" data-search="揭示兰科菌根真菌谱系特异的营养策略 Comparative genomics of orchid mycorrhizal fungi reveals lineage-specific trophic strategies. New Phytol 进化与比较" data-title="揭示兰科菌根真菌谱系特异的营养策略" data-journal="New Phytol" data-date="2026-12-17" data-lead="65 个真菌基因组比较显示，兰科菌根真菌保留并扩张了植物细胞壁降解酶家族，与菌根真菌的收缩趋势相反。" aria-pressed="false"><span class="i">15</span><span class="t">揭示兰科菌根真菌谱系特异的营养策略</span><span class="j">New Phytol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="16" data-search="单个外显子可变剪接决定 CLU 蛋白的线粒体与质体分工 Alternative splicing of a TPR domain region affects mitochondrial versus plastid function of the only CLU family protein in Marchantia polymorpha. Plant J 进化与比较" data-title="单个外显子可变剪接决定 CLU 蛋白的线粒体与质体分工" data-journal="Plant J" data-date="" data-lead="地钱唯一的 CLU 蛋白靠第 22 号外显子的可变剪接，分别承担线粒体与质体功能。" aria-pressed="false"><span class="i">16</span><span class="t">单个外显子可变剪接决定 CLU 蛋白的线粒体与质体分工</span><span class="j">Plant J</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="17" data-search="染色质重塑因子 ZmASI3 缩短开花间隔以稳定干旱下玉米产量 Chromatin Remodeler ZmASI3 Sustains Maize Yield Stability under Drought Stress. Plant Cell 表观与调控" data-title="染色质重塑因子 ZmASI3 缩短开花间隔以稳定干旱下玉米产量" data-journal="Plant Cell" data-date="2026-12-23" data-lead="ZmASI3 通过缩短干旱下的开花吐丝间隔维持玉米产量，敲除 ZmHSP18C 或 ZmERF112 同样缩短间隔并提高田间干旱产量。" aria-pressed="false"><span class="i">17</span><span class="t">染色质重塑因子 ZmASI3 缩短开花间隔以稳定干旱下玉米产量</span><span class="j">Plant Cell</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="18" data-search="揭示盐胁迫经ABA-GmABI5-GmLSH3-GmNIN模块抑制大豆共生固氮 A NIN-LSH3 transcriptional module couples salt stress signaling with symbiotic nitrogen fixation in soybean. Plant Cell 表观与调控" data-title="揭示盐胁迫经ABA-GmABI5-GmLSH3-GmNIN模块抑制大豆共生固氮" data-journal="Plant Cell" data-date="2026-12-17" data-lead="盐胁迫下ABA-GmABI5直接抑制GmLSH3转录，削弱GmLSH3-GmNIN复合体活性，从而压低大豆共生固氮。" aria-pressed="false"><span class="i">18</span><span class="t">揭示盐胁迫经ABA-GmABI5-GmLSH3-GmNIN模块抑制大豆共生固氮</span><span class="j">Plant Cell</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="19" data-search="揭示 AtMYBL3-GLK1-ORE1 三联体耦联叶绿体功能与叶片衰老 A regulatory triad of AtMYBL3, GLK1, and ORE1 integrates chloroplast function with transcriptional control of leaf senescence. Plant Cell 表观与调控" data-title="揭示 AtMYBL3-GLK1-ORE1 三联体耦联叶绿体功能与叶片衰老" data-journal="Plant Cell" data-date="2026-12-17" data-lead="AtMYBL3 与 GLK1 结合并激活 ORE1，构成三联体，把叶绿体完整性与衰老转录重编程连成一条通路。" aria-pressed="false"><span class="i">19</span><span class="t">揭示 AtMYBL3-GLK1-ORE1 三联体耦联叶绿体功能与叶片衰老</span><span class="j">Plant Cell</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="20" data-search="鉴定GmNFYA-GmMYB521模块促进大豆光周期开花 A GmNFYA-GmMYB521 transcriptional module promotes photoperiodic flowering in soybean. J Integr Plant Biol 表观与调控" data-title="鉴定GmNFYA-GmMYB521模块促进大豆光周期开花" data-journal="J Integr Plant Biol" data-date="2026-12-17" data-lead="GmNFYA与GmMYB521直接结合GmFT2a和GmFT5a启动子并形成复合体，增强其转录以加速大豆开花。" aria-pressed="false"><span class="i">20</span><span class="t">鉴定GmNFYA-GmMYB521模块促进大豆光周期开花</span><span class="j">J Integr Plant Biol</span></button></li></ol></section><section class="toc-group" data-toc-group="methods"><div class="toc-group-head"><h3><svg class="toc-group-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M13 4h10m-8 0v9L7 29a2 2 0 0 0 1.8 3h18.4a2 2 0 0 0 1.8-3l-8-16V4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 24h14m-11-5h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>方法工具</span><span class="toc-group-en">METHODS & TOOLS</span></h3><span class="toc-group-count" data-group-count>共 7 篇</span></div><ol><li class="toc-item"><button type="button" class="toc-row" data-i="1" data-search="以单细胞分辨率重构植物组织图谱 From Bulk to Single-Cell: A Retrospective on the High-Resolution Revolution in Plant Sciences. Plant Physiol 单细胞与空间 方法与工具" data-title="以单细胞分辨率重构植物组织图谱" data-journal="Plant Physiol" data-date="2026-12-26" data-lead="单细胞与单核测序把植物研究从组织平均响应推进到细胞类型分辨的谱系刻画。" aria-pressed="false"><span class="i">01</span><span class="t">以单细胞分辨率重构植物组织图谱</span><span class="j">Plant Physiol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="2" data-search="联合 La 与 RDR6 抑制提升拟南芥先导编辑效率 Development and application of prime editors assisted by the small RNA-binding protein La in Arabidopsis. Plant Physiol 方法与工具" data-title="联合 La 与 RDR6 抑制提升拟南芥先导编辑效率" data-journal="Plant Physiol" data-date="2026-12-23" data-lead="引入小 RNA 结合蛋白 La 并抑制 RDR6，使拟南芥稳定株系编辑频率提升 2 至 58 倍。" aria-pressed="false"><span class="i">02</span><span class="t">联合 La 与 RDR6 抑制提升拟南芥先导编辑效率</span><span class="j">Plant Physiol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="3" data-search="优化先导编辑器实现禾本科靶向DNA插入 Optimized prime editors enable efficient targeted DNA insertion in grasses. Plant Physiol 方法与工具" data-title="优化先导编辑器实现禾本科靶向DNA插入" data-journal="Plant Physiol" data-date="" data-lead="evoTf1型先导编辑器在狗尾草原生质体中实现125 bp插入9.76%的编辑效率，约为ePPEplus的10倍。" aria-pressed="false"><span class="i">03</span><span class="t">优化先导编辑器实现禾本科靶向DNA插入</span><span class="j">Plant Physiol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="4" data-search="用先导编辑改造甘蔗多拷贝基因获得咪唑啉酮类除草剂抗性 Engineering imazapyr resistance in sugarcane with prime editing. J Integr Plant Biol 方法与工具" data-title="用先导编辑改造甘蔗多拷贝基因获得咪唑啉酮类除草剂抗性" data-journal="J Integr Plant Biol" data-date="2026-12-17" data-lead="先导编辑同时改造甘蔗一个基因的多个拷贝，获得对咪唑啉酮类除草剂咪唑烟酸抗性的植株。" aria-pressed="false"><span class="i">04</span><span class="t">用先导编辑改造甘蔗多拷贝基因获得咪唑啉酮类除草剂抗性</span><span class="j">J Integr Plant Biol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="5" data-search="用质谱肽段证据自动校验基因预测 GAP-MS: automated validation of gene predictions using integrated mass spectrometry evidence. Brief Bioinform 组装与注释 方法与工具" data-title="用质谱肽段证据自动校验基因预测" data-journal="Brief Bioinform" data-date="" data-lead="GAP-MS 在九种主要作物中一致提升四款基因预测工具的精度，并检出数百个未被注释的候选编码位点。" aria-pressed="false"><span class="i">05</span><span class="t">用质谱肽段证据自动校验基因预测</span><span class="j">Brief Bioinform</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="6" data-search="用植物芯片平台实现小立碗藓单细胞化学处理 The PhyscoTron: a Plant-on-Chip platform for single-cell studies in Physcomitrium patens. New Phytol 单细胞与空间 方法与工具" data-title="用植物芯片平台实现小立碗藓单细胞化学处理" data-journal="New Phytol" data-date="2026-12-21" data-lead="PhyscoTron 以芯片微通道约束丝状体，借细胞膨压封闭处理通道，实现单细胞侧向或顶端给药并追踪响应。" aria-pressed="false"><span class="i">06</span><span class="t">用植物芯片平台实现小立碗藓单细胞化学处理</span><span class="j">New Phytol</span></button></li><li class="toc-item"><button type="button" class="toc-row" data-i="13" data-search="建立灰藻 CRISPR-Cas9 基因编辑与抗性筛选体系 Unlocking glaucophytes&#x27; functional genomics: a gene editing protocol for Cyanophora paradoxa. Plant J 方法与工具 进化与比较" data-title="建立灰藻 CRISPR-Cas9 基因编辑与抗性筛选体系" data-journal="Plant J" data-date="" data-lead="以核糖核蛋白电转敲除 APT 位点，借 2-氟腺嘌呤筛选获得两株稳定突变体。" aria-pressed="false"><span class="i">13</span><span class="t">建立灰藻 CRISPR-Cas9 基因编辑与抗性筛选体系</span><span class="j">Plant J</span></button></li></ol></section></div>
+    <button class="toc-preview" id="tocPreviewOpen" type="button" aria-label="进入所选文章">
+      <img src="../assets/weekly-cover-art.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <span class="toc-preview-copy">
+        <span class="toc-preview-top"><span class="toc-preview-number" id="tocPreviewNumber">01</span></span>
+        <span class="toc-preview-title" id="tocPreviewTitle"></span>
+        <span class="toc-preview-meta"><span id="tocPreviewJournal"></span><span aria-hidden="true">·</span><time id="tocPreviewDate"></time></span>
+        <span class="toc-preview-summary" id="tocPreviewSummary"></span>
+      </span>
+      <span class="toc-preview-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none">
+        <path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></span>
+    </button>
+  </div>
+</div>
+
+<dialog class="export-dialog" id="exportDialog" aria-labelledby="exportTitle">
+  <div class="export-dialog-inner">
+    <div class="export-dialog-head">
+      <div><p class="export-kicker">PRINT / PDF</p><h2 id="exportTitle">选择导出范围</h2></div>
+      <button id="exportClose" class="export-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <p class="export-note" id="exportNote">PDF 将使用适合 A4 纵向阅读的学术简报版式。</p>
+    <div class="export-options">
+      <button class="export-option" id="exportArticle" type="button">
+        <span class="export-option-number">01</span>
+        <span><b>导出当前文章</b><small id="exportArticleHint">请先打开一篇文章</small></span>
+        <span class="export-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="export-option" id="exportIssue" type="button">
+        <span class="export-option-number">全</span>
+        <span><b>导出本期全部文章</b><small>20 篇 · 含封面与目录</small></span>
+        <span class="export-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var dots=document.getElementById('dots');
+  var toc=document.getElementById('toc');
+  var n=pages.length, cur=0;
+  var exportBtn=document.getElementById('exportBtn');
+  var exportDialog=document.getElementById('exportDialog');
+  var exportArticle=document.getElementById('exportArticle');
+  var exportIssue=document.getElementById('exportIssue');
+  var exportClose=document.getElementById('exportClose');
+  var exportHint=document.getElementById('exportArticleHint');
+  var exportNote=document.getElementById('exportNote');
+
+  function flow(){ return document.documentElement.classList.contains('flow'); }
+
+  function openPrintPage(mode){
+    if(mode==='article' && cur===0) return;
+    var target=new URL('print.html',window.location.href);
+    target.searchParams.set('mode',mode);
+    target.searchParams.set('autoprint','1');
+    if(mode==='article') target.searchParams.set('article',String(cur));
+    window.open(target.href,'_blank','noopener');
+    exportDialog.close();
+  }
+  exportBtn.addEventListener('click',function(){
+    var hasArticle=cur>0;
+    exportArticle.disabled=!hasArticle;
+    exportHint.textContent=hasArticle?'当前选择：第 '+String(cur).padStart(2,'0')+' 篇':'请先打开一篇文章';
+    exportNote.textContent=hasArticle?'将导出当前正在阅读的文章。也可生成包含本期全部文章的完整简报。':'打开任意文章后即可导出单篇；整期简报随时可用。';
+    exportDialog.showModal();
+  });
+  exportArticle.addEventListener('click',function(){openPrintPage('article')});
+  exportIssue.addEventListener('click',function(){openPrintPage('issue')});
+  exportClose.addEventListener('click',function(){exportDialog.close()});
+  exportDialog.addEventListener('click',function(event){if(event.target===exportDialog) exportDialog.close()});
+
+  function articleFromUrl(){
+    var raw=new URLSearchParams(window.location.search).get('article');
+    if(!raw || !/^[1-9]\d*$/.test(raw)) return 0;
+    var value=parseInt(raw,10);
+    return value>0 && value<n ? value : 0;
+  }
+
+  var initialArticle=articleFromUrl();
+  var targetLocked = initialArticle > 0;
+  var targetSettled = !targetLocked;
+  var holdInitialArticle = targetLocked;
+
+  if (targetLocked) {
+    window.__GR_LOCATING_TARGET = true;
+    window.__GR_TARGET_ARTICLE = initialArticle;
+  }
+
+  function unlockTarget(){
+    if (!targetLocked && targetSettled) return;
+    targetLocked = false;
+    targetSettled = true;
+    holdInitialArticle = false;
+    window.__GR_LOCATING_TARGET = false;
+  }
+
+  function writeArticleUrl(i,mode){
+    if(!mode) return;
+    // 目标文章定位期间，禁止任何将 URL 参数清空或覆盖的调用
+    if(targetLocked && !targetSettled && i !== initialArticle) return;
+    var url=new URL(window.location.href);
+    if(i>0) url.searchParams.set('article',String(i));
+    else url.searchParams.delete('article');
+    var next=url.pathname+(url.search||'')+url.hash;
+    var current=window.location.pathname+window.location.search+window.location.hash;
+    if(next===current) return;
+    if(mode==='push') window.history.pushState(window.history.state,'',next);
+    else window.history.replaceState(window.history.state,'',next);
+  }
+
+  var tocButton=document.getElementById('tocBtn');
+  var tocClose=document.getElementById('tocClose');
+  var tocSearch=document.getElementById('tocSearch');
+  var tocButtons=[].slice.call(toc.querySelectorAll('button.toc-row[data-i]'));
+  var tocGroups=[].slice.call(toc.querySelectorAll('.toc-group'));
+  var tocCount=document.getElementById('tocCount');
+  var tocEmpty=document.getElementById('tocEmpty');
+  var tocPreviewOpen=document.getElementById('tocPreviewOpen');
+  var selectedTocButton=null;
+
+  function selectToc(button,focusButton){
+    if(!button) return;
+    selectedTocButton=button;
+    tocButtons.forEach(function(b){
+      var active=b===button;
+      b.classList.toggle('is-current',active);
+      b.setAttribute('aria-pressed',active?'true':'false');
+    });
+    document.getElementById('tocPreviewNumber').textContent=('0'+button.getAttribute('data-i')).slice(-2);
+    document.getElementById('tocPreviewTitle').textContent=button.getAttribute('data-title')||'';
+    document.getElementById('tocPreviewJournal').textContent=button.getAttribute('data-journal')||'';
+    document.getElementById('tocPreviewDate').textContent=button.getAttribute('data-date')||'';
+    document.getElementById('tocPreviewSummary').textContent=button.getAttribute('data-lead')||'';
+    tocPreviewOpen.setAttribute('data-target-i',button.getAttribute('data-i'));
+    tocPreviewOpen.setAttribute('aria-label','阅读第 '+button.getAttribute('data-i')+' 篇：'+(button.getAttribute('data-title')||''));
+    if(focusButton) button.focus();
+  }
+
+  function filterToc(){
+    var terms=(tocSearch.value||'').trim().toLocaleLowerCase().split(' ').filter(Boolean);
+    var visible=0;
+    tocButtons.forEach(function(b){
+      var hay=(b.getAttribute('data-search')||'').toLocaleLowerCase();
+      var show=terms.every(function(term){return hay.indexOf(term)>=0});
+      b.parentNode.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    tocGroups.forEach(function(group){
+      var any=[].slice.call(group.querySelectorAll('li')).some(function(li){return li.style.display!=='none'});
+      group.style.display=any?'':'none';
+    });
+    tocCount.textContent=terms.length?('找到 '+visible+' 篇 / 共 '+tocButtons.length+' 篇'):('共 '+tocButtons.length+' 篇');
+    tocEmpty.hidden=visible>0;
+    var currentVisible=selectedTocButton && selectedTocButton.parentNode.style.display!=='none'?selectedTocButton:null;
+    var firstVisible=tocButtons.filter(function(b){return b.parentNode.style.display!=='none'})[0]||null;
+    selectToc(currentVisible||firstVisible,false);
+  }
+
+  function moveTocSelection(step){
+    var visible=tocButtons.filter(function(b){return b.parentNode.style.display!=='none'});
+    if(!visible.length) return;
+    var idx=visible.indexOf(selectedTocButton);
+    if(idx===-1) idx=0;
+    else idx=Math.max(0,Math.min(visible.length-1,idx+step));
+    selectToc(visible[idx],true);
+    visible[idx].scrollIntoView({block:'nearest'});
+  }
+
+  tocSearch.addEventListener('input',filterToc);
+  tocButtons.forEach(function(b){
+    b.addEventListener('mouseenter',function(){selectToc(b,false)});
+    b.addEventListener('focus',function(){selectToc(b,false)});
+    b.addEventListener('click',function(){
+      var target=parseInt(b.getAttribute('data-i'),10);
+      if(!target) return;
+      closeToc(false);
+      unlockTarget();
+      go(target);
+    });
+  });
+
+  // ---- 导航点 ----
+  var dotsArr=[];
+  for(var i=0;i<n;i++){
+    var d=document.createElement('i');
+    if(i===0) d.className='on';
+    (function(idx){
+      d.addEventListener('click',function(){
+        unlockTarget();
+        go(idx);
+      });
+    })(i);
+    dots.appendChild(d);
+    dotsArr.push(d);
+  }
+  var num=document.getElementById('num');
+
+  function mark(i,historyMode){
+    cur=i;
+    dotsArr.forEach(function(d,k){ d.className = k===i?'on':'' });
+    if(num) num.textContent = i===0 ? '封面' : i+' / '+(n-1);
+    writeArticleUrl(i,historyMode);
+  }
+
+  function go(i,options){
+    options=options||{};
+    if(!options.keepInitial && !targetLocked) holdInitialArticle=false;
+    i=Math.max(0,Math.min(n-1,i));
+    var isFlow = flow();
+    if(isFlow){
+      if(pages[i]){
+        pages[i].scrollIntoView({ behavior: options.behavior || 'auto', block: 'start' });
+      }
+    } else {
+      var far = Math.abs(i-cur) > 2;
+      var behavior=options.behavior||(far?'auto':'smooth');
+      var targetLeft = pages[i].offsetLeft - deck.offsetLeft;
+      deck.scrollTo({left: targetLeft, behavior: behavior});
+    }
+    mark(i,options.history===false?null:(options.history==='replace'?'replace':'push'));
+  }
+
+  var raf=false;
+  deck.addEventListener('scroll',function(){
+    if(targetLocked && !targetSettled){
+      return;
+    }
+    if(raf) return; raf=true;
+    requestAnimationFrame(function(){
+      raf=false;
+      if(targetLocked && !targetSettled) return;
+      var i=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));
+      if(i!==cur) mark(Math.max(0,Math.min(n-1,i)),'replace');
+    });
+  },{passive:true});
+
+  // 滚轮：页内可滚就先滚，滚到头再翻页
+  var acc=0, last=0, cool=0;
+  deck.addEventListener('wheel',function(e){
+    if(flow()) return;
+    if(Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // 横向手势交给原生
+    var dy = e.deltaY;
+    if(e.deltaMode===1) dy*=16; else if(e.deltaMode===2) dy*=deck.clientHeight;
+    if(!dy) return;
+
+    var pg=pages[cur];
+    var scrollable = pg.scrollHeight - pg.clientHeight > 2;
+    if(scrollable){
+      var atTop = pg.scrollTop <= 1;
+      var atBot = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 2;
+      if((dy>0 && !atBot) || (dy<0 && !atTop)){
+        e.preventDefault();
+        pg.scrollTop += dy;
+        acc=0;
+        return;
+      }
+      if(dy>0 && atBot) pg.scrollTop = pg.scrollHeight;
+      if(dy<0 && atTop) pg.scrollTop = 0;
+    }
+
+    e.preventDefault();
+    var now=Date.now();
+    if(now-last>260) acc=0;
+    last=now;
+    acc+=dy;
+    if(now<cool) return;
+    if(Math.abs(acc) < 55) return;
+    var dir = acc>0 ? 1 : -1;
+    acc=0; cool=now+320;
+    unlockTarget();
+    go(cur+dir);
+  },{passive:false});
+
+  function closeToc(restoreFocus){
+    toc.classList.remove('open');
+    toc.setAttribute('aria-hidden','true');
+    tocButton.setAttribute('aria-expanded','false');
+    if(restoreFocus!==false) tocButton.focus();
+  }
+  function openToc(){
+    tocSearch.value='';
+    filterToc();
+    var current=cur>0?tocButtons.filter(function(b){return parseInt(b.getAttribute('data-i'),10)===cur})[0]:null;
+    selectToc(current||tocButtons[0],false);
+    toc.classList.add('open');
+    toc.setAttribute('aria-hidden','false');
+    tocButton.setAttribute('aria-expanded','true');
+    window.requestAnimationFrame(function(){tocSearch.focus()});
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(toc.classList.contains('open')){
+      if(k==='Escape'){e.preventDefault();closeToc();return}
+      if(k==='ArrowDown'){e.preventDefault();moveTocSelection(1);return}
+      if(k==='ArrowUp'){e.preventDefault();moveTocSelection(-1);return}
+      return;
+    }
+    if(e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+    if(flow()) return;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){ e.preventDefault(); unlockTarget(); go(cur+1); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); unlockTarget(); go(cur-1); }
+    else if(k==='Home'){ e.preventDefault(); unlockTarget(); go(0); }
+    else if(k==='End'){ e.preventDefault(); unlockTarget(); go(n-1); }
+  });
+  tocButton.addEventListener('click',openToc);
+  tocClose.addEventListener('click',function(){closeToc()});
+  toc.addEventListener('click',function(e){if(e.target===toc) closeToc()});
+  tocPreviewOpen.addEventListener('click',function(){
+    var target=parseInt(tocPreviewOpen.getAttribute('data-target-i'),10);
+    if(!target) return;
+    closeToc(false);
+    unlockTarget();
+    if(flow()){ document.documentElement.classList.remove('flow'); syncViewBtn(); }
+    go(target);
+  });
+  toc.addEventListener('keydown',function(e){
+    if(e.key!=='Tab') return;
+    var focusable=[].slice.call(toc.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),[tabindex="0"]')).filter(function(el){return el.offsetParent!==null});
+    if(!focusable.length) return;
+    var first=focusable[0], lastEl=focusable[focusable.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); lastEl.focus(); }
+    else if(!e.shiftKey && document.activeElement===lastEl){ e.preventDefault(); first.focus(); }
+  });
+
+  var viewBtn=document.getElementById('viewBtn');
+  function syncViewBtn(){ viewBtn.textContent = flow() ? '展页' : '连读'; }
+  viewBtn.addEventListener('click',function(){
+    var on=document.documentElement.classList.toggle('flow');
+    syncViewBtn();
+    if(on){
+      // 切换到连读（纵向）模式：将视口平滑滚动到当前文章页首
+      if(pages[cur]){
+        setTimeout(function(){
+          pages[cur].scrollIntoView({ behavior: 'auto', block: 'start' });
+        }, 30);
+      }
+    } else {
+      // 切换回展页（横向）模式：恢复横向定位
+      window.scrollTo(0,0);
+      deck.scrollLeft = pages[cur].offsetLeft - deck.offsetLeft;
+      mark(cur, 'replace');
+    }
+  });
+  syncViewBtn();
+
+  // ---- 缩放：Ctrl/⌘ + 滚轮，或顶栏 − / + ----
+  var ZKEY='gr_zoom', zLab=document.getElementById('zoomLab');
+  var z=parseFloat(localStorage.getItem(ZKEY)||'1');
+  if(!(z>=0.6 && z<=2)) z=1;
+
+  var sheets = [].slice.call(document.querySelectorAll('.page .sheet'));
+  function fitAll(){
+    var isFlow = document.documentElement.classList.contains('flow');
+    var isMobile = window.innerWidth <= 820;
+    for(var k=0;k<sheets.length;k++){
+      var sh=sheets[k], pg=sh.parentNode;
+      sh.style.zoom = z;
+      sh.removeAttribute('data-fit');
+      if(isFlow || isMobile){
+        pg.scrollTop = 0;
+        continue;
+      }
+      if(pg.scrollHeight - pg.clientHeight > 2){
+        sh.setAttribute('data-fit', '1');
+        if(pg.scrollHeight - pg.clientHeight > 2){
+          sh.setAttribute('data-fit', '2');
+        }
+      }
+      pg.scrollTop = 0;
+    }
+  }
+
+  function setZoom(v, quiet){
+    z = Math.max(0.6, Math.min(2, Math.round(v*100)/100));
+    document.documentElement.style.setProperty('--z', z);
+    zLab.textContent = Math.round(z*100)+'%';
+    try{ localStorage.setItem(ZKEY, z); }catch(e){}
+    fitAll();
+    if(!quiet){
+      requestAnimationFrame(function(){ realign(true) });
+      setTimeout(function(){ realign(true) }, 160);
+    }
+  }
+  setZoom(z, true);
+
+  document.getElementById('zoomIn').addEventListener('click', function(){ setZoom(z+0.1); });
+  document.getElementById('zoomOut').addEventListener('click', function(){ setZoom(z-0.1); });
+  zLab.addEventListener('click', function(){ setZoom(1); });
+
+  window.addEventListener('wheel', function(e){
+    if(!(e.ctrlKey||e.metaKey)) return;
+    e.preventDefault();
+    setZoom(z - e.deltaY*0.0015);
+  }, {passive:false});
+
+  document.addEventListener('keydown', function(e){
+    if(!(e.ctrlKey||e.metaKey)) return;
+    if(e.key==='=' || e.key==='+'){ e.preventDefault(); setZoom(z+0.1); }
+    else if(e.key==='-'){ e.preventDefault(); setZoom(z-0.1); }
+    else if(e.key==='0'){ e.preventDefault(); setZoom(1); }
+  });
+
+  var touched=false;
+  ['wheel','keydown','pointerdown','touchstart'].forEach(function(t){
+    window.addEventListener(t, function(){
+      if (targetSettled) {
+        touched=true;
+        holdInitialArticle=false;
+      }
+    }, {passive:true, once:true});
+  });
+
+  function realign(force){
+    if(targetLocked && !targetSettled){
+      var target=initialArticle;
+      if(!flow() && pages[target]){
+        deck.scrollLeft = pages[target].offsetLeft - deck.offsetLeft;
+      }
+      if(pages[target]) pages[target].scrollTop = 0;
+      mark(target, 'replace');
+      return;
+    }
+    if(touched && !force) return;
+    var i=holdInitialArticle && !touched ? initialArticle :
+      Math.max(0, Math.min(n-1, Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth))));
+    deck.scrollLeft = i*deck.clientWidth;
+    if(pages[i]) pages[i].scrollTop = 0;
+    mark(i,'replace');
+  }
+
+  var rzTimer=null;
+  window.addEventListener('resize', function(){
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(function(){ fitAll(); realign(true); }, 200);
+  });
+
+  // ---- 核心修复：文章目标直达精确定位引擎 ----
+  function applyTargetArticle(smooth){
+    if(!targetLocked || initialArticle <= 0 || initialArticle >= n) return;
+    cur = initialArticle;
+    if(dotsArr[initialArticle]){
+      dotsArr.forEach(function(d,k){ d.className = k===initialArticle?'on':''; });
+    }
+    if(num){
+      num.textContent = initialArticle+' / '+(n-1);
+    }
+    if(flow()){
+      if(pages[initialArticle]){
+        pages[initialArticle].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      }
+    } else {
+      if(pages[initialArticle]){
+        var targetLeft = pages[initialArticle].offsetLeft - deck.offsetLeft;
+        deck.scrollLeft = targetLeft;
+      }
+    }
+    writeArticleUrl(initialArticle, 'replace');
+  }
+
+  // 1. 脚本执行时刻立即执行首次同步定位（此时 DOM 已就绪，无需等待所有大图异步加载完成）
+  if(targetLocked){
+    applyTargetArticle(false);
+  }
+
+  // 2. DOMContentLoaded 时刻再次校准
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){
+      if(targetLocked) applyTargetArticle(false);
+    }, {once:true});
+  }
+
+  // 3. window load 时刻结合 fitAll 缩排再次校准，并进入安全锁定解除流程
+  window.addEventListener('load', function(){
+    fitAll();
+    if(targetLocked){
+      applyTargetArticle(false);
+      // 分段再次校验，防止延迟字体或异步图片撑开导致微量偏移
+      [60, 180, 400, 750].forEach(function(t){
+        setTimeout(function(){
+          if(targetLocked) applyTargetArticle(false);
+        }, t);
+      });
+      // 900ms 后解除初始化锁定，转入日常交互监听
+      setTimeout(function(){
+        targetSettled = true;
+        targetLocked = false;
+        window.__GR_LOCATING_TARGET = false;
+      }, 900);
+    }
+    requestAnimationFrame(realign);
+    [120, 320, 700].forEach(function(t){ setTimeout(realign, t); });
+    setTimeout(fitAll, 400);
+  });
+
+  window.addEventListener('popstate',function(){
+    unlockTarget();
+    go(articleFromUrl(),{history:false,behavior:'auto'});
+  });
+})();
+</script>
+<script src="../assets/library-store.js"></script>
+<script src="../assets/library-issue.js"></script>
+<script src="../assets/radar-terms.js"></script>
+<script src="../assets/reading-progress.js"></script>
+<script src="../assets/related-articles.js"></script>
+<script src="../assets/site-nav.js"></script>
+</body>
+</html>
