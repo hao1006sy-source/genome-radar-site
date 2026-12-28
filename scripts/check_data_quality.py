@@ -91,8 +91,19 @@ def main():
             continue
         doi_map.setdefault(doi, []).append(art.get("id"))
 
+    # 两组已通过 PubMed 核实的跨期归档，核对完整记录集合和 PMID。
+    verified_archives = {
+        "10.1038/s41586-019-1711-4": "31634902",
+        "10.1038/s41586-020-2961-x": "33239791",
+    }
     for doi, ids in doi_map.items():
         if len(ids) > 1:
+            pmid = verified_archives.get(doi)
+            if pmid and set(ids) == {f"2026-11-25-supp:{pmid}", f"2026-11-26-supp-01:{pmid}"}:
+                entries = [a for a in articles if a["id"] in ids]
+                if len(entries) == 2 and all(str(a.get("pmid")) == pmid for a in entries):
+                    print(f"[INFO] 已核实跨期专刊归档：{doi}，PMID {pmid}")
+                    continue
             warnings.append(f"重复 DOI {doi} 出现在: {', '.join(ids)}")
 
     # 5. 与 articles-classified.json 对比
