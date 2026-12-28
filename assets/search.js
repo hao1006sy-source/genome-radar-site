@@ -44,7 +44,7 @@
         tags.appendChild(element('span', 'card-tag', t));
       }
     });
-    var foot=element('p','card-issue',(item.issue||'期次未标注')+' · '+(item.publication_date||'发表日期未标注'));
+    var foot=element('p','card-issue',(item.issue||'期次未标注')+' · '+(item.publication_date||'发表日期未标注')+(item.review_status==='pending'?' · 分类待复核':''));
     var go=element('span','card-arrow');go.appendChild(arrow());go.setAttribute('aria-hidden','true');
     link.appendChild(meta);link.appendChild(h);link.appendChild(en);link.appendChild(lead);link.appendChild(tags);link.appendChild(foot);link.appendChild(go);if(window.GenomeRadarTerms&&window.GenomeRadarTerms.matchesArticle(item)){link.appendChild(element('span','radar-hit','关注词命中'))}return link
   }

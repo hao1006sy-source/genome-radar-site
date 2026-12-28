@@ -79,7 +79,7 @@
           link.href = '../../' + path.replace(/^\/+/, '');
           link.textContent = article.title_zh || article.title_en || article.doi || '查看文献';
           var meta = document.createElement('small');
-          meta.textContent = [article.journal, article.primary_species, article.primary_topic].filter(Boolean).join(' · ');
+          meta.textContent = [article.journal, article.primary_species, article.review_status === "pending" ? "分类待复核" : article.primary_topic].filter(Boolean).join(' · ');
           li.append(link, meta);
           ol.appendChild(li);
         });

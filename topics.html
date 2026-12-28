@@ -105,16 +105,16 @@ document.addEventListener('DOMContentLoaded', function () {
       
       // 更新顶部全局指标
       document.getElementById('stat-topics-count').textContent = GenomeRadarTopics.TOPICS.length;
-      document.getElementById('stat-articles-count').textContent = articles.length;
+      document.getElementById('stat-articles-count').textContent = articles.filter(function (a) { return a.review_status !== 'pending'; }).length;
       
-      var latestArticle = articles.find(function(a){ return a.issue === agg.latestIssue; });
+      var latestArticle = articles.find(function(a){ return a.issue === agg.latestIssue && a.review_status !== "pending"; });
       if (latestArticle) {
         document.getElementById('stat-latest-week').textContent = latestArticle.issue_week || agg.latestIssue;
         document.getElementById('stat-latest-date').textContent = agg.latestIssue + ' 归档发布';
       }
 
       // 计算本期新增在各专题的总去重文章
-      var latestNewArticles = articles.filter(function (a) { return a.issue === agg.latestIssue; });
+      var latestNewArticles = articles.filter(function (a) { return a.issue === agg.latestIssue && a.review_status !== "pending"; });
       document.getElementById('stat-latest-new').textContent = '+' + latestNewArticles.length;
 
       // 渲染卡片网格

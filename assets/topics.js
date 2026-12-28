@@ -140,7 +140,7 @@
       state.milestones = results[1] || [];
       state.repPapers = results[2] || [];
 
-      state.allArticles = searchData.articles || [];
+      state.allArticles = (searchData.articles || []).filter(function (a) { return a.review_status !== "pending"; });
       state.topicMap = window.GenomeRadarTopics.aggregateTopics(state.allArticles);
 
       renderAll();

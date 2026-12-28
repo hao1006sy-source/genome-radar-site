@@ -550,6 +550,7 @@
     });
 
     safeArticles.forEach(function (article) {
+      if (article.review_status === "pending") return;
       var pTopic = article.primary_topic ? normalizeTopicId(article.primary_topic) : null;
       var sTopics = Array.isArray(article.secondary_topics) ? article.secondary_topics.map(normalizeTopicId) : [];
 
