@@ -1492,7 +1492,7 @@
       "title_zh": "解析小麦—偃麦草外源染色质渐渗的遗传偏好",
       "title_en": "Uncovering the inheritance patterns of alien chromatin introgression: large-scale development and genetic dissection of wheat-Thinopyrum germplasms.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-12",
       "research_direction": [
         "变异与关联",
         "组装与注释"
@@ -1538,7 +1538,8 @@
       "classification_reason": "从头组装并高质量注释小麦 (Triticum aestivum)染色体级基因组，为功能解析与育种提供基准序列资源。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-20:43200607",
@@ -1661,7 +1662,7 @@
       "title_zh": "构建5K液相捕获芯片支撑梨多性状基因组选择",
       "title_en": "Development of a 5K liquid-phase capture trait-associated SNP chip for multi-trait genomic selection in pear (Pyrus).",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-12",
       "research_direction": [
         "方法与工具",
         "变异与关联"
@@ -1706,7 +1707,8 @@
       "classification_reason": "精细验证梨 (Pyrus spp.)目标候选基因的生化活性与重要农艺表型调控功能。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-20:43194471",
@@ -2504,7 +2506,7 @@
       "title_zh": "异源六倍体起源伴随 Hilliella 属分化",
       "title_en": "Ancient polyploidy accompanies the divergence of a herbaceous genus (Hilliella, Brassicaceae) in the East Asian evergreen broad-leaved forests.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-12",
       "research_direction": [
         "组装与注释",
         "进化与比较"
@@ -2550,7 +2552,8 @@
       "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-13:43171312",
@@ -2950,7 +2953,7 @@
       "title_zh": "构建跨物种转座子分类基准框架 PanTEon",
       "title_en": "PanTEon: a cross-kingdom framework to guide the design of transposable element classifiers.",
       "journal": "Nucleic Acids Res",
-      "publication_date": null,
+      "publication_date": "2026-11-23",
       "research_direction": [
         "方法与工具",
         "组装与注释"
@@ -2996,7 +2999,8 @@
       "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-13:43145721",
@@ -3792,7 +3796,7 @@
       "title_zh": "器官背景主导葡萄跨器官细胞身份",
       "title_en": "Organ context dominates cell identity across a multi-organ single-cell atlas of grapevine.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-12",
       "research_direction": [
         "单细胞与空间",
         "进化与比较"
@@ -3837,7 +3841,8 @@
       "classification_reason": "深入解析调控葡萄 (Vitis vinifera)重要器官形态建成与发育相变时序的核心分子调控级联通路。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-06:43136251",
@@ -4185,7 +4190,7 @@
       "title_zh": "从豇豆和大豆基因组中挖掘短增强子序列提升卡尔文循环基因表达",
       "title_en": "Short enhancer sequences from cowpea and soybean increase expression of Calvin cycle genes.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-12",
       "research_direction": [
         "方法与工具",
         "表观与调控"
@@ -4230,7 +4235,8 @@
       "classification_reason": "精细验证大豆 (Glycine max)目标候选基因的生化活性与重要农艺表型调控功能。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-06:43116680",
@@ -4241,7 +4247,7 @@
       "title_zh": "免扩增 Cas13a 平台直接检测植物类病毒",
       "title_en": "Amplification-free CRISPR/Cas13a-based viroid detection in RNA extracts from infected plants.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-12",
       "research_direction": [
         "方法与工具"
       ],
@@ -4284,7 +4290,8 @@
       "classification_reason": "应用 CRISPR/Cas 基因组定向编辑技术精准敲除计算生物学/多植物通用 (Computational/Multi-species)关键位点，实现目标性状解耦与创制。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-06:43122768",
@@ -4405,7 +4412,7 @@
       "title_zh": "构建玉米叶片发育期甘油脂图谱并上线浏览工具",
       "title_en": "Zea Lip: an atlas of glycerolipid profiles across leaf development in maize.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-12",
       "research_direction": [
         "方法与工具",
         "进化与比较"
@@ -4450,7 +4457,8 @@
       "classification_reason": "深入解析调控玉米 (Zea mays)重要器官形态建成与发育相变时序的核心分子调控级联通路。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-12-06:43104595",
@@ -4517,7 +4525,7 @@
       "title_zh": "重建拟南芥减数分裂端粒花束形成的核极性通路",
       "title_en": "Building the meiotic bouquet: A nuclear polarity pathway in Arabidopsis.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-11",
       "research_direction": [
         "进化与比较",
         "方法与工具"
@@ -4562,7 +4570,8 @@
       "classification_reason": "深入解析调控拟南芥 (Arabidopsis thaliana)重要器官形态建成与发育相变时序的核心分子调控级联通路。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-29:43099931",
@@ -4630,7 +4639,7 @@
       "title_zh": "整合单核转录组与QTL定位解析甘蔗糖积累的细胞类型特异调控",
       "title_en": "Integrating snRNA-seq, QTL mapping, and eQTL analyses identifies cell-type-specific transcriptional regulators of sugar accumulation in sugarcane.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-11",
       "research_direction": [
         "单细胞与空间",
         "变异与关联"
@@ -4676,7 +4685,8 @@
       "classification_confidence": "high",
       "classification_version": "v2.2",
       "review_status": "verified",
-      "classification_evidence": "甘蔗高糖茎秆的薄壁细胞在转录层面提前关闭糖酵解与磷酸戊糖途径，指向蔗糖滞留。"
+      "classification_evidence": "甘蔗高糖茎秆的薄壁细胞在转录层面提前关闭糖酵解与磷酸戊糖途径，指向蔗糖滞留。",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-29:43073672",
@@ -4801,7 +4811,7 @@
       "title_zh": "鉴定 OsCAX4 并解析其盐胁迫下离子稳态调控",
       "title_en": "The cation/H+ exchanger OsCAX4 enhances salt tolerance and grain yield via OsSOS2-dependent regulation in rice.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-11",
       "research_direction": [
         "变异与关联",
         "方法与工具"
@@ -4846,7 +4856,8 @@
       "classification_reason": "阐明计算生物学/多植物通用 (Computational/Multi-species)逆境信号感知与免疫激活的核心调控模块，解析关键靶蛋白调控抗逆的分子机理。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-29:43094052",
@@ -5131,7 +5142,7 @@
       "title_zh": "敲除 lncWOX5 加速杨树不定根形成",
       "title_en": "The long non-coding RNA lncWOX5 modulates auxin-responsive adventitious root formation in poplar.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-11",
       "research_direction": [
         "表观与调控"
       ],
@@ -5174,7 +5185,8 @@
       "classification_reason": "精细验证杨树 (Populus spp.)目标候选基因的生化活性与重要农艺表型调控功能。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-29:43063008",
@@ -5405,7 +5417,7 @@
       "title_zh": "鉴定 CgADC 连接 S-RNase 与花粉管活性氧响应",
       "title_en": "S-RNase activates arginine decarboxylase to modulate redox responses during self-incompatibility in pummelo.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-11",
       "research_direction": [
         "进化与比较"
       ],
@@ -5448,7 +5460,8 @@
       "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-29:43053685",
@@ -5513,7 +5526,7 @@
       "title_zh": "揭示赤霉素经 miR396-GRF-GIF 正反馈环调控梨果个",
       "title_en": "A novel positive feedback loop comprising miR396-GRF-GIF modulates pear fruit size by upregulating CYP82D1 and chitinase-like genes.",
       "journal": "Plant J",
-      "publication_date": null,
+      "publication_date": "2026-11",
       "research_direction": [
         "表观与调控"
       ],
@@ -5556,7 +5569,8 @@
       "classification_reason": "精细验证梨 (Pyrus spp.)目标候选基因的生化活性与重要农艺表型调控功能。",
       "classification_confidence": "high",
       "classification_version": "v2.2",
-      "review_status": "verified"
+      "review_status": "verified",
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-29:43059163",
@@ -5757,7 +5771,7 @@
       "title_zh": "发布四倍体短芒大麦染色体级基因组并解析其盐碱适应",
       "title_en": "The genome of tetraploid Hordeum brevisubulatum underpins its evolution and saline-alkali adaptation.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "组装与注释",
         "进化与比较"
@@ -5829,7 +5843,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-22:43036943",
@@ -6358,7 +6373,7 @@
       "title_zh": "解析玉米转录组与翻译组的遗传解耦",
       "title_en": "Genetic control of translational elongation decouples transcriptome and translatome in maize.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "变异与关联",
         "表观与调控"
@@ -6412,7 +6427,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-22:43062106",
@@ -6423,7 +6439,7 @@
       "title_zh": "定位玉米籽粒脱水三类性状的稳定位点与候选基因",
       "title_en": "Genetic dissection of kernel dehydration traits in maize using a recombinant inbred line population: key loci and candidate genes.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "变异与关联",
         "方法与工具"
@@ -6475,7 +6491,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-22:43059150",
@@ -6895,7 +6912,7 @@
       "title_zh": "优化四倍体马铃薯CRISPR-Cas9完全敲除流程",
       "title_en": "Optimized methodology for CRISPR-Cas9-mediated gene knockout in tetraploid potato: targeting StBEL5 as a case study.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "方法与工具"
       ],
@@ -6975,7 +6992,8 @@
       "gene_families": [],
       "gene_evidence": [
         "论文标题或摘要提及 StBEL5"
-      ]
+      ],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-22:43017807",
@@ -6986,7 +7004,7 @@
       "title_zh": "鉴定茶树病原诱导UGT基因座调控灰枯病抗性",
       "title_en": "A pathogen-induced UGT genomic locus contributes to sinapic acid glycosylation and gray blight resistance in tea plant.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "变异与关联",
         "表观与调控"
@@ -7043,7 +7061,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-22:43023394",
@@ -7625,7 +7644,7 @@
       "title_zh": "解析杂交与基因组剂量对多年生饲用玉米营养体长势的贡献",
       "title_en": "Deciphering the contributions of hybridization and genome dosage to vegetative vigor in perennial forage maize.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "进化与比较",
         "表观与调控"
@@ -7677,7 +7696,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-15:43026182",
@@ -7898,7 +7918,7 @@
       "title_zh": "单核转录组解析玉米叶舌起始与伸出的转录程序",
       "title_en": "Single-nucleus transcriptomics reveals transcriptional dynamics underlying maize ligule development.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "单细胞与空间"
       ],
@@ -7962,7 +7982,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-15:43034289",
@@ -7973,7 +7994,7 @@
       "title_zh": "构建14种禾草衰老转录组图谱，揭示地下库氮循环网络分化",
       "title_en": "A transcriptomic atlas of grass senescence reveals divergent underground sink networks promote nitrogen recycling in perennials.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控"
       ],
@@ -8034,7 +8055,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-15:42984258",
@@ -8713,7 +8735,7 @@
       "title_zh": "端粒到端粒组装揭示秤锤树着丝粒景观与演化困境",
       "title_en": "Telomere-to-telomere genome assembly of the endangered Jacktree (Sinojackia xylocarpa Hu) reveals its centromeric landscape and evolutionary dilemma as a small population.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "组装与注释",
         "进化与比较"
@@ -8781,7 +8803,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42983985",
@@ -8792,7 +8815,7 @@
       "title_zh": "组装两个近完整基因组揭示枇杷芽变果肉色泽差异机制",
       "title_en": "Two nearly complete genomes reveal the molecular mechanism underlying the significant fruit quality differences caused by bud sport between yellow and white-fleshed loquat (Eriobotrya japonica L.).",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "组装与注释",
         "变异与关联"
@@ -8844,7 +8867,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42960406",
@@ -8918,7 +8942,7 @@
       "title_zh": "鉴定 PtoRLK609 等位变异调控毛白杨木质部适应",
       "title_en": "Allelic tuning of PtoRLK609 kinase activity shapes adaptive xylem remodeling in Populus tomentosa.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "变异与关联",
         "进化与比较"
@@ -8970,7 +8994,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42958909",
@@ -8981,7 +9006,7 @@
       "title_zh": "克隆SDEF基因并解析其增强水稻种子休眠的等位变异",
       "title_en": "Natural variation in the evolutionarily conserved F-box gene SDEF promotes seed dormancy in rice.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "变异与关联",
         "进化与比较"
@@ -9042,7 +9067,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42984240",
@@ -9053,7 +9079,7 @@
       "title_zh": "异孢石松类异域成种并跨越古气候波动存续",
       "title_en": "Population genomics of heterosporous lycophytes: allopatric speciation and historical persistence through paleoclimatic fluctuations.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "进化与比较",
         "变异与关联"
@@ -9107,7 +9133,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42960433",
@@ -9191,7 +9218,7 @@
       "title_zh": "构建铁皮石斛单细胞图谱并解析WRKY33-HSP81防御模块",
       "title_en": "Single-cell transcriptome atlas reveals a WRKY33-HSP81 regulatory module that orchestrates phenylpropanoid-mediated defense against Sclerotium rolfsii in Dendrobium officinale.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "单细胞与空间",
         "表观与调控"
@@ -9252,7 +9279,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42963991",
@@ -9263,7 +9291,7 @@
       "title_zh": "SR45 缺失重塑拟南芥组织依赖的可变多聚腺苷酸化",
       "title_en": "Loss of splicing factor SR45 reshapes tissue-dependent alternative polyadenylation landscapes and transcriptome responses to salt in Arabidopsis.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控",
         "方法与工具"
@@ -9322,7 +9350,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42987176",
@@ -9333,7 +9362,7 @@
       "title_zh": "用优化先导编辑在番茄中重建并叠加抗病等位基因",
       "title_en": "Precision recreation and multiplex stacking of disease-resistance alleles in tomato using optimized prime editing.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "方法与工具",
         "变异与关联"
@@ -9385,7 +9414,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42951926",
@@ -9530,7 +9560,7 @@
       "title_zh": "用多基因组比对流程识别移动RNA并质疑既有注释",
       "title_en": "mobileRNA: an integrative, automated tool for accurate identification of mobile RNA molecules based on multiple genome mapping.",
       "journal": "Nucleic Acids Res",
-      "publication_date": "",
+      "publication_date": "2026-10-24",
       "research_direction": [
         "方法与工具"
       ],
@@ -9583,7 +9613,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42958684",
@@ -9594,7 +9625,7 @@
       "title_zh": "利用茎再生能力建立紫花苜蓿高效遗传转化体系",
       "title_en": "An efficient gene delivery method utilizing the regenerative capacity of alfalfa (Medicago sativa).",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "方法与工具"
       ],
@@ -9657,7 +9688,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-08:42987919",
@@ -9901,7 +9933,7 @@
       "title_zh": "鉴定 GmRVE8a 为大豆花期与熟期负调控因子",
       "title_en": "GmRVE8a, a circadian clock-associated gene, negatively regulates flowering and maturity in soybean.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "变异与关联",
         "表观与调控"
@@ -9989,7 +10021,8 @@
       ],
       "gene_evidence": [
         "文中明确涉及 GmRVE8a (大豆节律相关转录因子 GmRVE8a) 功能解析"
-      ]
+      ],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42945956",
@@ -10367,7 +10400,7 @@
       "title_zh": "PDS5A 限制 SYN4 依赖的染色质远程接触",
       "title_en": "PDS5A restricts SYN4-dependent long-range chromatin contacts to shape TAD-like chromatin architecture in Arabidopsis.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控",
         "组装与注释"
@@ -10426,7 +10459,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42933868",
@@ -10437,7 +10471,7 @@
       "title_zh": "绘制水稻胚乳单细胞与空间转录组图谱",
       "title_en": "Single-nucleus and spatial transcriptomics reveal dynamic cell differentiation and storage product accumulation in rice endosperm.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "单细胞与空间",
         "表观与调控"
@@ -10510,7 +10544,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42935097",
@@ -10586,7 +10621,7 @@
       "title_zh": "整合SNP与结构变异图谱解析水稻低温发芽遗传结构",
       "title_en": "Genetic architecture of low-temperature germinability in rice revealed by integrated maps of SNPs and structural variation.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "变异与关联",
         "泛基因组"
@@ -10648,7 +10683,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42969342",
@@ -10659,7 +10695,7 @@
       "title_zh": "整合QTL与GWAS解析玉米气孔密度与大小的多基因基础",
       "title_en": "Multi-locus genetic basis of stomatal density and size in maize revealed by integrated QTL and GWAS.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-11",
       "research_direction": [
         "变异与关联"
       ],
@@ -10725,7 +10761,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42947650",
@@ -10736,7 +10773,7 @@
       "title_zh": "定位 BraHDAC1 启动子变异调控白菜耐热",
       "title_en": "Promoter variation in BraHDAC1 modulates stomatal regulation and thermotolerance in Brassica rapa.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "变异与关联",
         "表观与调控"
@@ -10790,7 +10827,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42944616",
@@ -11025,7 +11063,7 @@
       "title_zh": "鉴定 FtMYB32-FtCES18 模块调控苦荞抗立枯病",
       "title_en": "Natural variation in a FtMYB32-FtCES18 module drives Rhizoctonia solani resistance by reprogramming jasmonate and flavonoid metabolism in Tartary buckwheat.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "变异与关联",
         "进化与比较"
@@ -11086,7 +11124,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42952239",
@@ -11160,7 +11199,7 @@
       "title_zh": "重构玉米组织培养提升农杆菌转化效率",
       "title_en": "Reconstructing tissue culture to improve Agrobacterium-mediated transformation of maize.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "方法与工具"
       ],
@@ -11222,7 +11261,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42960660",
@@ -11233,7 +11273,7 @@
       "title_zh": "编辑 SbSTP20 提升高粱籽粒蛋白与铁锌",
       "title_en": "Sorghum grain biofortification by SbSTP20-mediated hexose influx and sub-aleurone thickening.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "变异与关联"
       ],
@@ -11308,7 +11348,8 @@
       "gene_evidence": [
         "论文标题或摘要提及 SbSTP20",
         "论文标题或摘要提及 SbSTP20-mediated"
-      ]
+      ],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-01:42973439",
@@ -11403,7 +11444,7 @@
       "title_zh": "鉴定 GmGRF5a 正向调控大豆种子蛋白积累",
       "title_en": "A homolog of growth regulating factor targets protein synthesis genes to regulate seed protein accumulation in soybean.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控"
       ],
@@ -11469,7 +11510,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42918899",
@@ -11891,7 +11933,7 @@
       "title_zh": "基因组结构决定菊科 5S rDNA 的均质化效率",
       "title_en": "Genome architecture modulates 35S and 5S rDNA homogenization in Asteraceae.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "进化与比较",
         "组装与注释"
@@ -11943,7 +11985,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42906138",
@@ -11954,7 +11997,7 @@
       "title_zh": "重建籼稻近2500年地理扩散与环境适应",
       "title_en": "Recent geographic dispersal and environmental adaptation of indica rice.",
       "journal": "Mol Biol Evol",
-      "publication_date": "",
+      "publication_date": "2026-11-03",
       "research_direction": [
         "变异与关联",
         "进化与比较"
@@ -12008,7 +12051,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42913095",
@@ -12019,7 +12063,7 @@
       "title_zh": "区分茶树基因体甲基化与甲基化谷的转录与调控角色",
       "title_en": "Conserved DNA methylation architectures are associated with transcriptional robustness and regulatory plasticity in the woody perennial tea plant.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控",
         "进化与比较"
@@ -12087,7 +12131,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42913476",
@@ -12098,7 +12143,7 @@
       "title_zh": "时空转录组解析荔枝落果分区调控并锁定 LcERF61",
       "title_en": "Spatiotemporal transcriptomics of litchi fruitlet abscission reveals a compartmentalized regulatory network and identifies LcERF61 as a key regulator.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "单细胞与空间",
         "方法与工具"
@@ -12150,7 +12195,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42913484",
@@ -12161,7 +12207,7 @@
       "title_zh": "鉴定 MITE 插入生成 CwIRT1 增强子",
       "title_en": "MITE insertions generate enhancers for iron transporter CwIRT1 activation in citrus.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "变异与关联",
         "表观与调控"
@@ -12226,7 +12272,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42888468",
@@ -12498,7 +12545,7 @@
       "title_zh": "揭示同源四倍体乌菜BcMAM1启动子CHH去甲基化增强耐寒性",
       "title_en": "CHH demethylation of the BcMAM1 promoter contributes to cold tolerance in autotetraploid wucai (Brassica campestris L.).",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控",
         "进化与比较"
@@ -12552,7 +12599,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42894400",
@@ -12563,7 +12611,7 @@
       "title_zh": "揭示植物细胞器DNA聚合酶以赖氨酸保障8-oxodG旁路保真",
       "title_en": "Convergent evolution of an oxidative damage tolerance mechanism preserves replication fidelity in plant organellar DNA polymerases.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "进化与比较",
         "方法与工具"
@@ -12617,7 +12665,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42920208",
@@ -12778,7 +12827,7 @@
       "title_zh": "鉴定SDG26以H3K36me3整合依赖与非依赖ABA的低温响应",
       "title_en": "SDG26 integrates ABA-dependent and ABA-independent pathways to regulate cold stress responses in Arabidopsis via chromatin modification.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "表观与调控",
         "进化与比较"
@@ -12833,7 +12882,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-25:42895217",
@@ -12927,7 +12977,7 @@
       "title_zh": "解析大麦重组格局：甲基化与结构变异塑造交换热点与冷点",
       "title_en": "The role of methylation and structural variants in shaping the recombination landscape of barley.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "变异与关联",
         "表观与调控"
@@ -12981,7 +13031,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-19:42878336",
@@ -13202,7 +13253,7 @@
       "title_zh": "组装三种灰木基因组，揭示多倍化与调控分化塑造表皮毛和花序形态",
       "title_en": "Genomic insights into trichome and inflorescence evolution of the palaeopolyploid tree genus Greyia.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "组装与注释",
         "进化与比较"
@@ -13257,7 +13308,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-19:kiwifruit",
@@ -13268,7 +13320,7 @@
       "title_zh": "揭示猕猴桃窄域种与广布种在人口约束下的重复适应",
       "title_en": "Repeated genetic adaptation under demographic limits in kiwifruit.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "变异与关联",
         "进化与比较"
@@ -13320,7 +13372,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-19:wheat-landrace",
@@ -13460,7 +13513,7 @@
       "title_zh": "全基因组加倍重塑紫花苜蓿基因-miRNA调控网络并提升耐盐性",
       "title_en": "Whole-genome duplication reshapes gene-microRNA regulatory networks underlying improved salt stress tolerance in Medicago sativa.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控",
         "进化与比较"
@@ -13512,7 +13565,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-19:brapa-bias",
@@ -13523,7 +13577,7 @@
       "title_zh": "揭示甘蓝型油菜亚基因组表达偏倚随品种、组织与发育动态变化",
       "title_en": "The degree and direction of subgenome expression bias in Brassica napus vary between cultivars, tissues and developmental stages.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "表观与调控",
         "进化与比较"
@@ -13579,7 +13633,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-19:42850239",
@@ -13880,7 +13935,7 @@
       "title_zh": "建立瞬时表达快速评估PPR编辑因子脱靶",
       "title_en": "A rapid and efficient in planta assay for assessment of RNA editing factor performance.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "方法与工具",
         "表观与调控"
@@ -13938,7 +13993,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-19:42869437",
@@ -13949,7 +14005,7 @@
       "title_zh": "用高光谱表型组与关联分析定位花生光合基因",
       "title_en": "Identification of photosynthesis-related genes in peanut (Arachis hypogaea L.) by hyperspectral phenomics, GWAS, and RNA-seq.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "方法与工具",
         "变异与关联"
@@ -14017,7 +14073,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-19:42864397",
@@ -14222,7 +14279,7 @@
       "title_zh": "敲除 TFL1 在季节性开花草莓中重现 perpetual flowering",
       "title_en": "CRISPR editing of TERMINAL FLOWER 1 recapitulates perpetual flowering in strawberry, mimicking repression by the PERPETUAL FLOWERING locus.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "方法与工具",
         "表观与调控"
@@ -14283,7 +14340,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42850882",
@@ -14422,7 +14480,7 @@
       "title_zh": "以单核与空间转录组解析线粒体胁迫信号的细胞与空间架构",
       "title_en": "Spatial and single-nucleus transcriptomic profiling reveal polarity and intracellular responses to mitochondrial dysfunction.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-05",
       "research_direction": [
         "单细胞与空间",
         "表观与调控"
@@ -14488,7 +14546,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42844811",
@@ -14589,7 +14648,7 @@
       "title_zh": "鉴定 IAMH2 3' UTR 结构变异调控拟南芥下胚轴伸长",
       "title_en": "Structural variation in the IAMH2 3' UTR underlies hypocotyl elongation during light adaptation in Arabidopsis thaliana.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "变异与关联",
         "表观与调控"
@@ -14648,7 +14707,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42834558",
@@ -14722,7 +14782,7 @@
       "title_zh": "鉴定PagERF173协调杨树根系硝酸盐吸收与同化",
       "title_en": "PagERF173 regulates nitrate uptake and assimilation in poplar roots.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "变异与关联",
         "方法与工具"
@@ -14790,7 +14850,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42830493",
@@ -14949,7 +15010,7 @@
       "title_zh": "用表达特异性预测玉米花粉适合度",
       "title_en": "Successful predictive modeling of pollen fitness phenotypes is enabled by measures of expression specificity.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-05",
       "research_direction": [
         "方法与工具",
         "表观与调控"
@@ -15001,7 +15062,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42844231",
@@ -15101,7 +15163,7 @@
       "title_zh": "用蛋白语言模型预测拟南芥与病毒蛋白互作",
       "title_en": "AraVirusPPI: a protein language model-powered method for predicting Arabidopsis thaliana-virus protein-protein interactions.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "方法与工具"
       ],
@@ -15151,7 +15213,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42844689",
@@ -15162,7 +15225,7 @@
       "title_zh": "建立下胚轴针刺法实现丹参遗传转化与基因编辑",
       "title_en": "Hypocotyl acupuncture: an efficient and practical protocol for transformation and genome editing in Salvia miltiorrhiza.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "方法与工具"
       ],
@@ -15222,7 +15285,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42844820",
@@ -15233,7 +15297,7 @@
       "title_zh": "激光显微切割转录组解析白骨壤盐腺泌盐机制",
       "title_en": "A laser capture microdissection-based transcriptome analysis on salt glands highlights salt secretion mechanism in mangrove plant Avicennia marina.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "方法与工具",
         "单细胞与空间"
@@ -15289,7 +15353,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42844233",
@@ -15372,7 +15437,7 @@
       "title_zh": "克隆陆地棉D13染色体van基因并解析其双盾功能",
       "title_en": "GhMYB106_D13 coordinates cuticle biosynthesis to build the dual shields for anther protection in upland cotton.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "变异与关联",
         "组装与注释"
@@ -15433,7 +15498,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42834486",
@@ -15444,7 +15510,7 @@
       "title_zh": "揭示SDR3.1负调控禾本科作物种子休眠",
       "title_en": "SDR3.1 negatively regulates seed dormancy in Poaceae crops.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-09",
       "research_direction": [
         "变异与关联",
         "进化与比较"
@@ -15501,7 +15567,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42848935",
@@ -15512,7 +15579,7 @@
       "title_zh": "揭示赤霉素经PtrLBD39–PtrHDA6–PtrHCT表观通路抑制木质素合成",
       "title_en": "Gibberellin-mediated PtrLBD39-PtrHDA6-PtrHCT epigenetic path regulates lignin biosynthesis during tension wood formation in Populus trichocarpa.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "表观与调控"
       ],
@@ -15578,7 +15645,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42845060",
@@ -15589,7 +15657,7 @@
       "title_zh": "热 priming 提升番茄复发性热胁迫后产量并揭示 SlHSFA2-SlERFs 调控模块",
       "title_en": "Thermal priming enhances yield after recurrent heat stress and involves SlHSFA2-SlERFs in the regulation of transcriptional thermal memory in tomato.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-10",
       "research_direction": [
         "表观与调控"
       ],
@@ -15664,7 +15732,8 @@
       ],
       "gene_evidence": [
         "论文标题或摘要提及 SlHSFA2-SlERFs"
-      ]
+      ],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-11:42844871",
@@ -15903,7 +15972,7 @@
       "title_zh": "解析四倍体穿龙薯蓣单倍型基因组并揭示近期同源多倍化",
       "title_en": "Haplotype-resolved autotetraploid genome of Dioscorea nipponica provides insights into recent polyploidization, metabolic rewiring, and environmental adaptation.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-09",
       "research_direction": [
         "组装与注释",
         "进化与比较"
@@ -15971,7 +16040,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-04:42823797",
@@ -16130,7 +16200,7 @@
       "title_zh": "宿主遗传变异关联烟草根系微生物组组装与抗镰刀菌能力",
       "title_en": "Host genetic variation is associated with root-associated microbiome assembly and resistance to Fusarium oxysporum in tobacco.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "变异与关联",
         "方法与工具"
@@ -16198,7 +16268,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-04:42804661",
@@ -16209,7 +16280,7 @@
       "title_zh": "移动lncRNA QingLattice经染色质环化重编程DNA甲基化与养分分配",
       "title_en": "A mobile lncRNA QingLattice mediates DML-IDN2 crosstalk via chromatin looping to reprogram DNA methylation and nutrient allocation.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-30",
       "research_direction": [
         "表观与调控",
         "进化与比较"
@@ -16270,7 +16341,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-04:42802906",
@@ -16281,7 +16353,7 @@
       "title_zh": "用TRAC-IT把诱导表达与细胞身份解耦",
       "title_en": "Tissue-specific recombination-activated clonal and inducible transcription (TRAC-IT) enables controlled gene activation in stably marked tissues.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-09",
       "research_direction": [
         "方法与工具",
         "表观与调控"
@@ -16333,7 +16405,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-04:42817230",
@@ -16516,7 +16589,7 @@
       "title_zh": "揭示同源四倍体蓖麻种皮扩张驱动种子增大的分子路径",
       "title_en": "Molecular mechanisms underlying seed enlargement mediated by seed coat development in autotetraploid castor bean.",
       "journal": "Plant J",
-      "publication_date": "",
+      "publication_date": "2026-09",
       "research_direction": [
         "进化与比较",
         "表观与调控"
@@ -16578,7 +16651,8 @@
       ],
       "genes": [],
       "gene_families": [],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-04:42811459",
@@ -16937,7 +17011,7 @@
       "title_zh": "核定位决定 BED-NLR 受体 Xa1 介导的水稻免疫",
       "title_en": "Nuclear localization controls BED-NLR Xa1-mediated immunity in rice.",
       "journal": "Plant Cell",
-      "publication_date": "",
+      "publication_date": "2026-10-05",
       "research_direction": [
         "变异与关联",
         "方法与工具"
@@ -16991,7 +17065,8 @@
       "gene_families": [
         "NLR 免疫受体家族"
       ],
-      "gene_evidence": []
+      "gene_evidence": [],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-10-04:42827415",
@@ -17231,7 +17306,7 @@
       "title_zh": "鉴定 VvDLK 经 Vv14-3-3A 负调控葡萄抗寒",
       "title_en": "VvDLK negatively regulates cold tolerance by interacting with Vv14-3-3A in grapevine.",
       "journal": "Plant Physiol",
-      "publication_date": "",
+      "publication_date": "2026-10-06",
       "research_direction": [
         "方法与工具",
         "表观与调控"
@@ -17315,7 +17390,8 @@
       "gene_evidence": [
         "论文标题或摘要提及 VvDLK",
         "论文标题或摘要提及 Vv14-3"
-      ]
+      ],
+      "publication_date_source": "PubMed:JournalIssue/PubDate"
     },
     {
       "id": "2026-11-26-supp-02:30913408",
