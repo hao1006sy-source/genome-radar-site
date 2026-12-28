@@ -23,6 +23,7 @@
   function matchArticles(articles, profile, limit) {
     limit = limit || 6;
     if (!Array.isArray(articles) || !articles.length) return [];
+    articles = articles.filter(function (a) { return a.review_status !== "pending"; });
     var sp = extractTerms(profile && profile.followed_species);
     var tp = extractTerms(profile && profile.followed_topics);
     var gn = extractTerms(profile && profile.followed_genes);

@@ -836,7 +836,7 @@
 
   // Module 8: Instant Matching Engine (Core Algorithm)
   function executeInstantMatching() {
-    var articles = state.articles || [];
+    var articles = (state.articles || []).filter(function (a) { return a.review_status !== "pending"; });
     var followedTopics = state.profile.followed_topics || [];
     var followedSubtopics = state.profile.followed_subtopics || [];
     var followedSpecies = state.profile.followed_species || [];

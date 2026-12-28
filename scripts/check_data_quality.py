@@ -55,6 +55,13 @@ def main():
     by_id = {x["id"]: x for x in articles}
     for item in articles:
         topic = item.get("primary_topic")
+        if item.get("review_status") not in ("auto", "verified", "pending"):
+            errors.append(f"缺少复核状态：{item['id']}")
+        if item.get("review_status") == "pending":
+            if (topic or item.get("primary_species") or item.get("subtopics") or item.get("secondary_topics")
+                    or item.get("research_direction") or not item.get("review_reasons")):
+                errors.append(f"待复核记录含正式分类或缺少原因：{item['id']}")
+            continue
         if topic not in topics or not item.get("primary_species") or not item.get("classification_evidence"):
             errors.append(f"分类信息缺失：{item['id']}")
         elif set(item.get("subtopics", [])) - topics[topic] or set(item.get("secondary_topics", [])) - topics.keys():
@@ -62,7 +69,7 @@ def main():
     for supplement in archive["supplements"]:
         for item in supplement["articles"]:
             row = by_id.get(item["id"], {})
-            if any(item.get(k) != row.get(k) for k in ("primary_topic", "primary_species", "secondary_topics", "subtopics")):
+            if any(item.get(k) != row.get(k) for k in ("primary_topic", "primary_species", "secondary_topics", "subtopics", "review_status", "review_reasons")):
                 errors.append(f"专刊分类不一致：{item['id']}")
     # 1. 必填字段与日期检查
     for idx, art in enumerate(articles):
