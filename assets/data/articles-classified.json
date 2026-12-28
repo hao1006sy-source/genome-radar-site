@@ -51,9 +51,10 @@
       "technology"
     ],
     "classification_reason": "构建计算生物学/多植物通用 (Computational/Multi-species)综合单细胞转录组细胞图谱，精细注释主要组织细胞群并挖掘特征调控网络。",
-    "classification_confidence": "high",
+    "classification_confidence": "low",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "pending",
+    "classification_evidence": "单细胞与单核测序把植物研究从组织平均响应推进到细胞类型分辨的谱系刻画。"
   },
   {
     "id": "2026-12-27:43231644",
@@ -107,7 +108,8 @@
     "classification_reason": "研发并优化针对拟南芥 (Arabidopsis thaliana)等植物的高效先导编辑系统，突破精准单碱基替换与小片段定点插入瓶颈。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "引入小 RNA 结合蛋白 La 并抑制 RDR6，使拟南芥稳定株系编辑频率提升 2 至 58 倍。"
   },
   {
     "id": "2026-12-27:43226700",
@@ -118,7 +120,7 @@
     "title_zh": "优化先导编辑器实现禾本科靶向DNA插入",
     "title_en": "Optimized prime editors enable efficient targeted DNA insertion in grasses.",
     "journal": "Plant Physiol",
-    "publication_date": null,
+    "publication_date": "2026-12-01",
     "research_direction": [
       "方法与工具"
     ],
@@ -136,11 +138,15 @@
     "affiliation": "明尼苏达大学植物与微生物生物学研究生项目",
     "stage": "算法优化 + 狗尾草与水稻双物种验证",
     "article_url": "2026-12-27/index.html?article=3",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
-    "comparison_species": [],
+    "primary_species": "禾本科植物 (Poaceae)",
+    "comparison_species": [
+      "狗尾草 (Setaria viridis)",
+      "水稻 (Oryza sativa)"
+    ],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "狗尾草 (Setaria viridis)",
+      "水稻 (Oryza sativa)"
     ],
     "primary_topic": "genome-editing-breeding",
     "secondary_topics": [
@@ -158,10 +164,11 @@
       "technology",
       "application"
     ],
-    "classification_reason": "研发并优化针对计算生物学/多植物通用 (Computational/Multi-species)等植物的高效先导编辑系统，突破精准单碱基替换与小片段定点插入瓶颈。",
+    "classification_reason": "研发并优化针对禾本科植物 (Poaceae)等植物的高效先导编辑系统，突破精准单碱基替换与小片段定点插入瓶颈。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "evoTf1型先导编辑器在狗尾草原生质体中实现125 bp插入9.76%的编辑效率，约为ePPEplus的10倍。"
   },
   {
     "id": "2026-12-27:43202621",
@@ -190,11 +197,11 @@
     "affiliation": "坎皮纳斯州立大学生物研究所",
     "stage": "先导编辑 + 甘蔗多拷贝基因修饰",
     "article_url": "2026-12-27/index.html?article=4",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "甘蔗 (Saccharum spp.)",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "甘蔗 (Saccharum spp.)"
     ],
     "primary_topic": "genome-editing-breeding",
     "secondary_topics": [
@@ -212,10 +219,11 @@
       "technology",
       "application"
     ],
-    "classification_reason": "研发并优化针对计算生物学/多植物通用 (Computational/Multi-species)等植物的高效先导编辑系统，突破精准单碱基替换与小片段定点插入瓶颈。",
+    "classification_reason": "研发并优化针对甘蔗 (Saccharum spp.)等植物的高效先导编辑系统，突破精准单碱基替换与小片段定点插入瓶颈。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "先导编辑同时改造甘蔗一个基因的多个拷贝，获得对咪唑啉酮类除草剂咪唑烟酸抗性的植株。"
   },
   {
     "id": "2026-12-27:43217787",
@@ -226,7 +234,7 @@
     "title_zh": "用质谱肽段证据自动校验基因预测",
     "title_en": "GAP-MS: automated validation of gene predictions using integrated mass spectrometry evidence.",
     "journal": "Brief Bioinform",
-    "publication_date": null,
+    "publication_date": "2026-11-02",
     "research_direction": [
       "组装与注释",
       "方法与工具"
@@ -246,11 +254,11 @@
     "affiliation": "慕尼黑工业大学生命科学学院",
     "stage": "算法 + 九种作物基因组基准",
     "article_url": "2026-12-27/index.html?article=5",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "多作物（跨物种）",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "多作物（跨物种）"
     ],
     "primary_topic": "assembly-annotation",
     "secondary_topics": [
@@ -261,18 +269,17 @@
       "long-read-sequencing"
     ],
     "research_methods": [
-      "长读长 PacBio HiFi 测序",
-      "全基因组从头 De Novo 组装",
-      "全长转录本结构注释 (Iso-Seq)"
+      "质谱肽段证据比对"
     ],
     "contribution_types": [
       "resource",
       "technology"
     ],
-    "classification_reason": "从头组装并高质量注释计算生物学/多植物通用 (Computational/Multi-species)染色体级基因组，为功能解析与育种提供基准序列资源。",
+    "classification_reason": "用质谱肽段证据自动校验基因预测",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "GAP-MS 在九种主要作物中一致提升四款基因预测工具的精度，并检出数百个未被注释的候选编码位点。"
   },
   {
     "id": "2026-12-27:43223699",
@@ -328,7 +335,8 @@
     "classification_reason": "构建小立碗藓 (Physcomitrium patens)综合单细胞转录组细胞图谱，精细注释主要组织细胞群并挖掘特征调控网络。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "PhyscoTron 以芯片微通道约束丝状体，借细胞膨压封闭处理通道，实现单细胞侧向或顶端给药并追踪响应。"
   },
   {
     "id": "2026-12-27:43224965",
@@ -339,7 +347,7 @@
     "title_zh": "揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性",
     "title_en": "Natural variation in GhHD1 linked increased trichome density to whitefly susceptibility in upland cotton.",
     "journal": "Plant J",
-    "publication_date": null,
+    "publication_date": "2026-12",
     "research_direction": [
       "变异与关联"
     ],
@@ -358,31 +366,34 @@
     "stage": "关联定位 + 转基因验证 + 行为学测定",
     "article_url": "2026-12-27/index.html?article=7",
     "primary_species": "棉花 (Gossypium hirsutum)",
-    "comparison_species": [],
+    "comparison_species": [
+      "番茄 (Solanum lycopersicum)",
+      "黄瓜 (Cucumis sativus)"
+    ],
     "validation_species": [],
     "research_objects": [
-      "棉花 (Gossypium hirsutum)"
+      "棉花 (Gossypium hirsutum)",
+      "番茄 (Solanum lycopersicum)"
     ],
-    "primary_topic": "functional-genomics",
+    "primary_topic": "variation-gwas",
     "secondary_topics": [
-      "variation-gwas"
+      "functional-genomics"
     ],
     "subtopics": [
-      "gene-function-validation"
+      "gwas-trait-mapping"
     ],
     "research_methods": [
-      "分子生物学功能互补表型鉴定",
-      "基因敲除植株表型精确评测",
-      "下游靶标基因转录激活实验"
+      "全基因组关联分析"
     ],
     "contribution_types": [
-      "mechanism",
-      "validation"
+      "empirical",
+      "mechanism"
     ],
-    "classification_reason": "精细验证棉花 (Gossypium hirsutum)目标候选基因的生化活性与重要农艺表型调控功能。",
+    "classification_reason": "揭示GhHD1自然变异提高毛状体密度并增加陆地棉对烟粉虱的易感性",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "383份陆地棉全基因组关联定位到A06染色体，毛状体密度与烟粉虱易感性正相关，GhHD1是关键因子。"
   },
   {
     "id": "2026-12-27:43212377",
@@ -411,11 +422,11 @@
     "affiliation": "中国热带农业科学院热带生物技术研究所",
     "stage": "关联定位 + 过表达与互作验证",
     "article_url": "2026-12-27/index.html?article=8",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "香蕉 (Musa spp.)",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "香蕉 (Musa spp.)"
     ],
     "primary_topic": "functional-genomics",
     "secondary_topics": [
@@ -433,10 +444,11 @@
       "mechanism",
       "validation"
     ],
-    "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+    "classification_reason": "精细验证香蕉 (Musa spp.)目标候选基因的生化活性与重要农艺表型调控功能。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "全基因组关联与转录组联合锁定MaWRKY72，过表达同时导致矮化并降低根系真菌侵染。"
   },
   {
     "id": "2026-12-27:43242122",
@@ -467,11 +479,19 @@
     "affiliation": "康奈尔大学综合植物科学学院植物生物学系",
     "stage": "序列比对 + FoldX 稳定性预测",
     "article_url": "2026-12-27/index.html?article=9",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
-    "comparison_species": [],
-    "validation_species": [],
+    "primary_species": "多植物（跨物种）",
+    "comparison_species": [
+      "玉米",
+      "拟南芥",
+      "水稻"
+    ],
+    "validation_species": [
+      "拟南芥 (Arabidopsis thaliana)"
+    ],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "玉米",
+      "拟南芥",
+      "水稻"
     ],
     "primary_topic": "functional-genomics",
     "secondary_topics": [
@@ -489,10 +509,11 @@
       "mechanism",
       "validation"
     ],
-    "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+    "classification_reason": "精细验证多植物（跨物种）目标候选基因的生化活性与重要农艺表型调控功能。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "玉米、拟南芥、水稻的核糖体蛋白冷耐受相关变异富集于肽出口隧道与P柄区，而非降低蛋白稳定性。"
   },
   {
     "id": "2026-12-27:43206344",
@@ -523,32 +544,28 @@
     "affiliation": "雅盖隆大学生物学院植物研究所",
     "stage": "比较景观遗传学 + 九种河岸植物逾千个体",
     "article_url": "2026-12-27/index.html?article=10",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "河岸植物（多物种）",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "河岸植物（多物种）"
     ],
-    "primary_topic": "functional-genomics",
+    "primary_topic": "variation-gwas",
     "secondary_topics": [
-      "variation-gwas"
+      "evolution"
     ],
     "subtopics": [
-      "gene-function-validation"
+      "population-genomics-diversity"
     ],
-    "research_methods": [
-      "分子生物学功能互补表型鉴定",
-      "基因敲除植株表型精确评测",
-      "下游靶标基因转录激活实验"
-    ],
+    "research_methods": [],
     "contribution_types": [
-      "mechanism",
-      "validation"
+      "empirical"
     ],
-    "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+    "classification_reason": "揭示河网拓扑塑造河岸植物遗传分化与下游多样性",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "九种河岸植物逾千个体的全基因组SNP显示，遗传分化多由水文距离解释，多样性沿下游递增。"
   },
   {
     "id": "2026-12-27:43224449",
@@ -602,7 +619,8 @@
     "classification_reason": "精细验证拟南芥 (Arabidopsis thaliana)目标候选基因的生化活性与重要农艺表型调控功能。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "拟南芥在渐进降温中分出两套转录程序：中度冷与低于10 °C分别激活COOLING与CHILLING基因。"
   },
   {
     "id": "2026-12-27:43227101",
@@ -659,7 +677,8 @@
     "classification_reason": "精细验证油菜 (Brassica napus)目标候选基因的生化活性与重要农艺表型调控功能。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "花粉发育阶段越晚，甘蓝型油菜小孢子胚胎的顶—基轴与径向轴越退化，抑制 HDAC 可部分挽回。"
   },
   {
     "id": "2026-12-27:43200543",
@@ -670,7 +689,7 @@
     "title_zh": "建立灰藻 CRISPR-Cas9 基因编辑与抗性筛选体系",
     "title_en": "Unlocking glaucophytes' functional genomics: a gene editing protocol for Cyanophora paradoxa.",
     "journal": "Plant J",
-    "publication_date": null,
+    "publication_date": "2026-12",
     "research_direction": [
       "方法与工具",
       "进化与比较"
@@ -690,11 +709,11 @@
     "affiliation": "东京大学新领域创成科学研究科",
     "stage": "编辑平台 + 两株稳定突变系",
     "article_url": "2026-12-27/index.html?article=13",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "灰藻 (Cyanophora paradoxa)",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "灰藻 (Cyanophora paradoxa)"
     ],
     "primary_topic": "genome-editing-breeding",
     "secondary_topics": [
@@ -712,10 +731,11 @@
       "technology",
       "mechanism"
     ],
-    "classification_reason": "应用 CRISPR/Cas 基因组定向编辑技术精准敲除计算生物学/多植物通用 (Computational/Multi-species)关键位点，实现目标性状解耦与创制。",
+    "classification_reason": "应用 CRISPR/Cas 基因组定向编辑技术精准敲除灰藻 (Cyanophora paradoxa)关键位点，实现目标性状解耦与创制。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "以核糖核蛋白电转敲除 APT 位点，借 2-氟腺嘌呤筛选获得两株稳定突变体。"
   },
   {
     "id": "2026-12-27:43224548",
@@ -744,11 +764,11 @@
     "affiliation": "神户大学理学研究科",
     "stage": "基因组 SNPs + 菌根真菌宏条形码，5 个谱系",
     "article_url": "2026-12-27/index.html?article=14",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "水玉簪属 (Sciaphila spp.)",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "水玉簪属 (Sciaphila spp.)"
     ],
     "primary_topic": "functional-genomics",
     "secondary_topics": [
@@ -766,10 +786,11 @@
       "mechanism",
       "empirical"
     ],
-    "classification_reason": "系统揭示计算生物学/多植物通用 (Computational/Multi-species)宿主遗传因子调控根际有益共生菌或抗病微生物群落组装的分子互作机制。",
+    "classification_reason": "系统揭示水玉簪属 (Sciaphila spp.)宿主遗传因子调控根际有益共生菌或抗病微生物群落组装的分子互作机制。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "全菌异养水玉簪的两个海岛谱系并未出现伙伴贫化，其丛枝菌根真菌多样性与大陆姐妹谱系相当。"
   },
   {
     "id": "2026-12-27:43206343",
@@ -798,32 +819,29 @@
     "affiliation": "冲绳科学技术大学院大学进化与合成生物学单元",
     "stage": "比较基因组学 + 65 个真菌基因组",
     "article_url": "2026-12-27/index.html?article=15",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "兰科菌根真菌（多物种）",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "兰科菌根真菌（多物种）"
     ],
-    "primary_topic": "functional-genomics",
+    "primary_topic": "evolution",
     "secondary_topics": [
-      "variation-gwas"
+      "functional-genomics"
     ],
-    "subtopics": [
-      "plant-microbe-interactions"
-    ],
+    "subtopics": [],
     "research_methods": [
-      "16S/ITS 根际微生物组扩增子测序",
-      "宿主植物遗传位点与菌群丰度关联",
-      "无菌接种单菌互作表型验证"
+      "比较基因组分析"
     ],
     "contribution_types": [
       "mechanism",
       "empirical"
     ],
-    "classification_reason": "系统揭示计算生物学/多植物通用 (Computational/Multi-species)宿主遗传因子调控根际有益共生菌或抗病微生物群落组装的分子互作机制。",
+    "classification_reason": "65 个真菌基因组比较显示，兰科菌根真菌保留并扩张了植物细胞壁降解酶家族，与菌根真菌的收缩趋势相反。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "65 个真菌基因组比较显示，兰科菌根真菌保留并扩张了植物细胞壁降解酶家族，与菌根真菌的收缩趋势相反。"
   },
   {
     "id": "2026-12-27:43224957",
@@ -834,7 +852,7 @@
     "title_zh": "单个外显子可变剪接决定 CLU 蛋白的线粒体与质体分工",
     "title_en": "Alternative splicing of a TPR domain region affects mitochondrial versus plastid function of the only CLU family protein in Marchantia polymorpha.",
     "journal": "Plant J",
-    "publication_date": null,
+    "publication_date": "2026-12",
     "research_direction": [
       "进化与比较"
     ],
@@ -852,11 +870,11 @@
     "affiliation": "海因里希·海涅大学杜塞尔多夫分校分子进化研究所",
     "stage": "基因敲除 + 剪接变异体回补 + 结构域定位",
     "article_url": "2026-12-27/index.html?article=16",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "地钱 (Marchantia polymorpha)",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "地钱 (Marchantia polymorpha)"
     ],
     "primary_topic": "functional-genomics",
     "secondary_topics": [
@@ -874,10 +892,11 @@
       "mechanism",
       "validation"
     ],
-    "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+    "classification_reason": "精细验证地钱 (Marchantia polymorpha)目标候选基因的生化活性与重要农艺表型调控功能。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "地钱唯一的 CLU 蛋白靠第 22 号外显子的可变剪接，分别承担线粒体与质体功能。"
   },
   {
     "id": "2026-12-27:43231645",
@@ -931,7 +950,8 @@
     "classification_reason": "阐明玉米 (Zea mays)逆境信号感知与免疫激活的核心调控模块，解析关键靶蛋白调控抗逆的分子机理。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "ZmASI3 通过缩短干旱下的开花吐丝间隔维持玉米产量，敲除 ZmHSP18C 或 ZmERF112 同样缩短间隔并提高田间干旱产量。"
   },
   {
     "id": "2026-12-27:43213311",
@@ -985,7 +1005,8 @@
     "classification_reason": "系统揭示大豆 (Glycine max)宿主遗传因子调控根际有益共生菌或抗病微生物群落组装的分子互作机制。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "盐胁迫下ABA-GmABI5直接抑制GmLSH3转录，削弱GmLSH3-GmNIN复合体活性，从而压低大豆共生固氮。"
   },
   {
     "id": "2026-12-27:43213297",
@@ -1014,11 +1035,11 @@
     "affiliation": "大邱庆北科学技术院新生物学系",
     "stage": "遗传学 + 生理学 + 转录组分析",
     "article_url": "2026-12-27/index.html?article=19",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "拟南芥 (Arabidopsis thaliana)",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "拟南芥 (Arabidopsis thaliana)"
     ],
     "primary_topic": "functional-genomics",
     "secondary_topics": [
@@ -1036,10 +1057,11 @@
       "mechanism",
       "validation"
     ],
-    "classification_reason": "精细验证计算生物学/多植物通用 (Computational/Multi-species)目标候选基因的生化活性与重要农艺表型调控功能。",
+    "classification_reason": "精细验证拟南芥 (Arabidopsis thaliana)目标候选基因的生化活性与重要农艺表型调控功能。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "AtMYBL3 与 GLK1 结合并激活 ORE1，构成三联体，把叶绿体完整性与衰老转录重编程连成一条通路。"
   },
   {
     "id": "2026-12-27:43202631",
@@ -1093,7 +1115,8 @@
     "classification_reason": "精细验证大豆 (Glycine max)目标候选基因的生化活性与重要农艺表型调控功能。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "GmNFYA与GmMYB521直接结合GmFT2a和GmFT5a启动子并形成复合体，增强其转录以加速大豆开花。"
   },
   {
     "id": "2026-12-20:43199523",
@@ -4543,11 +4566,11 @@
     "affiliation": "广西大学甘蔗生物育种实验室",
     "stage": "单核图谱 + QTL/eQTL整合 + 205个候选基因",
     "article_url": "2026-11-29/index.html?article=2",
-    "primary_species": "计算生物学/多植物通用 (Computational/Multi-species)",
+    "primary_species": "甘蔗 (Saccharum spp.)",
     "comparison_species": [],
     "validation_species": [],
     "research_objects": [
-      "计算生物学/多植物通用 (Computational/Multi-species)"
+      "甘蔗 (Saccharum spp.)"
     ],
     "primary_topic": "single-cell",
     "secondary_topics": [
@@ -4565,10 +4588,11 @@
       "resource",
       "technology"
     ],
-    "classification_reason": "构建计算生物学/多植物通用 (Computational/Multi-species)综合单细胞转录组细胞图谱，精细注释主要组织细胞群并挖掘特征调控网络。",
+    "classification_reason": "构建甘蔗 (Saccharum spp.)综合单细胞转录组细胞图谱，精细注释主要组织细胞群并挖掘特征调控网络。",
     "classification_confidence": "high",
     "classification_version": "v2.2",
-    "review_status": "verified"
+    "review_status": "verified",
+    "classification_evidence": "甘蔗高糖茎秆的薄壁细胞在转录层面提前关闭糖酵解与磷酸戊糖途径，指向蔗糖滞留。"
   },
   {
     "id": "2026-11-29:43073672",
