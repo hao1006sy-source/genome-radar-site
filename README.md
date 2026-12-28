@@ -18,17 +18,17 @@
 </p>
 
 <!-- DYNAMIC_STATS_START -->
-> **项目动态统计**（数据驱动实时自动同步，最后更新：`2026-12-27`）
+> **项目动态统计**（数据驱动实时自动同步，最后更新：`2026-12-28`）
 >
 > [![Total Articles](https://img.shields.io/badge/文献总数-295篇-2d6a4f?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/search.html) [![Weekly Issues](https://img.shields.io/badge/周报期数-13期-1b4332?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/) [![Topics](https://img.shields.io/badge/研究专题-9大类%20%2F%2061细分-40916c?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/topics.html) [![Personal Supplements](https://img.shields.io/badge/历史专刊-7期-52b788?style=flat-square)](https://hao1006sy-source.github.io/genome-radar-site/my-radar.html) [![DeepSeek Powered](https://img.shields.io/badge/DeepSeek-V4.1%20Flash-0284c7?style=flat-square)](https://api.deepseek.com) [![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
 
 | 核心统计指标 | 当前数据值 | 数据统计来源与说明 |
 | :--- | :--- | :--- |
-| **全站收录学术文献** | **295 篇** | 包含 160 篇每周精选最新研究 + 35 篇个性化发现专刊文献 |
-| **常规周报期数** | **13 期** | 首期归档自 2026-10-04 至最新期次 `2026-12-27`（每期 20 篇） |
-| **多级学术分类体系** | **9 大一级 / 61 个二级** | 覆盖基因组学全链条，严格多标签交叉归档与证据链核验 |
-| **个人科研专刊记录** | **7 期** | 依据四维科研画像动态检索 Europe PMC / PubMed 与 DeepSeek 研判生成 |
-| **学术文献检索接口** | **PubMed + Europe PMC** | 实时调用真实官方 API，严格通过 DOI / PMID 全局去重（已收录 170+ 去重记录） |
+| **全站收录学术文献** | **295 条记录** | 260 篇常规周报文献 + 35 篇专刊文献；293 个不同 DOI |
+| **常规周报期数** | **13 期** | 最新期次 `2026-12-27` |
+| **多级学术分类体系** | **9 大一级 / 61 个二级** | 依据 topics-taxonomy.json 自动计算 |
+| **个人科研专刊记录** | **7 期** | 依据 supplement-index.json 的实际归档列表计算 |
+| **学术文献检索接口** | **PubMed + Europe PMC** | 最终搜索索引包含 293 个不同 DOI |
 | **模型调用与真实开销** | **累计调用 49 次 / $0.020096** | 实际折合约 ¥0.1437，提示词缓存命中享折价，本地磁盘缓存零费用 |
 <!-- DYNAMIC_STATS_END -->
 
@@ -199,7 +199,7 @@ flowchart TD
     end
     
     subgraph 过滤与学术评估
-        E --> F["全局去重库过滤<br/>(排除160篇历史周报与既往专刊)"]
+        E --> F["全局去重库过滤<br/>(排除已收录的历史周报与既往专刊)"]
         F --> G["DeepSeek 语义筛选与学术评价<br/>(个人相关度 + 论文开创性六维打分)"]
         G --> H["前沿/奠基文献入选排序"]
     end
@@ -334,7 +334,7 @@ sequenceDiagram
    - 彻底废除使用 `01-01` 虚假填补出版日期的逻辑，必须从官方元数据提取实际发表年月日，保证文献引用的学术严肃性。
 2. **多层级去重机制**
    - 维护稳定且历史累加的全局去重库 `seen.json`；
-   - 历史收录的全部 160 篇周报、历史专刊及既往推荐论文均进入负样本库，杜绝新刊或专刊出现重复推荐。
+   - 历史收录的全部周报、历史专刊及既往推荐论文均进入负样本库，杜绝新刊或专刊出现重复推荐。
 3. **严格事实证据链与杜绝推测错标**
    - 在研究方法标注中，必须附带由原始全文或摘要直接支持的 `research_methods_evidence` 证据对象（包含原始摘录与证据状态）；
    - 严禁将论文末尾“未来展望”中拟开展的实验标记为已完成的方法；系统发育分析与分子钟定年分别审核，无证据绝不混淆。
@@ -345,7 +345,7 @@ sequenceDiagram
    - 解读生成采用严格结构化 JSON 模式输出，系统级提示词设立铁律：禁止公关套话（如“具有重大意义”）、必须提取文内具体实验材料与统计数据指标；
    - 每一轮生成的中文解读均经本地规则与事实比对过滤。
 6. **功能状态透明度说明**
-   - **已全面完成**：九大专题与 61 个二级专题、160 篇周报数据、100% 宽屏横向翻页、个人文献库与精读笔记、本地 PDF 浏览器渲染、全站多维搜索；
+   - **已全面完成**：九大专题与 61 个二级专题、历期周报数据、100% 宽屏横向翻页、个人文献库与精读笔记、本地 PDF 浏览器渲染、全站多维搜索；
    - **已获真实运行记录**：DeepSeek 真实调用、四维画像同步、PubMed/Europe PMC 在线检索、独立专刊 ID 分配、多专刊历史保留与累计费用核算；
    - **持续生产维护中**：每周定时周报产出、新发表作物基因组数据的持续录入与模型上下文缓存优化。
 

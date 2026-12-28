@@ -46,7 +46,8 @@ def main():
 
     articles = si.get("articles", [])
     with open(os.path.join(ROOT, 'assets/data/supplement-index.json'), encoding='utf-8') as f:
-        errors.extend(check_retention(ROOT, si, json.load(f)))
+        archive = json.load(f)
+        errors.extend(check_retention(ROOT, si, archive))
     print(f"[INFO] search-index.json 共收录 {len(articles)} 篇文献")
 
     # 1. 必填字段与日期检查
@@ -99,11 +100,30 @@ def main():
         with open(CLASSIFIED_PATH, "r", encoding="utf-8") as f:
             ac = json.load(f)
         print(f"[INFO] articles-classified.json 共收录 {len(ac)} 篇文献")
-        if len(ac) < si.get("article_count", 0):
-            warnings.append(
-                f"articles-classified.json ({len(ac)}) 少于常规周报总数 ({si.get('article_count')})，需上游同步"
-            )
-
+        if ac != articles:
+            errors.append("分类文件与搜索索引不一致")
+    with open(os.path.join(ROOT, "assets/data/site-stats.json"), encoding="utf-8") as f:
+        stats = json.load(f)
+    regular = [a for a in articles if DATE_RE.fullmatch(a.get("issue", ""))]
+    issues = {a["issue"] for a in regular}
+    expected = {
+        "regular_issue_count": len(issues),
+        "regular_article_count": len(regular),
+        "supplement_issue_count": len(archive["supplements"]),
+        "supplement_article_count": len(articles) - len(regular),
+        "total_article_records": len(articles),
+        "latest_issue_date": max(issues, default=""),
+        "unique_doi_count": len({a["doi"].strip().lower() for a in articles if a.get("doi")}),
+    }
+    for key, value in expected.items():
+        if stats.get(key) != value:
+            errors.append(f"全站统计失配：{key} 应为 {value}")
+    for article in regular:
+        if article["issue"] == expected["latest_issue_date"] and not article.get("publication_date"):
+            errors.append(f"本期缺少发表日期：{article['id']}")
+        if "计算生物学" in str(article.get("primary_species")) and re.search(
+                r"甘蔗|香蕉|地钱|灰藻|水玉簪|狗尾草", article.get("title_zh", "")):
+            errors.append(f"主要物种误标：{article['id']}")
     print(f"\n[SUMMARY] 错误(Errors): {len(errors)} | 警告(Warnings): {len(warnings)}")
     for e in errors[:20]:
         print(f"  [ERROR] {e}")
