@@ -50,6 +50,20 @@ def main():
         errors.extend(check_retention(ROOT, si, archive))
     print(f"[INFO] search-index.json 共收录 {len(articles)} 篇文献")
 
+    taxonomy = json.loads(open(os.path.join(ROOT, "assets/data/topics-taxonomy.json"), encoding="utf8").read())
+    topics = {t["id"]: {s["id"] for s in t["subtopics"]} for t in taxonomy["topics"]}
+    by_id = {x["id"]: x for x in articles}
+    for item in articles:
+        topic = item.get("primary_topic")
+        if topic not in topics or not item.get("primary_species") or not item.get("classification_evidence"):
+            errors.append(f"分类信息缺失：{item['id']}")
+        elif set(item.get("subtopics", [])) - topics[topic] or set(item.get("secondary_topics", [])) - topics.keys():
+            errors.append(f"专题层级不匹配：{item['id']}")
+    for supplement in archive["supplements"]:
+        for item in supplement["articles"]:
+            row = by_id.get(item["id"], {})
+            if any(item.get(k) != row.get(k) for k in ("primary_topic", "primary_species", "secondary_topics", "subtopics")):
+                errors.append(f"专刊分类不一致：{item['id']}")
     # 1. 必填字段与日期检查
     for idx, art in enumerate(articles):
         aid = art.get("id", f"index-{idx}")
