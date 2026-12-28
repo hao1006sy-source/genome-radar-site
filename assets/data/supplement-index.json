@@ -56,19 +56,27 @@
           "id": "2026-12-27-supp-01:42237669",
           "article_number": 2,
           "article_num": 2,
-          "title_zh": "【文献精选】Genomics for next-generation wheat breeding...",
+          "title_zh": "面向下一代小麦育种的基因组学",
           "title_en": "Genomics for next-generation wheat breeding",
           "journal": "The plant genome",
           "year": 2026,
           "doi": "10.1002/tpg2.70263",
           "pmid": "42237669",
           "publication_date": "2026-06-01",
-          "summary": "发表于 The plant genome，解析植物关键遗传位点与表型变异机制。 揭示了核心遗传位点的结构变异与功能演化规律，为理解农艺性状形成提供了关键证据。",
+          "summary": "本篇社论介绍小麦育种专题的12篇论文，讨论如何利用基因组信息改良产量、品质和抗逆性。作者梳理了泛基因组、全基因组关联分析、基因组选择和基因编辑在小麦育种中的应用。",
           "primary_topic": "genome-editing-breeding",
-          "secondary_topics": [],
-          "subtopics": [],
+          "secondary_topics": [
+            "variation-gwas",
+            "pangenome"
+          ],
+          "subtopics": [
+            "molecular-design-breeding",
+            "genomic-selection"
+          ],
           "research_objects": [
-            "小麦 (Triticum aestivum)"
+            "普通小麦",
+            "硬粒小麦",
+            "野生二粒小麦"
           ],
           "research_methods": [],
           "research_methods_evidence": [],
@@ -80,15 +88,16 @@
           "url": "personal-supplement/2026-12-27-supp-01/index.html?article=2",
           "article_url": "personal-supplement/2026-12-27-supp-01/index.html?article=2",
           "source_type": "personal_supplement",
-          "primary_species": "小麦 (Triticum aestivum)",
+          "primary_species": "小麦属 (Triticum spp.)",
           "comparison_species": [],
           "validation_species": [],
-          "classification_reason": "【文献精选】Genomics for next-generation wheat breeding...",
+          "classification_reason": "专题社论围绕小麦基因组辅助育种展开，涵盖不同倍性的栽培小麦及野生近缘材料。",
           "contribution_types": [],
-          "classification_evidence": "PubMed PMID 42237669 · 题名 · Genomics for next-generation wheat breeding.",
-          "classification_confidence": "medium",
-          "review_status": "pending",
-          "classification_version": "v2.2-audit"
+          "classification_evidence": "The Plant Genome 19(2), e70263 · PMID 42237669 · PMC13492579 全文第1页（社论及专题范围）、正文（硬粒小麦、野生二粒小麦与普通小麦）",
+          "classification_confidence": "high",
+          "review_status": "verified",
+          "classification_version": "v2.2-audit",
+          "category": "社论"
         },
         {
           "id": "2026-12-27-supp-01:42713468",
